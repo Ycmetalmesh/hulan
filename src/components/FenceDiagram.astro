@@ -10,32 +10,37 @@ const { type, variant = 'card' } = Astro.props;
 <div class={`diagram-box diagram-${variant}`} aria-hidden="true">
   {type === '358' && (
     <svg viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="420" height="260" fill="#0b2a50" />
+      <rect width="420" height="260" fill="#f4f7fc" />
       <defs>
+        <pattern id="cadGrid358" width="20" height="20" patternUnits="userSpaceOnUse">
+          <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#dbe6f5" stroke-width="0.7" />
+        </pattern>
         <pattern id="mesh358" width="28" height="7" patternUnits="userSpaceOnUse">
-          <path d="M 28 0 L 0 0 0 7" fill="none" stroke="#94a3b8" stroke-width="1.35" />
+          <path d="M 28 0 L 0 0 0 7" fill="none" stroke="#334155" stroke-width="1.25" />
         </pattern>
       </defs>
+      <rect width="420" height="260" fill="url(#cadGrid358)" />
       <!-- Left & Right SHS Security Posts -->
-      <rect x="46" y="28" width="18" height="206" fill="#2d3748" stroke="#64748b" stroke-width="1.5" />
-      <rect x="356" y="28" width="18" height="206" fill="#2d3748" stroke="#64748b" stroke-width="1.5" />
-      <!-- Clamp Bars -->
-      <rect x="64" y="34" width="6" height="194" fill="#f59e0b" />
-      <rect x="350" y="34" width="6" height="194" fill="#f59e0b" />
+      <rect x="46" y="28" width="18" height="206" fill="#0b2a50" stroke="#1e426b" stroke-width="1.5" />
+      <rect x="356" y="28" width="18" height="206" fill="#0b2a50" stroke="#1e426b" stroke-width="1.5" />
+      <!-- Safety Orange Clamp Bars -->
+      <rect x="64" y="34" width="6" height="194" fill="#f97316" />
+      <rect x="350" y="34" width="6" height="194" fill="#f97316" />
       <!-- High-density 358 Mesh Panel -->
-      <rect x="70" y="36" width="280" height="190" fill="url(#mesh358)" stroke="#cbd5e1" stroke-width="1.5" />
+      <rect x="70" y="36" width="280" height="190" fill="#ffffff" fill-opacity="0.78" />
+      <rect x="70" y="36" width="280" height="190" fill="url(#mesh358)" stroke="#1e3a5f" stroke-width="1.5" />
       <!-- Security Bolts -->
-      <circle cx="67" cy="56" r="2.2" fill="#14181d" />
-      <circle cx="67" cy="106" r="2.2" fill="#14181d" />
-      <circle cx="67" cy="156" r="2.2" fill="#14181d" />
-      <circle cx="67" cy="206" r="2.2" fill="#14181d" />
-      <circle cx="353" cy="56" r="2.2" fill="#14181d" />
-      <circle cx="353" cy="106" r="2.2" fill="#14181d" />
-      <circle cx="353" cy="156" r="2.2" fill="#14181d" />
-      <circle cx="353" cy="206" r="2.2" fill="#14181d" />
-      <!-- Spec Callout Tag -->
-      <rect x="112" y="182" width="196" height="30" rx="4" fill="#14181d" fill-opacity="0.92" stroke="#f59e0b" stroke-width="1" />
-      <text x="210" y="201" fill="#f8fafc" font-family="Inter, sans-serif" font-size="11" font-weight="700" text-anchor="middle">
+      <circle cx="67" cy="56" r="2.2" fill="#0b2a50" />
+      <circle cx="67" cy="106" r="2.2" fill="#0b2a50" />
+      <circle cx="67" cy="156" r="2.2" fill="#0b2a50" />
+      <circle cx="67" cy="206" r="2.2" fill="#0b2a50" />
+      <circle cx="353" cy="56" r="2.2" fill="#0b2a50" />
+      <circle cx="353" cy="106" r="2.2" fill="#0b2a50" />
+      <circle cx="353" cy="156" r="2.2" fill="#0b2a50" />
+      <circle cx="353" cy="206" r="2.2" fill="#0b2a50" />
+      <!-- Generously Padded Spec Callout Tag -->
+      <rect x="86" y="180" width="248" height="32" rx="6" fill="#ffffff" fill-opacity="0.96" stroke="#155eef" stroke-width="1.2" />
+      <text x="210" y="200" fill="#0b2a50" font-family="Inter, sans-serif" font-size="11" font-weight="700" text-anchor="middle">
         358 MESH · 76.2 × 12.7 mm · Ø4.0 mm
       </text>
     </svg>
@@ -43,21 +48,26 @@ const { type, variant = 'card' } = Astro.props;
 
   {type === '3d' && (
     <svg viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="420" height="260" fill="#0b2a50" />
+      <rect width="420" height="260" fill="#f4f7fc" />
       <defs>
+        <pattern id="cadGrid3d" width="20" height="20" patternUnits="userSpaceOnUse">
+          <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#dbe6f5" stroke-width="0.7" />
+        </pattern>
         <pattern id="mesh3d" width="18" height="34" patternUnits="userSpaceOnUse">
-          <path d="M 18 0 L 0 0 0 34" fill="none" stroke="#94a3b8" stroke-width="1.4" />
+          <path d="M 18 0 L 0 0 0 34" fill="none" stroke="#334155" stroke-width="1.35" />
         </pattern>
       </defs>
-      <rect x="50" y="34" width="16" height="196" fill="#2d3748" stroke="#64748b" stroke-width="1.5" />
-      <rect x="354" y="34" width="16" height="196" fill="#2d3748" stroke="#64748b" stroke-width="1.5" />
-      <rect x="66" y="42" width="288" height="180" fill="url(#mesh3d)" stroke="#cbd5e1" stroke-width="1.5" />
+      <rect width="420" height="260" fill="url(#cadGrid3d)" />
+      <rect x="50" y="34" width="16" height="196" fill="#0b2a50" stroke="#1e426b" stroke-width="1.5" />
+      <rect x="354" y="34" width="16" height="196" fill="#0b2a50" stroke="#1e426b" stroke-width="1.5" />
+      <rect x="66" y="42" width="288" height="180" fill="#ffffff" fill-opacity="0.75" />
+      <rect x="66" y="42" width="288" height="180" fill="url(#mesh3d)" stroke="#1e3a5f" stroke-width="1.5" />
       <!-- 3D V-Bend Horizontal Reinforcements -->
-      <path d="M66 84 H354 M66 94 H354" stroke="#f59e0b" stroke-width="2.2" />
-      <path d="M66 144 H354 M66 154 H354" stroke="#f59e0b" stroke-width="2.2" />
-      <path d="M66 196 H354 M66 206 H354" stroke="#f59e0b" stroke-width="2.2" />
-      <rect x="122" y="16" width="176" height="24" rx="4" fill="#14181d" stroke="#f59e0b" stroke-width="1" />
-      <text x="210" y="32" fill="#f8fafc" font-family="Inter, sans-serif" font-size="11" font-weight="700" text-anchor="middle">
+      <path d="M66 84 H354 M66 94 H354" stroke="#f97316" stroke-width="2.4" />
+      <path d="M66 144 H354 M66 154 H354" stroke="#f97316" stroke-width="2.4" />
+      <path d="M66 196 H354 M66 206 H354" stroke="#f97316" stroke-width="2.4" />
+      <rect x="108" y="14" width="204" height="26" rx="5" fill="#ffffff" stroke="#155eef" stroke-width="1.2" />
+      <text x="210" y="31" fill="#0b2a50" font-family="Inter, sans-serif" font-size="11" font-weight="700" text-anchor="middle">
         3D V-BEND · 50 × 200 mm
       </text>
     </svg>
@@ -65,19 +75,24 @@ const { type, variant = 'card' } = Astro.props;
 
   {type === 'stadium' && (
     <svg viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="420" height="260" fill="#0b2a50" />
+      <rect width="420" height="260" fill="#f4f7fc" />
       <defs>
+        <pattern id="cadGridSt" width="20" height="20" patternUnits="userSpaceOnUse">
+          <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#dbe6f5" stroke-width="0.7" />
+        </pattern>
         <pattern id="chainlink" width="20" height="20" patternUnits="userSpaceOnUse">
-          <path d="M0 10 L10 0 L20 10 L10 20 Z" fill="none" stroke="#34d399" stroke-width="1.15" stroke-opacity="0.7" />
+          <path d="M0 10 L10 0 L20 10 L10 20 Z" fill="none" stroke="#15803d" stroke-width="1.2" stroke-opacity="0.75" />
         </pattern>
       </defs>
-      <rect x="48" y="28" width="324" height="204" fill="url(#chainlink)" stroke="#64748b" stroke-width="2" />
-      <line x1="48" y1="130" x2="372" y2="130" stroke="#94a3b8" stroke-width="3" />
-      <rect x="44" y="24" width="12" height="212" rx="3" fill="#475569" />
-      <rect x="204" y="24" width="12" height="212" rx="3" fill="#475569" />
-      <rect x="364" y="24" width="12" height="212" rx="3" fill="#475569" />
-      <rect x="124" y="192" width="172" height="26" rx="4" fill="#14181d" stroke="#f59e0b" stroke-width="1" />
-      <text x="210" y="209" fill="#f8fafc" font-family="Inter, sans-serif" font-size="11" font-weight="700" text-anchor="middle">
+      <rect width="420" height="260" fill="url(#cadGridSt)" />
+      <rect x="48" y="28" width="324" height="204" fill="#ffffff" fill-opacity="0.75" />
+      <rect x="48" y="28" width="324" height="204" fill="url(#chainlink)" stroke="#1e3a5f" stroke-width="2" />
+      <line x1="48" y1="130" x2="372" y2="130" stroke="#0b2a50" stroke-width="3" />
+      <rect x="44" y="24" width="12" height="212" rx="3" fill="#0b2a50" />
+      <rect x="204" y="24" width="12" height="212" rx="3" fill="#0b2a50" />
+      <rect x="364" y="24" width="12" height="212" rx="3" fill="#0b2a50" />
+      <rect x="98" y="190" width="224" height="28" rx="5" fill="#ffffff" stroke="#155eef" stroke-width="1.2" />
+      <text x="210" y="208" fill="#0b2a50" font-family="Inter, sans-serif" font-size="11" font-weight="700" text-anchor="middle">
         STADIUM · 4.0m–6.0m PE COATED
       </text>
     </svg>
@@ -85,60 +100,77 @@ const { type, variant = 'card' } = Astro.props;
 
   {type === 'zinc' && (
     <svg viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="420" height="260" fill="#0b2a50" />
+      <rect width="420" height="260" fill="#f4f7fc" />
+      <defs>
+        <pattern id="cadGridZn" width="20" height="20" patternUnits="userSpaceOnUse">
+          <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#dbe6f5" stroke-width="0.7" />
+        </pattern>
+      </defs>
+      <rect width="420" height="260" fill="url(#cadGridZn)" />
       <!-- Horizontal Rails -->
-      <rect x="52" y="74" width="316" height="9" fill="#475569" />
-      <rect x="52" y="194" width="316" height="9" fill="#475569" />
+      <rect x="52" y="74" width="316" height="9" fill="#1e426b" />
+      <rect x="52" y="194" width="316" height="9" fill="#1e426b" />
       <!-- Spear-top Pickets -->
       {Array.from({ length: 13 }).map((_, i) => {
         const x = 66 + i * 24;
         return (
           <g>
-            <rect x={x} y="54" width="6" height="168" fill="#cbd5e1" />
-            <polygon points={`${x + 3},36 ${x - 1},54 ${x + 7},54`} fill="#f59e0b" />
+            <rect x={x} y="54" width="6" height="168" fill="#334155" />
+            <polygon points={`${x + 3},36 ${x - 1},54 ${x + 7},54`} fill="#f97316" />
           </g>
         );
       })}
-      <rect x="42" y="42" width="14" height="190" fill="#334155" stroke="#64748b" />
-      <rect x="364" y="42" width="14" height="190" fill="#334155" stroke="#64748b" />
+      <rect x="42" y="42" width="14" height="190" fill="#0b2a50" stroke="#1e426b" />
+      <rect x="364" y="42" width="14" height="190" fill="#0b2a50" stroke="#1e426b" />
     </svg>
   )}
 
   {type === 'iron' && (
     <svg viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="420" height="260" fill="#0b2a50" />
-      <path d="M56 76 Q210 22 364 76" stroke="#f59e0b" stroke-width="4" fill="none" />
-      <rect x="56" y="76" width="308" height="8" fill="#475569" />
-      <rect x="56" y="200" width="308" height="8" fill="#475569" />
+      <rect width="420" height="260" fill="#f4f7fc" />
+      <defs>
+        <pattern id="cadGridIr" width="20" height="20" patternUnits="userSpaceOnUse">
+          <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#dbe6f5" stroke-width="0.7" />
+        </pattern>
+      </defs>
+      <rect width="420" height="260" fill="url(#cadGridIr)" />
+      <path d="M56 76 Q210 22 364 76" stroke="#f97316" stroke-width="4" fill="none" />
+      <rect x="56" y="76" width="308" height="8" fill="#1e426b" />
+      <rect x="56" y="200" width="308" height="8" fill="#1e426b" />
       {Array.from({ length: 11 }).map((_, i) => {
         const x = 76 + i * 26;
-        return <rect x={x} y="62" width="5" height="156" fill="#cbd5e1" />;
+        return <rect x={x} y="62" width="5" height="156" fill="#334155" />;
       })}
-      <circle cx="210" cy="138" r="24" stroke="#f59e0b" stroke-width="2.5" fill="#181e26" />
-      <circle cx="210" cy="138" r="10" stroke="#cbd5e1" stroke-width="2" />
-      <rect x="44" y="48" width="16" height="184" fill="#334155" stroke="#64748b" />
-      <rect x="360" y="48" width="16" height="184" fill="#334155" stroke="#64748b" />
+      <circle cx="210" cy="138" r="24" stroke="#f97316" stroke-width="2.8" fill="#ffffff" />
+      <circle cx="210" cy="138" r="10" stroke="#0b2a50" stroke-width="2" />
+      <rect x="44" y="48" width="16" height="184" fill="#0b2a50" stroke="#1e426b" />
+      <rect x="360" y="48" width="16" height="184" fill="#0b2a50" stroke="#1e426b" />
     </svg>
   )}
 
   {type === 'airport' && (
     <svg viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="420" height="260" fill="#0b2a50" />
+      <rect width="420" height="260" fill="#f4f7fc" />
       <defs>
+        <pattern id="cadGridAir" width="20" height="20" patternUnits="userSpaceOnUse">
+          <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#dbe6f5" stroke-width="0.7" />
+        </pattern>
         <pattern id="meshAir" width="24" height="8" patternUnits="userSpaceOnUse">
-          <path d="M 24 0 L 0 0 0 8" fill="none" stroke="#94a3b8" stroke-width="1.2" />
+          <path d="M 24 0 L 0 0 0 8" fill="none" stroke="#334155" stroke-width="1.2" />
         </pattern>
       </defs>
+      <rect width="420" height="260" fill="url(#cadGridAir)" />
       <!-- Concertina Razor Wire Coils on top -->
       {Array.from({ length: 10 }).map((_, i) => (
-        <circle cx={78 + i * 29} cy="48" r="19" stroke="#f59e0b" stroke-width="1.6" fill="none" />
+        <circle cx={78 + i * 29} cy="48" r="19" stroke="#f97316" stroke-width="1.8" fill="none" />
       ))}
       <!-- Y-Posts -->
-      <path d="M56 76 L38 40 M56 76 L74 40" stroke="#94a3b8" stroke-width="4" />
-      <path d="M364 76 L346 40 M364 76 L382 40" stroke="#94a3b8" stroke-width="4" />
-      <rect x="49" y="76" width="14" height="156" fill="#334155" stroke="#64748b" />
-      <rect x="357" y="76" width="14" height="156" fill="#334155" stroke="#64748b" />
-      <rect x="63" y="80" width="294" height="148" fill="url(#meshAir)" stroke="#cbd5e1" stroke-width="1.5" />
+      <path d="M56 76 L38 40 M56 76 L74 40" stroke="#0b2a50" stroke-width="4" />
+      <path d="M364 76 L346 40 M364 76 L382 40" stroke="#0b2a50" stroke-width="4" />
+      <rect x="49" y="76" width="14" height="156" fill="#0b2a50" stroke="#1e426b" />
+      <rect x="357" y="76" width="14" height="156" fill="#0b2a50" stroke="#1e426b" />
+      <rect x="63" y="80" width="294" height="148" fill="#ffffff" fill-opacity="0.75" />
+      <rect x="63" y="80" width="294" height="148" fill="url(#meshAir)" stroke="#1e3a5f" stroke-width="1.5" />
     </svg>
   )}
 </div>
@@ -147,7 +179,8 @@ const { type, variant = 'card' } = Astro.props;
   .diagram-box {
     width: 100%;
     overflow: hidden;
-    background: #181e26;
+    background: #f4f7fc;
+    border: 1px solid #dbe6f5;
     border-radius: var(--radius-sm);
   }
 
