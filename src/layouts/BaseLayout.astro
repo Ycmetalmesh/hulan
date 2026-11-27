@@ -63,20 +63,21 @@ const schemas = schemaJson
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content={SITE.brand} />
 
-    <!-- Typography: Inter + Montserrat (EN/ES), Cairo (AR RTL) -->
+    <!-- Typography: Non-blocking async load so page renders instantly even if Google Fonts is slow -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    {locale === 'ar' ? (
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
       <link
-        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap"
         rel="stylesheet"
-      />
-    ) : (
-      <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap"
-        rel="stylesheet"
       />
-    )}
+    </noscript>
 
     {schemas.map((item) => (
       <script type="application/ld+json" set:html={JSON.stringify(item)} />
