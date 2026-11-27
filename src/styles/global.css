@@ -1,24 +1,38 @@
-/* YueChu Fence — Industrial Security Design System (Style A)
-   Fully LTR & RTL compatible using CSS Logical Properties */
+/* YueChu Fence — Official YueChu Brand Blue + Safety Orange (Light Industrial Theme)
+   Aligned with ycmetalmesh.com brand palette (#0b2a50 / #155eef / #f0f5ff) + Safety Orange (#f97316) */
 
 :root {
-  --bg-dark: #14181d;
-  --bg-dark-2: #1c222a;
-  --bg-dark-3: #242c37;
-  --border-dark: #2c3542;
+  /* YueChu Brand Blues (matched to ycmetalmesh.com) */
+  --brand-blue-50: #f0f5ff;
+  --brand-blue-100: #dce8ff;
+  --brand-blue-500: #155eef;
+  --brand-blue-600: #0b4fe5;
+  --brand-navy-700: #1e426b;
+  --brand-navy-800: #12365f;
+  --brand-navy-900: #0b2a50;
+  --brand-navy-950: #071f3d;
 
-  --accent: #f59e0b;
-  --accent-hover: #d97706;
-  --accent-soft: rgba(245, 158, 11, 0.14);
+  /* Dark accent sections (Factory, RFQ, Footer) — rich YueChu Navy, not near-black */
+  --bg-dark: var(--brand-navy-900);
+  --bg-dark-2: var(--brand-navy-800);
+  --bg-dark-3: var(--brand-navy-700);
+  --border-dark: #224b7a;
 
-  --bg-light: #f3f4f6;
+  /* Safety Orange for high-conversion CTAs & security highlights */
+  --accent: #f97316;
+  --accent-hover: #ea580c;
+  --accent-soft: rgba(249, 115, 22, 0.12);
+  --btn-primary-text: #ffffff;
+
+  /* Light Surfaces & Typography */
+  --bg-light: #f6f8fc;
   --bg-white: #ffffff;
-  --border-light: #e2e8f0;
+  --border-light: #d8e2ef;
 
-  --text-dark: #0f172a;
-  --text-muted: #475569;
-  --text-on-dark: #f8fafc;
-  --text-on-dark-muted: #94a3b8;
+  --text-dark: #0b1f3a;
+  --text-muted: #52647a;
+  --text-on-dark: #ffffff;
+  --text-on-dark-muted: #cbdcf2;
 
   --whatsapp: #25d366;
   --whatsapp-hover: #1ebe5d;
@@ -26,21 +40,16 @@
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Montserrat', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 
-  --radius-sm: 4px;
+  --radius-sm: 5px;
   --radius-md: 8px;
   --radius-lg: 12px;
 
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
-  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
-  --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.14);
+  --shadow-sm: 0 1px 2px rgba(7, 31, 61, 0.07);
+  --shadow-md: 0 8px 24px rgba(7, 31, 61, 0.08);
+  --shadow-lg: 0 18px 42px rgba(7, 31, 61, 0.13);
 
   --container-max: 1280px;
   --header-height: 76px;
-}
-
-[dir='rtl'] {
-  --font-sans: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
-  --font-display: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
 }
 
 *,
@@ -50,6 +59,7 @@
 }
 
 html {
+  color-scheme: light;
   scroll-behavior: smooth;
   font-size: 16px;
 }
@@ -97,7 +107,7 @@ svg {
 }
 
 .section-dark {
-  background: var(--bg-dark);
+  background: linear-gradient(135deg, var(--brand-navy-900) 0%, var(--brand-navy-800) 100%);
   color: var(--text-on-dark);
 }
 
@@ -118,18 +128,23 @@ svg {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--brand-blue-500);
   margin-bottom: 10px;
 }
 
-[dir='rtl'] .section-eyebrow {
-  letter-spacing: 0;
+.section-dark .section-eyebrow {
+  color: var(--accent);
 }
 
 .section-title {
   font-size: clamp(1.65rem, 2.8vw, 2.35rem);
   font-weight: 800;
   margin-bottom: 12px;
+  color: var(--brand-navy-900);
+}
+
+.section-dark .section-title {
+  color: #ffffff;
 }
 
 .section-subtitle {
@@ -140,6 +155,131 @@ svg {
 
 .section-dark .section-subtitle {
   color: var(--text-on-dark-muted);
+}
+
+/* Light Header & Bright Hero — YueChu Brand Blue + Orange */
+.site-header {
+  background: #ffffff !important;
+  color: var(--brand-navy-900) !important;
+  border-bottom: 1px solid var(--border-light) !important;
+  box-shadow: 0 2px 10px rgba(7, 31, 61, 0.04);
+}
+
+.site-header .nav-link {
+  color: var(--text-dark) !important;
+}
+
+.site-header .nav-link:hover {
+  color: var(--brand-blue-500) !important;
+}
+
+.site-header .brand-text strong {
+  color: var(--brand-navy-900);
+}
+
+.site-header .brand-text small {
+  color: var(--text-muted) !important;
+}
+
+.site-header .brand-mark {
+  background: var(--brand-blue-500) !important;
+  color: #ffffff !important;
+}
+
+.site-header .mega-menu {
+  background: #ffffff !important;
+  border-color: var(--border-light) !important;
+  color: var(--text-dark) !important;
+}
+
+.site-header .mega-title {
+  color: var(--brand-blue-500) !important;
+}
+
+.site-header .mega-col a {
+  color: var(--text-dark) !important;
+}
+
+.site-header .mega-col a:hover {
+  color: var(--brand-blue-500) !important;
+}
+
+.site-header .mobile-toggle {
+  color: var(--brand-navy-900) !important;
+  border-color: var(--border-light) !important;
+}
+
+.site-header .mobile-drawer {
+  background: #ffffff !important;
+  border-top-color: var(--border-light) !important;
+}
+
+.site-header .mobile-drawer a:not(.btn) {
+  color: var(--text-dark) !important;
+  border-bottom-color: var(--border-light) !important;
+}
+
+.hero {
+  background: linear-gradient(180deg, #ffffff 0%, var(--brand-blue-50) 100%) !important;
+  color: var(--brand-navy-900) !important;
+}
+
+.hero-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(21, 94, 239, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(21, 94, 239, 0.055) 1px, transparent 1px) !important;
+}
+
+.hero-sub {
+  color: var(--text-muted) !important;
+}
+
+.hero-trust-list {
+  color: var(--brand-navy-900) !important;
+}
+
+.hero .badge-dark {
+  background: var(--brand-blue-100);
+  color: var(--brand-blue-600);
+  border-color: #bfd6ff;
+}
+
+.hero .btn-outline-light {
+  background: #ffffff;
+  color: var(--brand-navy-900);
+  border-color: var(--border-light);
+}
+
+.hero .btn-outline-light:hover {
+  border-color: var(--brand-blue-500);
+  color: var(--brand-blue-500);
+}
+
+.hero-card {
+  background: #ffffff !important;
+  border-color: var(--border-light) !important;
+  color: var(--brand-navy-900) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.hero-card-spec,
+.hero-card-foot small {
+  color: var(--text-muted) !important;
+}
+
+.trust-strip {
+  background: #ffffff !important;
+  color: var(--brand-navy-900) !important;
+  border-top: 1px solid var(--border-light) !important;
+  border-bottom: 1px solid var(--border-light) !important;
+}
+
+.trust-strip .trust-icon {
+  color: var(--brand-blue-500) !important;
+}
+
+.trust-strip small {
+  color: var(--text-muted) !important;
 }
 
 /* Buttons */
@@ -165,7 +305,7 @@ svg {
 
 .btn-primary {
   background: var(--accent);
-  color: #111827;
+  color: var(--btn-primary-text);
 }
 
 .btn-primary:hover {
@@ -175,7 +315,7 @@ svg {
 .btn-outline-light {
   background: transparent;
   color: var(--text-on-dark);
-  border-color: rgba(255, 255, 255, 0.32);
+  border-color: rgba(255, 255, 255, 0.35);
 }
 
 .btn-outline-light:hover {
@@ -184,14 +324,14 @@ svg {
 }
 
 .btn-outline-dark {
-  background: transparent;
-  color: var(--text-dark);
+  background: #ffffff;
+  color: var(--brand-navy-900);
   border-color: var(--border-light);
 }
 
 .btn-outline-dark:hover {
-  border-color: var(--accent);
-  color: var(--accent-hover);
+  border-color: var(--brand-blue-500);
+  color: var(--brand-blue-500);
 }
 
 .btn-whatsapp {
@@ -221,18 +361,19 @@ svg {
   border-radius: 999px;
   font-size: 0.76rem;
   font-weight: 600;
-  background: var(--accent-soft);
-  color: var(--accent-hover);
+  background: var(--brand-blue-50);
+  color: var(--brand-blue-500);
 }
 
 .section-dark .badge {
+  background: rgba(249, 115, 22, 0.16);
   color: var(--accent);
 }
 
 .badge-dark {
-  background: var(--bg-dark-3);
-  color: var(--text-on-dark);
-  border: 1px solid var(--border-dark);
+  background: var(--brand-blue-100);
+  color: var(--brand-navy-900);
+  border: 1px solid #c5dafc;
 }
 
 /* Cards */
@@ -246,7 +387,7 @@ svg {
 .card:hover {
   transform: translateY(-3px);
   box-shadow: var(--shadow-md);
-  border-color: rgba(245, 158, 11, 0.45);
+  border-color: rgba(21, 94, 239, 0.4);
 }
 
 /* Form Elements */
@@ -281,8 +422,8 @@ svg {
 .form-field input:focus,
 .form-field select:focus,
 .form-field textarea:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
+  border-color: var(--brand-blue-500);
+  box-shadow: 0 0 0 3px rgba(21, 94, 239, 0.12);
 }
 
 /* Tables */
@@ -309,14 +450,14 @@ svg {
 }
 
 .spec-table thead th {
-  background: var(--bg-dark);
-  color: var(--text-on-dark);
+  background: var(--brand-navy-900);
+  color: #ffffff;
   font-weight: 600;
   white-space: nowrap;
 }
 
 .spec-table tbody tr:nth-child(even) {
-  background: #f8fafc;
+  background: var(--bg-light);
 }
 
 .spec-table tbody tr:last-child td {
@@ -332,13 +473,12 @@ svg {
   padding: 10px 12px;
   border: 1px dashed #94a3b8;
   border-radius: var(--radius-sm);
-  background: #f8fafc;
-  color: #475569;
+  background: var(--bg-light);
+  color: var(--text-muted);
   font-size: 0.78rem;
   margin-bottom: 14px;
 }
 
-/* Responsive helpers */
 @media (max-width: 768px) {
   .section {
     padding-block: 48px;
