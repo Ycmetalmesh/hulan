@@ -1,0 +1,802 @@
+---
+import {
+  ChevronRight,
+  CheckCircle2,
+  Download,
+  FileCheck2,
+  Package,
+  HelpCircle,
+  MessageCircle,
+  Send,
+} from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FenceDiagram from './FenceDiagram.astro';
+import RfqForm from './RfqForm.astro';
+import { UI_COPY, getLocalizedPath, type Locale } from '../i18n/ui';
+import { SITE } from '../data/site';
+import { PRODUCTS, type ProductItem } from '../data/products';
+
+interface Props {
+  locale: Locale;
+  product: ProductItem;
+}
+
+const { locale, product } = Astro.props;
+const t = UI_COPY[locale];
+const p = product.locales[locale];
+const canonicalPath = `/products/${product.slug}/`;
+const homeUrl = getLocalizedPath('/', locale);
+const related = PRODUCTS.filter((item) => item.slug !== product.slug).slice(0, 3);
+
+const productSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: p.name,
+  description: p.seoDescription,
+  brand: {
+    '@type': 'Brand',
+    name: SITE.brand,
+  },
+  manufacturer: {
+    '@type': 'Organization',
+    name: SITE.companyLegal,
+  },
+  sku: product.slug.toUpperCase(),
+  category: p.categoryLabel,
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: p.faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  locale={locale}
+  canonicalPath={canonicalPath}
+  title={p.seoTitle}
+  description={p.seoDescription}
+  schemaJson={[productSchema, faqSchema]}
+  hasMobileProductBar={true}
+>
+  <!-- Breadcrumb Header -->
+  <div class="breadcrumb-bar">
+    <div class="container">
+      <nav aria-label="Breadcrumb" class="breadcrumb">
+        <a href={homeUrl}>{t.nav.home}</a>
+        <ChevronRight size={14} class="bc-sep" />
+        <a href={`${homeUrl}#products`}>{p.categoryLabel}</a>
+        <ChevronRight size={14} class="bc-sep" />
+        <span aria-current="page">{p.shortName}</span>
+      </nav>
+    </div>
+  </div>
+
+  <!-- 3-Column Product Architecture (Matches ycmetalmesh.com UX in Style A Industrial Security) -->
+  <div class="container product-shell">
+    <!-- LEFT COLUMN: Sticky Product Navigation -->
+    <aside class="left-sidebar">
+      <div class="sidebar-card">
+        <h2 class="sidebar-title">{t.productPage.sidebarTitle}</h2>
+        <ul class="sidebar-nav">
+          {PRODUCTS.map((item) => {
+            const active = item.slug === product.slug;
+            return (
+              <li>
+                <a
+                  href={getLocalizedPath(`/products/${item.slug}/`, locale)}
+                  class={active ? 'active' : ''}
+                >
+                  <span>{item.locales[locale].shortName}</span>
+                  <small>HS {item.hsCode.split('/')[0].trim()}</small>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
+      <div class="sidebar-card sidebar-trust">
+        <strong>Anping Yuechu Factory</strong>
+        <ul>
+          <li>21+ Years Manufacturing</li>
+          <li>6,000 ㎡ Production Base</li>
+          <li>ISO 9001 & SGS / BV Reports</li>
+          <li>SASO / SABER Export Ready</li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- CENTER COLUMN: Technical Content -->
+    <article class="center-content">
+      <!-- Hero Gallery + Core Parameter Summary -->
+      <section class="prod-hero">
+        <span class="badge">{p.categoryLabel}</span>
+        <h1>{p.name}</h1>
+        <p class="prod-tagline">{p.tagline}</p>
+
+        <div class="gallery-wrap">
+          <FenceDiagram type={product.diagramType} variant="detail" />
+          <div class="quick-meta-grid">
+            <div class="qmeta">
+              <small>{t.productPage.hsCode}</small>
+              <strong>{product.hsCode}</strong>
+            </div>
+            <div class="qmeta">
+              <small>{t.productPage.moq}</small>
+              <strong>{product.moq}</strong>
+            </div>
+            <div class="qmeta">
+              <small>{t.productPage.leadTime}</small>
+              <strong>{product.leadTime}</strong>
+            </div>
+            <div class="qmeta">
+              <small>{t.productPage.standard}</small>
+              <strong>{product.standardRef}</strong>
+            </div>
+          </div>
+        </div>
+
+        <ul class="summary-bullets">
+          {p.summaryBullets.map((b) => (
+            <li>
+              <CheckCircle2 size={17} />
+              <span>{b}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div class="prod-hero-actions">
+          <a href="#product-rfq-mobile" class="btn btn-primary">{t.sections.requestQuote}</a>
+          <button type="button" class="btn btn-outline-dark" data-open-catalog>
+            <Download size={16} />
+            <span>{t.productPage.downloadReport}</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Technical Specification Table -->
+      <section class="content-block" id="specs">
+        <h2>{t.productPage.specsTitle}</h2>
+        <div class="table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Standard Export Spec</th>
+                <th>Custom Options</th>
+              </tr>
+            </thead>
+            <tbody>
+              {p.specs.map((row) => (
+                <tr>
+                  <td><strong>{row.param}</strong></td>
+                  <td>{row.standard}</td>
+                  <td>{row.options}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section class="content-block" id="features">
+        <h2>{t.productPage.featuresTitle}</h2>
+        <div class="features-grid">
+          {p.features.map((f) => (
+            <div class="feature-card">
+              <h3>{f.title}</h3>
+              <p>{f.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Applications -->
+      <section class="content-block" id="applications">
+        <h2>{t.productPage.applicationsTitle}</h2>
+        <div class="app-tags">
+          {p.applications.map((app) => (
+            <span class="app-tag">{app}</span>
+          ))}
+        </div>
+      </section>
+
+      <!-- Matching Posts & Accessories -->
+      <section class="content-block" id="accessories">
+        <h2>{t.productPage.accessoriesTitle}</h2>
+        <div class="acc-list">
+          {p.accessories.map((acc) => (
+            <div class="acc-item">
+              <strong>{acc.name}</strong>
+              <span>{acc.spec}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Test Reports & Catalog Download -->
+      <section class="content-block report-banner" id="reports">
+        <div class="report-banner-text">
+          <div class="report-title">
+            <FileCheck2 size={22} />
+            <h2>{t.productPage.reportsTitle}</h2>
+          </div>
+          <p>{t.productPage.reportsDesc}</p>
+        </div>
+        <button type="button" class="btn btn-primary" data-open-catalog>
+          <Download size={16} />
+          <span>{t.productPage.downloadReport}</span>
+        </button>
+      </section>
+
+      <!-- Related Projects -->
+      <section class="content-block" id="projects">
+        <h2>{t.productPage.projectsTitle}</h2>
+        <div class="proj-list">
+          {p.projects.map((proj) => (
+            <div class="proj-row">
+              <div>
+                <strong>{proj.title}</strong>
+                <small>{proj.location}</small>
+              </div>
+              <span class="proj-scope">{proj.scope}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Packaging & Container Loading -->
+      <section class="content-block" id="packaging">
+        <div class="block-head">
+          <Package size={20} />
+          <h2>{t.productPage.packagingTitle}</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="spec-table">
+            <tbody>
+              {p.packaging.map((pk) => (
+                <tr>
+                  <td><strong>{pk.item}</strong></td>
+                  <td>{pk.detail}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="content-block" id="faq">
+        <div class="block-head">
+          <HelpCircle size={20} />
+          <h2>{t.productPage.faqTitle}</h2>
+        </div>
+        <div class="faq-list">
+          {p.faqs.map((item, idx) => (
+            <details class="faq-item" open={idx === 0}>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <!-- Mobile/Inline RFQ Anchor -->
+      <section class="content-block mobile-inline-rfq" id="product-rfq-mobile">
+        <h2>{t.productPage.rfqTitle}</h2>
+        <p class="rfq-note">{t.productPage.rfqNote}</p>
+        <RfqForm locale={locale} defaultProduct={p.shortName} idPrefix="inline-rfq" />
+      </section>
+
+      <!-- Related Products -->
+      <section class="content-block">
+        <h2>{t.productPage.relatedTitle}</h2>
+        <div class="related-grid">
+          {related.map((rel) => (
+            <a href={getLocalizedPath(`/products/${rel.slug}/`, locale)} class="card rel-card">
+              <FenceDiagram type={rel.diagramType} />
+              <div class="rel-body">
+                <strong>{rel.locales[locale].shortName}</strong>
+                <small>HS {rel.hsCode}</small>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    </article>
+
+    <!-- RIGHT COLUMN: Sticky RFQ Box -->
+    <aside class="right-sidebar">
+      <div class="rfq-sticky-card">
+        <div class="rfq-sticky-head">
+          <span class="badge">FACTORY DIRECT · NO MIDDLEMAN</span>
+          <h3>{t.productPage.rfqTitle}</h3>
+          <p>{t.productPage.rfqNote}</p>
+        </div>
+        <RfqForm locale={locale} defaultProduct={p.shortName} compact={true} idPrefix="sticky-rfq" />
+      </div>
+    </aside>
+  </div>
+
+  <!-- Mobile Sticky Bottom Inquiry Bar (mirrors existing ycmetalmesh.com UX) -->
+  <div class="mobile-bottom-bar">
+    <a href="#product-rfq-mobile" class="btn btn-primary">
+      <Send size={15} />
+      <span>{t.sections.requestQuote}</span>
+    </a>
+    <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+      <MessageCircle size={15} />
+      <span>WhatsApp</span>
+    </a>
+  </div>
+</BaseLayout>
+
+<style>
+  .breadcrumb-bar {
+    background: var(--bg-light);
+    border-bottom: 1px solid var(--border-light);
+    padding-block: 12px;
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+
+  .breadcrumb a:hover {
+    color: var(--accent-hover);
+  }
+
+  [dir='rtl'] .bc-sep {
+    transform: rotate(180deg);
+  }
+
+  /* 3-Column Grid */
+  .product-shell {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr) 310px;
+    gap: 28px;
+    padding-block: 32px 64px;
+    align-items: start;
+  }
+
+  /* Left Sidebar */
+  .left-sidebar {
+    position: sticky;
+    top: calc(var(--header-height) + 20px);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .sidebar-card {
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 16px;
+  }
+
+  .sidebar-title {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--accent);
+  }
+
+  .sidebar-nav {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .sidebar-nav a {
+    display: flex;
+    flex-direction: column;
+    padding: 9px 10px;
+    border-radius: var(--radius-sm);
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    border-inline-start: 3px solid transparent;
+  }
+
+  .sidebar-nav a small {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  .sidebar-nav a:hover {
+    background: var(--bg-light);
+  }
+
+  .sidebar-nav a.active {
+    background: var(--bg-dark);
+    color: #ffffff;
+    border-inline-start-color: var(--accent);
+  }
+
+  .sidebar-nav a.active small {
+    color: var(--accent);
+  }
+
+  .sidebar-trust {
+    background: var(--bg-dark);
+    color: var(--text-on-dark);
+    border-color: var(--border-dark);
+    font-size: 0.84rem;
+  }
+
+  .sidebar-trust strong {
+    display: block;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .sidebar-trust ul {
+    padding-inline-start: 16px;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    color: #cbd5e1;
+  }
+
+  /* Center Content */
+  .prod-hero h1 {
+    font-size: clamp(1.6rem, 2.5vw, 2.15rem);
+    margin: 10px 0 10px;
+  }
+
+  .prod-tagline {
+    color: var(--text-muted);
+    font-size: 0.98rem;
+    margin: 0 0 20px;
+  }
+
+  .quick-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .qmeta {
+    background: var(--bg-light);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+  }
+
+  .qmeta small {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+  }
+
+  .qmeta strong {
+    font-size: 0.84rem;
+    color: var(--text-dark);
+  }
+
+  .summary-bullets {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .summary-bullets li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 0.92rem;
+  }
+
+  .summary-bullets svg {
+    color: var(--accent-hover);
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  .prod-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .content-block {
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border-light);
+  }
+
+  .content-block h2 {
+    font-size: 1.35rem;
+    margin-bottom: 16px;
+  }
+
+  .block-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    color: var(--text-dark);
+  }
+
+  .block-head svg {
+    color: var(--accent-hover);
+  }
+
+  .block-head h2 {
+    margin: 0;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .feature-card {
+    background: var(--bg-light);
+    border: 1px solid var(--border-light);
+    border-inline-start: 3px solid var(--accent);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+  }
+
+  .feature-card h3 {
+    font-size: 0.98rem;
+    margin-bottom: 6px;
+  }
+
+  .feature-card p {
+    font-size: 0.87rem;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .app-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .app-tag {
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-dark);
+    color: #f8fafc;
+    font-size: 0.86rem;
+    font-weight: 500;
+  }
+
+  .acc-list,
+  .proj-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .acc-item,
+  .proj-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+  }
+
+  .acc-item span,
+  .proj-scope {
+    color: var(--text-muted);
+    text-align: end;
+  }
+
+  .proj-row small {
+    display: block;
+    color: var(--accent-hover);
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  .report-banner {
+    background: var(--bg-dark);
+    color: var(--text-on-dark);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    border-top: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .report-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent);
+  }
+
+  .report-title h2 {
+    color: #ffffff;
+    margin: 0 0 6px;
+    font-size: 1.15rem;
+  }
+
+  .report-banner p {
+    color: var(--text-on-dark-muted);
+    font-size: 0.88rem;
+    margin: 0;
+    max-width: 440px;
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .faq-item {
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    background: #ffffff;
+  }
+
+  .faq-item summary {
+    font-weight: 600;
+    font-size: 0.94rem;
+    cursor: pointer;
+  }
+
+  .faq-item p {
+    margin: 10px 0 0;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .rel-card {
+    overflow: hidden;
+  }
+
+  .rel-body {
+    padding: 12px;
+  }
+
+  .rel-body strong {
+    display: block;
+    font-size: 0.88rem;
+  }
+
+  .rel-body small {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+  }
+
+  /* Right Sidebar: Sticky RFQ */
+  .right-sidebar {
+    position: sticky;
+    top: calc(var(--header-height) + 20px);
+  }
+
+  .rfq-sticky-card {
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-top: 4px solid var(--accent);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .rfq-sticky-head h3 {
+    font-size: 1.08rem;
+    margin: 10px 0 6px;
+  }
+
+  .rfq-sticky-head p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin: 0 0 16px;
+  }
+
+  .mobile-inline-rfq {
+    display: none;
+  }
+
+  .rfq-note {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin: -8px 0 18px;
+  }
+
+  /* Mobile Fixed Bottom Bar */
+  .mobile-bottom-bar {
+    display: none;
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 85;
+    background: var(--bg-dark);
+    border-top: 1px solid var(--border-dark);
+    padding: 10px 14px;
+    gap: 10px;
+  }
+
+  .mobile-bottom-bar .btn {
+    flex: 1;
+  }
+
+  @media (max-width: 1120px) {
+    .product-shell {
+      grid-template-columns: 210px minmax(0, 1fr);
+    }
+    .right-sidebar {
+      display: none;
+    }
+    .mobile-inline-rfq {
+      display: block;
+    }
+  }
+
+  @media (max-width: 820px) {
+    .product-shell {
+      grid-template-columns: 1fr;
+    }
+    .left-sidebar {
+      display: none;
+    }
+    .quick-meta-grid,
+    .features-grid,
+    .related-grid {
+      grid-template-columns: 1fr;
+    }
+    .acc-item,
+    .proj-row {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .acc-item span,
+    .proj-scope {
+      text-align: start;
+    }
+    .mobile-bottom-bar {
+      display: flex;
+    }
+  }
+</style>

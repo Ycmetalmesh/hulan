@@ -1,0 +1,833 @@
+---
+import {
+  ShieldCheck,
+  Factory,
+  Award,
+  Globe2,
+  ArrowRight,
+  Download,
+  CheckCircle2,
+  Layers,
+  Truck,
+  FileCheck2,
+  Play,
+} from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FenceDiagram from './FenceDiagram.astro';
+import RfqForm from './RfqForm.astro';
+import { UI_COPY, getLocalizedPath, type Locale } from '../i18n/ui';
+import { SITE } from '../data/site';
+import { PRODUCTS } from '../data/products';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI_COPY[locale];
+
+const seoMap: Record<Locale, { title: string; desc: string }> = {
+  en: {
+    title: 'YueChu Fence | Perimeter Security Fencing & 358 Anti-Climb Fence Manufacturer',
+    desc: 'Direct Anping factory (21+ years, 6,000㎡) manufacturing 358 anti-climb security fence, 3D curved welded mesh, stadium fence, zinc steel & airport perimeter fencing. ISO 9001, SGS/BV, SASO ready.',
+  },
+  ar: {
+    title: 'YueChu Fence | مصنع السياج الأمني المحيطي وسياج 358 المضاد للتسلق',
+    desc: 'مصنع مباشر في أنبينغ بخبرة +21 عاماً لتصنيع سياج 358 المضاد للتسلق، السياج المنحني 3D، سياج الملاعب والمطارات. معتمد ISO 9001 وفحص SGS وجاهز لتصدير الخليج.',
+  },
+  es: {
+    title: 'YueChu Fence | Fabricante de Cercado Perimetral y Malla Antiescalada 358',
+    desc: 'Fábrica directa en Anping (+21 años) de malla antiescalada 358, malla plegada 3D, cercos deportivos y perimetrales. ISO 9001 e informes SGS/BV para exportación a Sudamérica.',
+  },
+};
+
+const whyItems =
+  locale === 'ar'
+    ? [
+        { title: 'مصنع مباشر في أنبينغ (+21 عاماً)', desc: 'تحكم كامل من سحب السلك واللحام حتى الجلفنة وطلاء البودرة بدون وسطاء.' },
+        { title: 'مقاومة تآكل +1,000 ساعة رش ملحي', desc: 'جلفنة على الساخن ثقيلة مع طلاء بوليستر مقاوم للأشعة فوق البنفسجية لبيئة الخليج.' },
+        { title: 'جاهزية شهادات الشرق الأوسط وأمريكا الجنوبية', desc: 'تقارير فحص SGS/BV مع دعم متطلبات SASO/SABER للسعودية وESMA للإمارات.' },
+        { title: 'شحن حاويات 20GP و 40HQ محسّن', desc: 'تغليف فولاذي احترافي وتجهيز خطة تحميل كاملة لتقليل تكلفة الشحن البحري.' },
+      ]
+    : locale === 'es'
+      ? [
+          { title: 'Fábrica Directa en Anping (+21 Años)', desc: 'Control total desde trefilado y soldadura hasta galvanizado y recubrimiento.' },
+          { title: 'Resistencia +1,000h Niebla Salina', desc: 'Galvanizado en caliente + pintura electrostática UV para zonas costeras y mineras.' },
+          { title: 'Cumplimiento Internacional SGS / BV', desc: 'Informes de calibre, espesor de zinc y documentación aduanera completa.' },
+          { title: 'Carga Optimizada 20GP / 40HQ', desc: 'Empaque en pallets metálicos para maximizar volumen y reducir flete marítimo.' },
+        ]
+      : [
+          { title: 'Direct Anping Factory (21+ Years)', desc: 'Full in-house control from wire drawing and welding to hot-dip galvanizing and powder coating—zero trading markups.' },
+          { title: '1,000h+ Salt Spray Durability', desc: 'Heavy zinc coating paired with UV-stabilized polyester powder engineered for Gulf coastal heat and South American climates.' },
+          { title: 'Middle East & LATAM Export Compliance', desc: 'SGS / BV third-party mechanical & coating reports, plus SASO / SABER and ESMA tender documentation.' },
+          { title: 'Container-Optimized 20GP / 40HQ Loading', desc: 'Steel palletized export packing with CAD loading layouts to minimize landed freight cost per linear meter.' },
+        ];
+
+const processSteps =
+  locale === 'ar'
+    ? ['01 سحب الأسلاك', '02 اللحام المقاوم الآلي', '03 الجلفنة على الساخن', '04 طلاء البودرة الإلكتروستاتيكي', '05 فحص الجودة والرش الملحي', '06 التغليف وتحميل الحاويات']
+    : locale === 'es'
+      ? ['01 Trefilado de Alambre', '02 Soldadura Automática', '03 Galvanizado en Caliente', '04 Pintura Electrostática', '05 Control QC y Niebla Salina', '06 Embalaje y Contenedores']
+      : ['01 Wire Drawing', '02 Automated Welding', '03 Hot-Dip Galvanizing', '04 Powder Coating', '05 QC & Salt Spray Test', '06 Export Pallet Packing'];
+
+const certCards = [
+  { code: 'ISO 9001:2015', title: locale === 'ar' ? 'نظام إدارة الجودة الصناعية' : 'Quality Management System', detail: 'Audited Anping production base' },
+  { code: 'SGS / BV', title: locale === 'ar' ? 'تقارير فحص القطر والشد والزنك' : 'Zinc, Tensile & Wire Gauge Reports', detail: 'Third-party pre-shipment verified' },
+  { code: '1,000h+ NSS', title: locale === 'ar' ? 'تقرير اختبار الرش الملحي' : 'Salt Spray Corrosion Report', detail: 'ISO 9227 coastal durability' },
+  { code: 'SASO / SABER', title: locale === 'ar' ? 'تأهيل تصدير السعودية والإمارات' : 'Middle East & EN 10223 Compliance', detail: 'Saudi Arabia, UAE, Qatar & EU' },
+];
+
+const featuredProjects = [
+  {
+    region: locale === 'ar' ? 'الرياض، السعودية' : 'Riyadh, Saudi Arabia',
+    title: locale === 'ar' ? 'محيط المنطقة اللوجستية الصناعية' : 'Industrial Logistics Perimeter',
+    spec: '4,800 m · 3.0 m High 358 Anti-Climb Fence + Concertina Coil',
+  },
+  {
+    region: locale === 'ar' ? 'جبل علي، الإمارات' : 'Jebel Ali, UAE',
+    title: locale === 'ar' ? 'سياج المنطقة الحرة والمستودعات' : 'Port Bonded Warehouse Boundary',
+    spec: '2,150 m · 2.8 m Marine-Grade HDG + RAL 9005 358 Fence',
+  },
+  {
+    region: locale === 'ar' ? 'أتاكاما، تشيلي' : 'Atacama, Chile',
+    title: locale === 'ar' ? 'محطة الطاقة الشمسية ومحطة التحويل' : 'Solar Substation Security Perimeter',
+    spec: '3,200 m · 2.4 m 358 Fence & 3D Curved Mesh System',
+  },
+];
+---
+
+<BaseLayout
+  locale={locale}
+  canonicalPath="/"
+  title={seoMap[locale].title}
+  description={seoMap[locale].desc}
+>
+  <!-- 1. HERO BANNER -->
+  <section class="hero">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="badge badge-dark">{t.hero.eyebrow}</span>
+        <h1>{t.hero.title}</h1>
+        <p class="hero-sub">{t.hero.subtitle}</p>
+
+        <div class="hero-ctas">
+          <a href="#rfq" class="btn btn-primary">
+            <span>{t.hero.ctaPrimary}</span>
+            <ArrowRight size={17} />
+          </a>
+          <button type="button" class="btn btn-outline-light" data-open-catalog>
+            <Download size={17} />
+            <span>{t.hero.ctaSecondary}</span>
+          </button>
+        </div>
+
+        <ul class="hero-trust-list">
+          {t.hero.trustPoints.map((pt) => (
+            <li>
+              <CheckCircle2 size={16} />
+              <span>{pt}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card">
+          <div class="hero-card-head">
+            <span class="badge">FLAGSHIP SYSTEM · HS 7314.20</span>
+            <span class="hero-card-spec">76.2 × 12.7 mm</span>
+          </div>
+          <FenceDiagram type="358" variant="hero" />
+          <div class="hero-card-foot">
+            <div>
+              <strong>358 Anti-Climb Security Fence</strong>
+              <small>4.0 mm Wire · HDG + Powder Coated · 1,000h+ Salt Spray</small>
+            </div>
+            <a href={getLocalizedPath('/products/358-anti-climb-fence/', locale)} class="btn btn-primary btn-sm">
+              {t.sections.viewSpecs}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. TRUST STRIP -->
+  <section class="trust-strip">
+    <div class="container trust-grid">
+      {t.trustStrip.map((item) => (
+        <div class="trust-item">
+          <ShieldCheck size={20} class="trust-icon" />
+          <div>
+            <strong>{item.label}</strong>
+            <small>{item.sub}</small>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 3. SIX PRODUCT CATEGORIES -->
+  <section class="section" id="products">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">{t.sections.productsEyebrow}</span>
+        <h2 class="section-title">{t.sections.productsTitle}</h2>
+        <p class="section-subtitle">{t.sections.productsSub}</p>
+      </div>
+
+      <div class="products-grid">
+        {PRODUCTS.map((product) => {
+          const p = product.locales[locale];
+          const url = getLocalizedPath(`/products/${product.slug}/`, locale);
+          return (
+            <article class="card product-card">
+              <a href={url} class="product-thumb">
+                <FenceDiagram type={product.diagramType} />
+                <span class="hs-tag">HS {product.hsCode}</span>
+              </a>
+              <div class="product-body">
+                <span class="product-cat">{p.categoryLabel}</span>
+                <h3>
+                  <a href={url}>{p.shortName}</a>
+                </h3>
+                <p>{p.tagline}</p>
+                <div class="product-foot">
+                  <a href={url} class="btn btn-outline-dark btn-sm">
+                    {t.sections.viewSpecs}
+                  </a>
+                  <a href="#rfq" class="btn btn-primary btn-sm">
+                    {t.sections.requestQuote}
+                  </a>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. WHY CHOOSE US -->
+  <section class="section section-muted">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">{t.sections.whyEyebrow}</span>
+        <h2 class="section-title">{t.sections.whyTitle}</h2>
+      </div>
+      <div class="why-grid">
+        {whyItems.map((item, idx) => (
+          <div class="why-card">
+            <span class="why-num">0{idx + 1}</span>
+            <h3>{item.title}</h3>
+            <p>{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. FACTORY STRENGTH (Animated Counters + Video Placeholder) -->
+  <section class="section section-dark" id="factory">
+    <div class="container factory-grid">
+      <div>
+        <span class="section-eyebrow">{t.sections.factoryEyebrow}</span>
+        <h2 class="section-title">{t.sections.factoryTitle}</h2>
+        <p class="section-subtitle">{t.sections.factorySub}</p>
+
+        <div class="stats-grid">
+          {SITE.factoryStats.map((st) => (
+            <div class="stat-box">
+              <strong data-counter={st.value} data-suffix={st.suffix}>
+                {st.value.toLocaleString()}{st.suffix}
+              </strong>
+              <span>{locale === 'ar' ? st.labelAr : locale === 'es' ? st.labelEs : st.labelEn}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="factory-media">
+        <div class="video-placeholder">
+          <div class="play-ring"><Play size={28} /></div>
+          <strong>Anping Yuechu Metal Products Co., Ltd.</strong>
+          <span>6,000 ㎡ Welding, Galvanizing & Powder Coating Lines · Ready for Real Factory Video</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PRODUCTION PROCESS (6 Stages) -->
+  <section class="section" id="process">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">{t.sections.processEyebrow}</span>
+        <h2 class="section-title">{t.sections.processTitle}</h2>
+      </div>
+      <div class="process-grid">
+        {processSteps.map((step) => (
+          <div class="process-step">
+            <Layers size={20} class="process-icon" />
+            <strong>{step}</strong>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CERTIFICATES & TEST REPORTS -->
+  <section class="section section-muted" id="certificates">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">{t.sections.certsEyebrow}</span>
+        <h2 class="section-title">{t.sections.certsTitle}</h2>
+        <p class="section-subtitle">{t.sections.certsSub}</p>
+      </div>
+      <div class="certs-grid">
+        {certCards.map((cert) => (
+          <div class="cert-card">
+            <div class="cert-head">
+              <FileCheck2 size={22} class="cert-icon" />
+              <span class="cert-code">{cert.code}</span>
+            </div>
+            <h3>{cert.title}</h3>
+            <p>{cert.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FEATURED PROJECTS -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">{t.sections.projectsEyebrow}</span>
+        <h2 class="section-title">{t.sections.projectsTitle}</h2>
+      </div>
+      <div class="projects-grid">
+        {featuredProjects.map((proj) => (
+          <article class="card project-card">
+            <div class="project-top">
+              <Globe2 size={18} />
+              <span>{proj.region}</span>
+            </div>
+            <h3>{proj.title}</h3>
+            <p>{proj.spec}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. QUICK RFQ SECTION -->
+  <section class="section section-dark" id="rfq">
+    <div class="container rfq-section-grid">
+      <div>
+        <span class="section-eyebrow">{t.sections.rfqEyebrow}</span>
+        <h2 class="section-title">{t.sections.rfqTitle}</h2>
+        <p class="section-subtitle">{t.sections.rfqSub}</p>
+        <div class="rfq-highlights">
+          <div class="rfq-hl"><Factory size={18} /><span>Direct Anping Factory — No Middleman</span></div>
+          <div class="rfq-hl"><Award size={18} /><span>SGS / BV Inspection & SASO Ready</span></div>
+          <div class="rfq-hl"><Truck size={18} /><span>20GP / 40HQ Container Loading Optimization</span></div>
+        </div>
+      </div>
+
+      <div class="rfq-card-wrap">
+        <RfqForm locale={locale} idPrefix="home-rfq" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .hero {
+    position: relative;
+    background: var(--bg-dark);
+    color: var(--text-on-dark);
+    padding-block: 64px 72px;
+    overflow: hidden;
+  }
+
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    background-size: 36px 36px;
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.15fr 0.95fr;
+    gap: 44px;
+    align-items: center;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 3.6vw, 3rem);
+    font-weight: 800;
+    margin: 16px 0;
+    letter-spacing: -0.02em;
+  }
+
+  [dir='rtl'] .hero h1 {
+    letter-spacing: 0;
+  }
+
+  .hero-sub {
+    color: var(--text-on-dark-muted);
+    font-size: 1.02rem;
+    margin: 0 0 26px;
+    max-width: 600px;
+  }
+
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 26px;
+  }
+
+  .hero-trust-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 18px;
+    font-size: 0.88rem;
+    color: #cbd5e1;
+  }
+
+  .hero-trust-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .hero-trust-list svg {
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .hero-card {
+    background: var(--bg-dark-2);
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .hero-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .hero-card-spec {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-on-dark-muted);
+  }
+
+  .hero-card-foot {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .hero-card-foot strong {
+    display: block;
+    font-size: 0.96rem;
+  }
+
+  .hero-card-foot small {
+    color: var(--text-on-dark-muted);
+    font-size: 0.78rem;
+  }
+
+  /* Trust Strip */
+  .trust-strip {
+    background: var(--bg-dark-2);
+    border-top: 1px solid var(--border-dark);
+    border-bottom: 1px solid var(--border-dark);
+    color: var(--text-on-dark);
+    padding-block: 18px;
+  }
+
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .trust-icon {
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .trust-item strong {
+    display: block;
+    font-size: 0.88rem;
+  }
+
+  .trust-item small {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-on-dark-muted);
+  }
+
+  /* Products */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .product-card {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-thumb {
+    position: relative;
+    display: block;
+  }
+
+  .hs-tag {
+    position: absolute;
+    top: 10px;
+    inset-inline-end: 10px;
+    background: rgba(20, 24, 29, 0.88);
+    color: var(--accent);
+    border: 1px solid var(--border-dark);
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .product-body {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .product-cat {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--accent-hover);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .product-body h3 {
+    font-size: 1.08rem;
+    margin-bottom: 8px;
+  }
+
+  .product-body h3 a:hover {
+    color: var(--accent-hover);
+  }
+
+  .product-body p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin: 0 0 18px;
+    flex: 1;
+  }
+
+  .product-foot {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Why */
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .why-card {
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 22px;
+  }
+
+  .why-num {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .why-card h3 {
+    font-size: 1.02rem;
+    margin-bottom: 8px;
+  }
+
+  .why-card p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  /* Factory */
+  .factory-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 28px;
+  }
+
+  .stat-box {
+    background: var(--bg-dark-2);
+    border: 1px solid var(--border-dark);
+    border-inline-start: 3px solid var(--accent);
+    border-radius: var(--radius-sm);
+    padding: 18px;
+  }
+
+  .stat-box strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    color: var(--accent);
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+
+  .stat-box span {
+    font-size: 0.85rem;
+    color: #cbd5e1;
+  }
+
+  .video-placeholder {
+    aspect-ratio: 16 / 10;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+    border: 1px solid var(--border-dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    gap: 10px;
+  }
+
+  .play-ring {
+    width: 60px;
+    height: 60px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #111827;
+    display: grid;
+    place-items: center;
+  }
+
+  .video-placeholder span {
+    font-size: 0.84rem;
+    color: var(--text-on-dark-muted);
+    max-width: 340px;
+  }
+
+  /* Process */
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 14px;
+  }
+
+  .process-step {
+    background: var(--bg-light);
+    border: 1px solid var(--border-light);
+    border-top: 3px solid var(--accent);
+    border-radius: var(--radius-sm);
+    padding: 18px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 0.88rem;
+  }
+
+  .process-icon {
+    color: var(--accent-hover);
+  }
+
+  /* Certs */
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .cert-card {
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 20px;
+  }
+
+  .cert-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .cert-icon {
+    color: var(--accent-hover);
+  }
+
+  .cert-code {
+    font-weight: 800;
+    font-size: 0.82rem;
+    color: var(--bg-dark);
+    background: var(--accent-soft);
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+
+  .cert-card h3 {
+    font-size: 1rem;
+    margin-bottom: 6px;
+  }
+
+  .cert-card p {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  /* Projects */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+
+  .project-card {
+    padding: 22px;
+    border-top: 3px solid var(--bg-dark);
+  }
+
+  .project-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--accent-hover);
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .project-card h3 {
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+  }
+
+  .project-card p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  /* RFQ */
+  .rfq-section-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 44px;
+    align-items: start;
+  }
+
+  .rfq-highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 28px;
+  }
+
+  .rfq-hl {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #e2e8f0;
+    font-size: 0.94rem;
+  }
+
+  .rfq-hl svg {
+    color: var(--accent);
+  }
+
+  .rfq-card-wrap {
+    background: #ffffff;
+    color: var(--text-dark);
+    border-radius: var(--radius-lg);
+    padding: 26px;
+    box-shadow: var(--shadow-lg);
+  }
+
+  @media (max-width: 1024px) {
+    .hero-inner,
+    .factory-grid,
+    .rfq-section-grid {
+      grid-template-columns: 1fr;
+    }
+    .trust-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .products-grid,
+    .projects-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .why-grid,
+    .certs-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .process-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .products-grid,
+    .projects-grid,
+    .why-grid,
+    .certs-grid,
+    .process-grid,
+    .hero-trust-list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,114 @@
+---
+import { ShieldCheck, Send, MessageCircle } from '@lucide/astro';
+import { UI_COPY, type Locale } from '../i18n/ui';
+import { SITE } from '../data/site';
+import { PRODUCTS } from '../data/products';
+
+interface Props {
+  locale: Locale;
+  defaultProduct?: string;
+  compact?: boolean;
+  idPrefix?: string;
+}
+
+const { locale, defaultProduct = '358 Anti-Climb Security Fence', compact = false, idPrefix = 'rfq' } = Astro.props;
+const t = UI_COPY[locale];
+---
+
+<form class={`rfq-form ${compact ? 'rfq-compact' : ''}`} data-rfq-form>
+  <div class="form-field">
+    <label for={`${idPrefix}-name`}>{t.form.name}</label>
+    <input
+      id={`${idPrefix}-name`}
+      name="name"
+      type="text"
+      required
+      placeholder={t.form.namePlaceholder}
+    />
+  </div>
+
+  <div class="form-field">
+    <label for={`${idPrefix}-contact`}>{t.form.contact}</label>
+    <input
+      id={`${idPrefix}-contact`}
+      name="contact"
+      type="text"
+      required
+      placeholder={t.form.contactPlaceholder}
+    />
+  </div>
+
+  <div class="form-field">
+    <label for={`${idPrefix}-product`}>{t.form.product}</label>
+    <select id={`${idPrefix}-product`} name="product" required>
+      {PRODUCTS.map((p) => {
+        const label = p.locales[locale].shortName;
+        return (
+          <option value={label} selected={defaultProduct.includes(p.slug.split('-')[0]) || defaultProduct === label}>
+            {label}
+          </option>
+        );
+      })}
+    </select>
+  </div>
+
+  <div class="form-field">
+    <label for={`${idPrefix}-specs`}>{t.form.specs}</label>
+    <input
+      id={`${idPrefix}-specs`}
+      name="specs"
+      type="text"
+      placeholder={t.form.specsPlaceholder}
+    />
+  </div>
+
+  <div class="form-field">
+    <label for={`${idPrefix}-message`}>{t.form.message}</label>
+    <textarea
+      id={`${idPrefix}-message`}
+      name="message"
+      rows={compact ? 2 : 3}
+      placeholder={t.form.messagePlaceholder}
+    ></textarea>
+  </div>
+
+  <div class="turnstile-box">
+    <span class="ts-left">
+      <ShieldCheck size={16} />
+      <span>{t.form.turnstile}</span>
+    </span>
+    <strong>Turnstile</strong>
+  </div>
+
+  <div class="rfq-actions">
+    <button type="submit" class="btn btn-primary btn-block">
+      <Send size={16} />
+      <span>{t.form.submit}</span>
+    </button>
+    <a
+      href={SITE.whatsappUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn btn-whatsapp btn-block"
+    >
+      <MessageCircle size={16} />
+      <span>{t.form.whatsappBtn}</span>
+    </a>
+  </div>
+
+  <p class="form-feedback" data-form-feedback hidden>{t.form.successMsg}</p>
+</form>
+
+<style>
+  .rfq-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .ts-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+</style>
