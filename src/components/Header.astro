@@ -64,19 +64,6 @@ function pickLabel(item: { labelEn: string; labelAr: string; labelEs: string }) 
     </nav>
 
     <div class="header-actions">
-      <div class="lang-switch" aria-label="Language Selector">
-        <Globe size={15} class="lang-icon" />
-        {LOCALES.map((loc) => (
-          <a
-            href={getLocalizedPath(canonicalPath, loc)}
-            class={`lang-pill ${loc === locale ? 'active' : ''}`}
-            hreflang={loc}
-          >
-            {LOCALE_META[loc].nativeLabel}
-          </a>
-        ))}
-      </div>
-
       <a href={`${homeUrl}#rfq`} class="btn btn-primary btn-sm header-cta">
         {t.nav.getQuote}
       </a>
