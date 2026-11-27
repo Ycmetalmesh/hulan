@@ -1,5 +1,4 @@
 ---
-import ShieldCheck from '@lucide/astro/icons/shield-check';
 import Send from '@lucide/astro/icons/send';
 import MessageCircle from '@lucide/astro/icons/message-circle';
 import { UI_COPY, type Locale } from '../i18n/ui';
@@ -15,9 +14,14 @@ interface Props {
 
 const { locale, defaultProduct = '358 Anti-Climb Security Fence', compact = false, idPrefix = 'rfq' } = Astro.props;
 const t = UI_COPY[locale];
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
 ---
 
 <form class={`rfq-form ${compact ? 'rfq-compact' : ''}`} data-rfq-form>
+  <!-- Honeypot anti-bot field -->
+  <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true" />
+  <input type="hidden" name="pageUrl" value="" data-page-url />
+
   <div class="form-field">
     <label for={`${idPrefix}-name`}>{t.form.name}</label>
     <input
@@ -25,6 +29,7 @@ const t = UI_COPY[locale];
       name="name"
       type="text"
       required
+      maxlength="120"
       placeholder={t.form.namePlaceholder}
     />
   </div>
@@ -36,6 +41,7 @@ const t = UI_COPY[locale];
       name="contact"
       type="text"
       required
+      maxlength="200"
       placeholder={t.form.contactPlaceholder}
     />
   </div>
@@ -60,6 +66,7 @@ const t = UI_COPY[locale];
       id={`${idPrefix}-specs`}
       name="specs"
       type="text"
+      maxlength="300"
       placeholder={t.form.specsPlaceholder}
     />
   </div>
@@ -70,20 +77,28 @@ const t = UI_COPY[locale];
       id={`${idPrefix}-message`}
       name="message"
       rows={compact ? 2 : 3}
+      maxlength="3000"
       placeholder={t.form.messagePlaceholder}
     ></textarea>
   </div>
 
-  <div class="turnstile-box">
-    <span class="ts-left">
-      <ShieldCheck size={16} />
-      <span>{t.form.turnstile}</span>
-    </span>
-    <strong>Turnstile</strong>
-  </div>
+  {turnstileSiteKey ? (
+    <div class="turnstile-widget-wrap">
+      <div
+        class="cf-turnstile"
+        data-sitekey={turnstileSiteKey}
+        data-action="inquiry"
+        data-theme="light"
+      ></div>
+    </div>
+  ) : (
+    <div class="turnstile-box">
+      <span>Cloudflare Turnstile (set PUBLIC_TURNSTILE_SITE_KEY in Cloudflare Pages to activate)</span>
+    </div>
+  )}
 
   <div class="rfq-actions">
-    <button type="submit" class="btn btn-primary btn-block">
+    <button type="submit" class="btn btn-primary btn-block" data-submit-btn>
       <Send size={16} />
       <span>{t.form.submit}</span>
     </button>
@@ -99,18 +114,37 @@ const t = UI_COPY[locale];
   </div>
 
   <p class="form-feedback" data-form-feedback hidden>{t.form.successMsg}</p>
+  <p class="form-error" data-form-error hidden></p>
 </form>
 
 <style>
+  .hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .turnstile-widget-wrap {
+    margin-bottom: 14px;
+    min-height: 65px;
+  }
+
   .rfq-actions {
     display: flex;
     flex-direction: column;
     gap: 10px;
   }
 
-  .ts-left {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
+  .form-error {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+    font-size: 0.85rem;
   }
 </style>
