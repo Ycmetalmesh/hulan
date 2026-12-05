@@ -7,11 +7,11 @@ import { HEIGHT_SPECS, WIRE_VARIANTS, CORROSION_TIERS, RAL_COLORS } from '../../
 <section class="section section-muted" id="calculator">
   <div class="container">
     <div class="section-header">
-      <span class="section-eyebrow">Interactive B2B Engineering Estimator</span>
+      <span class="section-eyebrow">BOM &amp; Weight Estimator</span>
       <h2 class="section-title">358 Security Fence BOM Calculator &amp; RAL Selector</h2>
       <p class="section-subtitle">
-        Configure fence height, wire gauge, isolated corrosion tier, RAL color, and total perimeter run to calculate
-        exact dual-unit panel weights, post &amp; clamp-bar BOM, 20GP/40HQ container count, and indicative FOB factory range.
+        Select fence height, wire gauge, surface treatment, RAL color, and total perimeter length to estimate panel
+        counts, gross weight, 20GP/40HQ container load (complete bays), and indicative FOB factory range.
       </p>
     </div>
 
@@ -43,18 +43,18 @@ import { HEIGHT_SPECS, WIRE_VARIANTS, CORROSION_TIERS, RAL_COLORS } from '../../
         </div>
 
         <div class="calc-group">
-          <label for="calc-coating">3. Isolated Corrosion Protection Tier</label>
+          <label for="calc-coating">3. Surface Treatment Option</label>
           <select id="calc-coating">
             {CORROSION_TIERS.map((c) => (
               <option value={c.id} selected={c.id === 'tier2'}>
-                {c.shortName} ({c.serviceLife})
+                {c.shortName} — {c.environmentClass}
               </option>
             ))}
           </select>
         </div>
 
         <div class="calc-group">
-          <label>RAL Architectural / Military Powder Coating Swatch</label>
+          <label>RAL Powder Coating Color Swatch</label>
           <div class="ral-grid" role="radiogroup" aria-label="RAL Color Selection">
             {RAL_COLORS.map((ral, idx) => (
               <button
@@ -112,12 +112,12 @@ import { HEIGHT_SPECS, WIRE_VARIANTS, CORROSION_TIERS, RAL_COLORS } from '../../
           <div class="bom-kpi">
             <small>Panels Required</small>
             <strong id="out-panels">205 panels</strong>
-            <span id="out-panel-size">2,400 × 2,515 mm [94.5" × 99.0"]</span>
+            <span id="out-panel-size">2,400 × 2,518 mm [94.5" × 99.1"]</span>
           </div>
           <div class="bom-kpi">
             <small>Single Panel Weight</small>
-            <strong id="out-panel-wt">54.9 kg [121 lb]</strong>
-            <span id="out-na-size">NA 8' Exact: 2,430/2,442 × 2,518 mm</span>
+            <strong id="out-panel-wt">55.9 kg [123 lb]</strong>
+            <span id="out-na-size">NA 8' Exact: 2,442 × 2,518 mm [96.1" × 99.1"]</span>
           </div>
           <div class="bom-kpi">
             <small>Posts &amp; Clamp Bars</small>
@@ -199,7 +199,7 @@ import { HEIGHT_SPECS, WIRE_VARIANTS, CORROSION_TIERS, RAL_COLORS } from '../../
       const lenM = isFt ? rawLen * 0.3048 : rawLen;
       const lenFt = isFt ? rawLen : rawLen * 3.28084;
 
-      const bayM = installEl.value === 'overlap' ? 2.44 : 2.515;
+      const bayM = installEl.value === 'overlap' ? 2.44 : 2.54;
       const bays = Math.ceil(lenM / bayM);
       const panels = bays * vSpec.panelMultiplier;
       const posts = bays + 1;
@@ -208,24 +208,24 @@ import { HEIGHT_SPECS, WIRE_VARIANTS, CORROSION_TIERS, RAL_COLORS } from '../../
 
       const singlePanelKg = hSpec.weightKg * vSpec.weightFactor;
       const singlePanelLb = Math.round(singlePanelKg * 2.20462);
-      // Approximate post + clamp bar + hardware weight (~18-45 kg per post depending on height)
-      const postUnitKg = hVal <= 2.0 ? 14 : hVal <= 2.4 ? 19 : hVal <= 3.0 ? 28 : hVal <= 3.6 ? 36 : hVal <= 4.0 ? 48 : 68;
-      const totalKg = panels * singlePanelKg + posts * postUnitKg;
+      // Complete bay gross weight (panel + post + clamp bar + fasteners + pallet allowance)
+      const postAndPackKg = Math.max(16, hSpec.bayWeightKg - hSpec.weightKg);
+      const totalKg = panels * singlePanelKg + posts * postAndPackKg;
       const totalTons = totalKg / 1000;
       const totalLb = Math.round(totalKg * 2.20462);
 
-      // Container estimate (payload & panel volume envelope)
-      const effPanels20GP = Math.max(40, Math.floor(hSpec.panelsPer20GP / vSpec.weightFactor));
-      const effPanels40HQ = Math.max(60, Math.floor(hSpec.panelsPer40HQ / vSpec.weightFactor));
-      const c20 = Math.max(1, Math.ceil(panels / effPanels20GP));
-      const c40 = Math.max(1, Math.ceil(panels / effPanels40HQ));
+      // Container estimate bounded by real payload limits (~21.5 t 20GP / ~25.5 t 40HQ) & complete bay envelope
+      const effBays20GP = Math.max(35, Math.min(Math.floor(hSpec.completeBays20GP / vSpec.weightFactor), Math.floor(21500 / (singlePanelKg * vSpec.panelMultiplier + postAndPackKg))));
+      const effBays40HQ = Math.max(50, Math.min(Math.floor(hSpec.completeBays40HQ / vSpec.weightFactor), Math.floor(25500 / (singlePanelKg * vSpec.panelMultiplier + postAndPackKg))));
+      const c20 = Math.max(1, Math.ceil(bays / effBays20GP));
+      const c40 = Math.max(1, Math.ceil(bays / effBays40HQ));
       let containerText = '';
-      if (panels <= effPanels20GP) {
-        const pct = Math.min(100, Math.round((panels / effPanels20GP) * 100));
-        containerText = `1 × 20GP (~${pct}% load)`;
-      } else if (panels <= effPanels40HQ) {
-        const pct = Math.min(100, Math.round((panels / effPanels40HQ) * 100));
-        containerText = `1 × 40HQ (~${pct}% load) or ${c20} × 20GP`;
+      if (bays <= effBays20GP) {
+        const pct = Math.min(100, Math.round((bays / effBays20GP) * 100));
+        containerText = `1 × 20GP (~${pct}% payload · complete bays)`;
+      } else if (bays <= effBays40HQ) {
+        const pct = Math.min(100, Math.round((bays / effBays40HQ) * 100));
+        containerText = `1 × 40HQ (~${pct}% payload) or ${c20} × 20GP`;
       } else {
         containerText = `~${c40} × 40HQ (or ${c20} × 20GP)`;
       }

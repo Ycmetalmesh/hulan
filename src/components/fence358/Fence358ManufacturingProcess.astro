@@ -15,15 +15,15 @@ interface ProcessStage {
 const PROCESS_STAGES: ProcessStage[] = [
   {
     step: '01',
-    tag: 'PANEL FABRICATION',
+    tag: 'PANEL WELDING',
     title: 'Automated Multi-Spot Resistance Welding',
     image: '/images/358/process/process-01-cnc-resistance-welding.jpg',
-    alt: 'Live CNC multi-spot resistance welding line fabricating 76.2 x 12.7 mm (3.0 x 0.5 in) 358 anti-climb security mesh panels at Anping Yuechu factory',
+    alt: '358 welded mesh panel production line',
     summary:
-      'Straightened Q195/Q235 low-carbon steel wires (4.0 mm [8 GA] standard, 3.0–5.0 mm options) are fused at every intersection on automated multi-head resistance welding lines. Closed-loop current control guarantees uniform weld penetration without burning zinc-ready wire surfaces.',
+      'Straightened Q195/Q235 low-carbon steel wires (4.0 mm standard; 3.0–5.0 mm options) are resistance-welded at every intersection on automated multi-head lines to maintain uniform pitch and strong weld fusion.',
     specs: [
-      'Aperture: 76.2 × 12.7 mm ±1.5 mm [3.0" × 0.5"]',
-      'Weld Shear: ≥ 75% Wire Tensile (540–615 MPa)',
+      'Pitch Target: 76.2 × 12.7 mm ±1.5 mm',
+      'Weld Shear: ≥ 75% Wire Breaking Load',
       'Flatness: ≤ 15 mm/m [0.18 in/ft]',
     ],
   },
@@ -32,41 +32,41 @@ const PROCESS_STAGES: ProcessStage[] = [
     tag: 'POST & BASE PLATE',
     title: '6-Axis Robotic MIG Post & Flange Welding',
     image: '/images/358/process/process-02-robotic-post-welding.jpg',
-    alt: '6-axis industrial robotic arm MIG-welding square HSS 358 security fence posts to 4-hole steel base flange plates in a precision jig fixture',
+    alt: 'Robotic welding of 358 security fence posts and base flange plates',
     summary:
-      'Square HSS posts (60×60, 80×80, or 100×100 mm) are locked in precision hydraulic jigs while 6-axis robotic MIG cells weld 152×152×6 mm [6.0"×6.0"×0.25"] base flange plates and Y-arm/45° cranked extensions—eliminating manual angular drift for fast site bolting.',
+      'Square steel posts (60×60, 80×80, or 100×100 mm) are clamped in precision jigs while 6-axis robotic MIG cells weld 152×152×6 mm [6.0"×6.0"×0.25"] flange base plates and top extension arms for consistent alignment.',
     specs: [
-      'Post Squareness: 90° ±0.5° Jig-Verified',
+      'Post Squareness: 90° ±0.5° Jig-Checked',
       'Flange: 152 × 152 × 6 mm [6" × 6" × 1/4"]',
-      'Full 360° Continuous Fillet Weld',
+      '360° Continuous Fillet Weld',
     ],
   },
   {
     step: '03',
-    tag: 'SURFACE PROTECTION',
+    tag: 'SURFACE COATING',
     title: 'Overhead Pretreatment & Electrostatic Powder Coating',
     image: '/images/358/process/process-03-powder-coating-line.jpg',
-    alt: 'RAL 5005 blue 358 anti-climb security fence panels suspended on an automated yellow overhead electrostatic powder coating conveyor line',
+    alt: 'Blue 358 fence panels on a powder coating line',
     summary:
-      'Following hot-dip galvanizing or Galfan zinc-aluminum pretreatment, panels travel through a continuous overhead conveyor for zinc-phosphate conversion, electrostatic AkzoNobel / Tiger polyester powder spraying, and 180–200 °C [356–392 °F] oven curing.',
+      'After galvanizing pretreatment, panels move along an automated overhead conveyor through zinc-phosphate conversion, electrostatic polyester powder spraying, and 180–200 °C [356–392 °F] oven curing.',
     specs: [
       'Powder DFT: 80–120 µm [3.1–4.7 mil]',
-      'Salt Spray: 1,000h+ Neutral (ISO 9227)',
-      'UV Adhesion: Grade 0 Cross-Hatch (ISO 2409)',
+      'Lab Test: 1,000h Neutral Salt Spray (ISO 9227)',
+      'Adhesion: Cross-Hatch ≥ 4B (ASTM D3359)',
     ],
   },
   {
     step: '04',
-    tag: 'EXPORT LOGISTICS',
+    tag: 'EXPORT PACKING',
     title: 'Anti-Scratch Palletizing & Container Packing',
     image: '/images/358/process/process-04-export-pallet-packing.jpg',
-    alt: 'Finished powder-coated 358 security fence panels stacked with protective timber compression battens and stretch-wrap pallets for 20GP and 40HQ export containers',
+    alt: 'Packed 358 security fence panels for export',
     summary:
-      'Finished panels are interleaved with anti-chafe protection, compressed under heat-treated timber battens on reinforced steel or export pallets, steel-strapped, and stretch-wrapped against sea-freight humidity—ready for crane or forklift unloading at project sites.',
+      'Finished panels are stacked with protective separators, secured under ISPM-15 timber compression battens on export pallets, steel-strapped, and wrapped against moisture for safe 20GP / 40HQ ocean shipping.',
     specs: [
-      '40HQ Capacity: ~240–280 Complete Bays',
-      'ISPM-15 Compliant Timber Battens',
-      'Batch-Labeled by Bay Height & RAL Code',
+      '40HQ: ~200–240 Complete Bays (2.4–3.0 m)',
+      'ISPM-15 Timber Battens & Film Wrap',
+      'Labeled by Height, Width & RAL Code',
     ],
   },
 ];
@@ -76,16 +76,15 @@ const PROCESS_STAGES: ProcessStage[] = [
   <div class="container">
     <div class="proc-header">
       <div class="proc-head-copy">
-        <span class="section-eyebrow">IN-HOUSE ANPING FACTORY · ZERO SUBCONTRACTING</span>
+        <span class="section-eyebrow">IN-HOUSE MANUFACTURING · ANPING FACTORY</span>
         <h2 id="proc-heading" class="section-title">
           In-House 358 Security Fence Manufacturing Process
         </h2>
         <p class="section-subtitle">
-          Every <strong>YC-358 anti-climb fence</strong> order is fabricated end-to-end inside our
-          <strong>6,000 ㎡ [64,583 ft²]</strong> ISO 9001 Anping facility—from automated multi-spot panel welding and
-          6-axis robotic post fabrication to overhead electrostatic polyester coating and container-optimized export
-          packing. Direct production control eliminates trading markups and keeps aperture tolerances within
-          <strong>±1.5 mm [±0.06"]</strong> across multi-kilometer perimeter tenders.
+          Every <strong>YC-358 security fence</strong> order is fabricated inside our
+          <strong>6,000 ㎡ [64,583 ft²]</strong> Anping plant—covering automated panel welding, robotic post
+          fabrication, overhead powder coating, and export pallet packing with consistent quality control from raw wire
+          to container loading.
         </p>
       </div>
       <div class="proc-head-badge">

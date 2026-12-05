@@ -8,9 +8,9 @@ import HelpCircle from '@lucide/astro/icons/circle-question-mark';
 import {
   CORROSION_TIERS,
   PSI_TOLERANCES,
-  STANDARDS_LIST,
+  STANDARDS_GROUPS,
   ENGINEER_CHECKLIST,
-  CASE_STUDIES,
+  TYPICAL_APPLICATIONS,
   FAQ_ITEMS,
 } from '../../data/fence358';
 
@@ -74,46 +74,47 @@ const psiGallery = [
 ];
 ---
 
-<!-- MODULE 7: Corrosion Tiers, PSI Inspection Tolerances & International Standards -->
+<!-- MODULE 7: Surface Treatment Options, Factory QC & Standards -->
 <section class="section section-muted" id="quality-psi">
   <div class="container">
     <div class="section-header">
-      <span class="section-eyebrow">Metallurgy, Corrosion Control &amp; Factory QC</span>
-      <h2 class="section-title">Corrosion Tiers, 8-Point PSI Inspection &amp; Standards</h2>
+      <span class="section-eyebrow">Surface Treatment &amp; Quality Inspection</span>
+      <h2 class="section-title">Surface Treatments, Factory QC &amp; Applicable Standards</h2>
       <p class="section-subtitle">
-        Every production batch is drawn from certified Q195/Q235 low-carbon steel rod (<strong>540–615 MPa tensile;
-        minimum ≥ 510 MPa</strong>) with automated resistance welds verified at <strong>≥ 75% of wire tensile shear
-        strength</strong>. Coating tiers are strictly isolated so tender specifications never mix zinc weights.
+        Manufactured from Q195/Q235 low-carbon steel wire (540–615 MPa tensile) with automated resistance welds tested
+        to <strong>≥ 75% of wire breaking load</strong>. Surface treatment options are kept strictly separate so tender
+        specs never mix zinc weights.
       </p>
     </div>
 
-    <h3 class="sub-h3">Three Isolated Anti-Corrosion Coating Systems (Zero Cross-Tier Mixing)</h3>
+    <h3 class="sub-h3">Surface Treatment Options (Matched to Site Environment)</h3>
     <div class="tier-grid">
       {CORROSION_TIERS.map((tier) => (
         <article class="tier-card">
-          <span class="badge">{tier.serviceLife}</span>
+          <span class="badge">{tier.environmentClass}</span>
           <h4>{tier.name}</h4>
           <p><strong>Zinc / Base Metal:</strong> {tier.zincSpec}</p>
           <p><strong>Topcoat:</strong> {tier.powderSpec}</p>
-          <p class="tier-best"><strong>Best For:</strong> {tier.bestFor}</p>
+          <p class="tier-best"><strong>Recommended For:</strong> {tier.bestFor}</p>
         </article>
       ))}
     </div>
 
     <div class="esg-note">
-      <strong>Recycled Steel &amp; ESG Compliance:</strong> Manufactured using high-recyclability electric-arc steel
-      wire and RoHS-compliant lead-free polyester powders to support LEED, BREEAM, and European CBAM carbon reporting.
+      <strong>Note on Coating Durability:</strong> Actual outdoor service life depends on local climate, airborne salt or
+      chemicals, zinc weight, pretreatment, installation handling, and maintenance. Laboratory neutral salt-spray hours
+      (ISO 9227 / ASTM B117) serve as a comparative coating benchmark rather than a fixed field-year guarantee.
     </div>
 
-    <h3 class="sub-h3" style="margin-top:34px;">Factory Pre-Shipment Inspection (PSI) Dimensional &amp; Coating Tolerance Table</h3>
+    <h3 class="sub-h3" style="margin-top:34px;">Factory Inspection Checkpoints &amp; Tolerances</h3>
     <div class="table-wrap">
       <table class="spec-table">
         <thead>
           <tr>
             <th>Inspection Checkpoint</th>
             <th>Nominal Target</th>
-            <th>Allowed PSI Tolerance</th>
-            <th>Verification Method (In-House / SGS / BV)</th>
+            <th>Allowed Tolerance</th>
+            <th>Verification Method (In-House / Optional SGS or BV)</th>
           </tr>
         </thead>
         <tbody>
@@ -128,16 +129,16 @@ const psiGallery = [
         </tbody>
       </table>
     </div>
-    <h3 class="sub-h3" style="margin-top:30px;">Real Anping Factory Pre-Shipment Inspection (PSI) Evidence (8-Point Visual Audit)</h3>
+    <h3 class="sub-h3" style="margin-top:30px;">Anping Factory Quality Inspection Records (8-Point Visual Check)</h3>
     <p class="psi-gallery-intro">
-      Every export order from our Anping 358 fence factory undergoes documented dimensional, aperture, coating, and
-      full-bay trial-fit verification before container sealing (SGS / Bureau Veritas witness inspection welcomed).
+      Every export batch undergoes documented dimensional, mesh pitch, coating thickness, and trial-fit checks before
+      container loading. Independent SGS or Bureau Veritas (BV) inspection can be arranged upon request.
     </p>
     <div class="psi-gallery-grid">
       {psiGallery.map((item) => (
         <figure class="psi-card">
           <a href={item.src} target="_blank" class="psi-img-wrap" aria-label={`Enlarge ${item.title}`}>
-            <img src={item.src} alt={item.alt} loading="lazy" />
+            <img src={item.src} alt={item.title} loading="lazy" />
             <span class="psi-step-badge">{item.step}</span>
           </a>
           <figcaption class="psi-caption">
@@ -148,14 +149,21 @@ const psiGallery = [
       ))}
     </div>
 
-    <h3 class="sub-h3" style="margin-top:34px;">ASTM, BS EN, LPS 1175 &amp; ASTM F2781 Compliance Notes</h3>
-    <div class="standards-grid">
-      {STANDARDS_LIST.map((st) => (
-        <div class="std-item">
-          <FileCheck2 size={18} class="std-icon" />
-          <div>
-            <strong>{st.code}</strong>
-            <p>{st.scope}</p>
+    <h3 class="sub-h3" style="margin-top:34px;">Applicable Standards, System Test Methods &amp; Inspection</h3>
+    <div class="std-groups-wrap">
+      {STANDARDS_GROUPS.map((grp) => (
+        <div class="std-group-block">
+          <h4 class="std-group-title">{grp.group}</h4>
+          <div class="standards-grid">
+            {grp.items.map((st) => (
+              <div class="std-item">
+                <FileCheck2 size={18} class="std-icon" />
+                <div>
+                  <strong>{st.code}</strong>
+                  <p>{st.scope}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       ))}
@@ -163,15 +171,15 @@ const psiGallery = [
   </div>
 </section>
 
-<!-- MODULE 8: Free No-Form Downloads + 5-Step Engineer Checklist -->
+<!-- MODULE 8: Free No-Form Downloads + 5-Step Buyer Checklist -->
 <section class="section" id="downloads">
   <div class="container">
     <div class="section-header">
-      <span class="section-eyebrow">Design-Institute Ready Documentation</span>
+      <span class="section-eyebrow">Technical Drawings &amp; Specifications</span>
       <h2 class="section-title">Free CSI 32 31 16 Specs, CAD &amp; Tender Downloads</h2>
       <p class="section-subtitle">
-        No email gate or lead wall—download our engineering specifications directly for your tender package, or request
-        project-specific wind-load and CAD shop drawings within 24 hours.
+        Download our technical drawings and specification sheets directly—no email gate required—or request custom shop
+        drawings for your site layout.
       </p>
     </div>
 
@@ -250,76 +258,73 @@ const psiGallery = [
   </div>
 </section>
 
-<!-- MODULE 9: Inline Critical-Infrastructure Case Studies + Direct Factory Verification -->
+<!-- MODULE 9: Typical Applications & Reference Configurations -->
 <section class="section section-dark" id="cases-factory">
   <div class="container">
     <div class="section-header">
-      <span class="section-eyebrow">Proven Global Delivery &amp; Direct Factory Assurance</span>
-      <h2 class="section-title">Critical-Infrastructure Projects &amp; Factory Verification</h2>
+      <span class="section-eyebrow">Typical Applications &amp; Reference Configurations</span>
+      <h2 class="section-title">Typical 358 Security Fence Applications</h2>
+      <p class="section-subtitle">
+        Representative system configurations showing how 358 mesh gauge, surface finish, and toppings are matched to
+        different perimeter environments (reference application imagery).
+      </p>
     </div>
 
     <div class="cases-grid">
-      {CASE_STUDIES.map((cs, idx) => {
-        const imgPaths = [
-          '/images/358/case-datacenter.jpg',
-          '/images/358/case-airport.jpg',
-          '/images/358/case-chemical-316.jpg',
-        ];
-        const imgPath = imgPaths[idx] || imgPaths[0];
-        return (
-          <article class="case-card">
-            <div class="case-img-slot">
-              <img src={imgPath} alt={cs.title} loading="lazy" width="960" height="540" />
+      {TYPICAL_APPLICATIONS.map((app) => (
+        <article class="case-card">
+          <div class="case-img-slot">
+            <img src={app.image} alt={app.alt} loading="lazy" width="960" height="540" />
+            <span class="case-ref-tag">{app.badge}</span>
+          </div>
+          <div class="case-body">
+            <div class="case-top">
+              <Globe2 size={15} />
+              <span>{app.sector}</span>
             </div>
-            <div class="case-body">
-              <div class="case-top">
-                <Globe2 size={15} />
-                <span>{cs.sector} · {cs.location}</span>
-              </div>
-              <h3>{cs.title}</h3>
-              <p class="case-specs">{cs.specs}</p>
-              <p class="case-outcome">{cs.outcome}</p>
-            </div>
-          </article>
-        );
-      })}
+            <h3>{app.title}</h3>
+            <p class="case-specs">{app.specs}</p>
+            <p class="case-outcome">{app.note}</p>
+          </div>
+        </article>
+      ))}
     </div>
 
     <div class="factory-bar">
       <div class="fb-item">
         <Award size={22} />
         <div>
-          <strong>ISO 9001 &amp; ISO 14001 Ready</strong>
-          <span>SGS / BV third-party inspection welcomed before container sealing</span>
+          <strong>ISO 9001 Factory Management</strong>
+          <span>Optional third-party SGS / BV pre-shipment inspection available per order</span>
         </div>
       </div>
       <div class="fb-item">
         <Truck size={22} />
         <div>
-          <strong>15–25 Day Fast Export Lead Time</strong>
-          <span>Stocked 4.0 mm [8 GA] wire &amp; standard 2.4 m / 3.0 m production lines</span>
+          <strong>15–20 Working-Day Standard Lead Time</strong>
+          <span>Stocked 4.0 mm wire &amp; dedicated 2.4 m / 3.0 m automated welding lines</span>
         </div>
       </div>
       <div class="fb-item">
         <FileCheck2 size={22} />
         <div>
           <strong>Anti-Scratch Export Pallet Packing</strong>
-          <span>Timber compression battens, moisture-barrier wrap &amp; corner guards for 20GP / 40HQ loading</span>
+          <span>ISPM-15 timber battens, moisture-barrier wrap &amp; corner guards for 20GP / 40HQ loading</span>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- MODULE 11: Flat-Rendered Engineering FAQ (Synced With FAQPage JSON-LD) -->
+<!-- MODULE 11: Flat-Rendered FAQ (Synced With FAQPage JSON-LD) -->
 <section class="section section-muted" id="faq">
   <div class="container">
     <div class="section-header">
-      <span class="section-eyebrow">Engineering &amp; Procurement Answers</span>
-      <h2 class="section-title">358 High Security Fence Engineering FAQ</h2>
+      <span class="section-eyebrow">Frequently Asked Questions</span>
+      <h2 class="section-title">358 Security Fence FAQ</h2>
       <p class="section-subtitle">
-        Direct technical answers on CCTV visibility, 316 stainless steel for chemical plants, PIDS fiber compatibility,
-        container payload, and PSI verification.
+        Straightforward technical answers on open area, surface treatment, sensor compatibility, container loading, and
+        inspection options.
       </p>
     </div>
 
@@ -496,6 +501,38 @@ const psiGallery = [
     font-size: 0.83rem;
     color: var(--text-muted);
     margin: 0;
+  }
+
+  .std-groups-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .std-group-title {
+    margin: 0 0 10px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--brand-blue-600);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .case-img-slot {
+    position: relative;
+  }
+
+  .case-ref-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(11, 42, 80, 0.86);
+    color: #ffffff;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 4px 9px;
+    border-radius: 999px;
   }
 
   .std-item:last-child:nth-child(odd) {

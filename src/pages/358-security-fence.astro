@@ -11,37 +11,43 @@ import Fence358FitAndRfq from '../components/fence358/Fence358FitAndRfq.astro';
 import { SITE } from '../data/site';
 import { FAQ_ITEMS } from '../data/fence358';
 
-const pageTitle = '358 High Security Fence (Prison Mesh) Manufacturer & Factory | YueChu Fence';
+const pageTitle = '358 Security Fence & Anti-Climb Mesh Manufacturer | YueChu';
 const pageDesc =
-  'Direct China 358 security fence factory (21+ yrs). 76.2×12.7 mm [3.0"×0.5"] anti-climb welded mesh panels, 4.0 mm [8 GA] wire, dual-unit BOM calculator, CSI 32 31 16 specs & SGS/BV PSI inspection.';
+  'Factory-direct 358 security fence panels with 76.2 × 12.7 mm mesh spacing and 4.0 mm wire. Custom sizes, posts, fixings, CAD drawings and bulk quotes.';
 
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.siteUrl}/` },
-    { '@type': 'ListItem', position: 2, name: '358 High Security Fence', item: `${SITE.siteUrl}/358-security-fence/` },
+    { '@type': 'ListItem', position: 2, name: '358 Security Fence', item: `${SITE.siteUrl}/358-security-fence/` },
   ],
 };
 
 const productSchema = {
   '@context': 'https://schema.org',
   '@type': 'Product',
-  name: 'YC-358 High Security Anti-Climb Fence (Prison Mesh)',
-  sku: 'YC-358-40-2515',
+  '@id': `${SITE.siteUrl}/358-security-fence/#product`,
+  name: '358 Security Fence',
+  alternateName: ['358 Anti-Climb Fence', '358 Prison Mesh', 'YC-358 High Security Fence'],
+  sku: 'YC-358-40-2518',
   mpn: 'YC-358-SERIES',
+  url: `${SITE.siteUrl}/358-security-fence/`,
+  image: `${SITE.siteUrl}/images/358/hero-studio-01-y-arm-blue.jpg`,
   category: 'Perimeter Security Fencing > 358 Anti-Climb Welded Mesh',
   description: pageDesc,
   brand: { '@type': 'Brand', name: SITE.brand },
   manufacturer: { '@type': 'Organization', name: SITE.companyLegal },
-  material: 'Low-Carbon Steel Wire (Q195/Q235), Hot-Dip Galvanized + Polyester Powder / Galfan / AISI 316 Stainless Steel',
+  material: 'Low-Carbon Steel Wire (Q195/Q235), Galvanized + Polyester Powder / Galfan / AISI 304 & 316 Stainless Steel',
   additionalProperty: [
-    { '@type': 'PropertyValue', name: 'Mesh Aperture (H x V Center-to-Center)', value: '76.2 mm x 12.7 mm [3.00 in x 0.50 in]' },
-    { '@type': 'PropertyValue', name: 'Standard Wire Diameter', value: '4.0 mm [8 GA] (Options: 3.0 mm 3510 / 5.0 mm 356 / Double-Skin)' },
-    { '@type': 'PropertyValue', name: 'Weld Shear Strength', value: '>= 75% of wire tensile strength (540-615 MPa)' },
-    { '@type': 'PropertyValue', name: 'CCTV Open Area Visibility', value: '~41%' },
+    { '@type': 'PropertyValue', name: 'Mesh Pitch (H x V Center-to-Center)', value: '76.2 mm x 12.7 mm [3.00 in x 0.50 in]' },
+    { '@type': 'PropertyValue', name: 'Theoretical Clear Opening', value: '72.2 mm x 8.7 mm [2.84 in x 0.34 in]' },
+    { '@type': 'PropertyValue', name: 'Standard Wire Diameter', value: '4.0 mm [nominal 8 GA] (Options: 3.0 mm 3510 / 5.0 mm 356 / Double-Skin)' },
+    { '@type': 'PropertyValue', name: 'Theoretical Open Area (Perpendicular)', value: '64.91%' },
+    { '@type': 'PropertyValue', name: 'Theoretical Mesh Weight', value: 'Approx. 9.06 kg/m2 [1.86 lb/ft2]' },
+    { '@type': 'PropertyValue', name: 'Weld Shear Strength', value: '>= 75% of wire breaking load' },
     { '@type': 'PropertyValue', name: 'HS Code', value: '7314.20 / 7314.39' },
-    { '@type': 'PropertyValue', name: 'Reference Standards', value: 'ASTM F2453, ASTM A641, ASTM A123, BS 1722-14, BS EN 10223-7, CSI 32 31 16' },
+    { '@type': 'PropertyValue', name: 'Applicable Standards', value: 'ASTM F2453, ASTM A641, ASTM A123, BS 1722-14, BS EN 10223-7, CSI 32 31 16' },
   ],
 };
 
@@ -64,22 +70,22 @@ const faqSchema = {
   schemaJson={[breadcrumbSchema, productSchema, faqSchema]}
   hasMobileProductBar={true}
 >
-  <!-- Modules 1 & 2: Hero, 4 Quantified Metrics, GEO Golden Definition & Comparison Video Slot -->
+  <!-- Modules 1 & 2: Hero, 4 Metrics, Product Definition & Quick-Reference Fact Table -->
   <Fence358Hero />
 
-  <!-- Module 3: Interactive B2B BOM Calculator & RAL Coating Selector -->
-  <Fence358Calculator />
-
-  <!-- Modules 4, 5 & 6: Full-Height Dual-Unit Table, Detail Slots, Overlap vs Flush, 3-Tier Hardware & Accessories/Gates -->
+  <!-- Modules 3, 4 & 5: Full-Height Dual-Unit Specs, Official CAD Drawings, Fixing Hardware & Accessories -->
   <Fence358SpecAndDetails />
 
-  <!-- In-House 4-Stage Manufacturing Process (Real Anping Factory Proof) -->
+  <!-- Module 6: Interactive BOM Calculator & RAL Coating Selector (Positioned After Specs & Hardware) -->
+  <Fence358Calculator />
+
+  <!-- Module 7: In-House 4-Stage Manufacturing Process (Real Anping Factory Proof) -->
   <Fence358ManufacturingProcess />
 
-  <!-- Modules 7, 8, 9 & 11: Corrosion Tiers, PSI Tolerances, Standards, Free CSI Downloads, Cases & Flat FAQ -->
+  <!-- Modules 8, 9, 10 & 11: Surface Treatments, QC Inspection, Standards, Downloads, Typical Applications & FAQ -->
   <Fence358QualityDownloadsCases />
 
-  <!-- Module 10: Honest Fit/Non-Fit Filter + 4-Step Engineering RFQ Form (Auto-Synced With Calculator) -->
+  <!-- Module 12: Honest Fit Guide + Technical Review + 4-Step Quote Form (Auto-Synced With Calculator) -->
   <Fence358FitAndRfq />
 
   <!-- Mobile Sticky Bottom Inquiry Bar -->

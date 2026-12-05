@@ -1,9 +1,8 @@
 ---
 import ArrowRight from '@lucide/astro/icons/arrow-right';
 import Download from '@lucide/astro/icons/download';
-import ShieldCheck from '@lucide/astro/icons/shield-check';
-import Play from '@lucide/astro/icons/play';
 import CheckCircle2 from '@lucide/astro/icons/circle-check';
+import { CORE_FACT_ROWS } from '../../data/fence358';
 ---
 
 <!-- Clean Non-Sticky Breadcrumb (matches site-wide product pages, no double header) -->
@@ -24,17 +23,18 @@ import CheckCircle2 from '@lucide/astro/icons/circle-check';
   <div class="hero-grid-bg" aria-hidden="true"></div>
   <div class="container hero-358-grid">
     <div class="hero-358-copy">
-      <span class="badge badge-dark">YC-358 SERIES (STANDARD / PRO / HEAVY) · ANPING DIRECT FACTORY</span>
-      <h1>358 High Security Fence — Anti-Climb Prison Mesh Welded Fencing Systems</h1>
+      <span class="badge badge-dark">YC-358 SERIES · ANPING DIRECT MANUFACTURER</span>
+      <h1>358 Security Fence – High Security Anti-Climb Mesh</h1>
       <p class="hero-sub">
-        Factory-direct <strong>76.2 × 12.7 mm [3.0" × 0.5"]</strong> anti-climb welded mesh panels engineered for
-        data centers, power substations, airports, ports, chemical plants, and correctional perimeters. Supplied with
-        dual-unit CAD/CSI 32 31 16 specifications, SGS/BV Pre-Shipment Inspection (PSI), and 15–25 day container delivery.
+        Factory-direct <strong>76.2 × 12.7 mm [3.0" × 0.5"]</strong> anti-climb welded wire mesh panels with
+        <strong>4.0 mm</strong> standard wire for industrial sites, commercial yards, utilities, airports, and
+        high-security perimeters. Supplied with matching posts, fixings, CAD drawings, and 15–20 working-day container
+        dispatch.
       </p>
 
       <div class="hero-ctas">
         <a href="#rfq-358" class="btn btn-primary">
-          <span>Request Project Quote</span>
+          <span>Request Bulk Quote</span>
           <ArrowRight size={17} />
         </a>
         <a href="/358-3d-configurator/" class="btn btn-outline-light">
@@ -42,15 +42,15 @@ import CheckCircle2 from '@lucide/astro/icons/circle-check';
         </a>
         <a href="#downloads" class="btn btn-outline-light">
           <Download size={17} />
-          <span>Download Free Spec &amp; CAD</span>
+          <span>Download CAD &amp; Specs</span>
         </a>
       </div>
 
       <ul class="hero-trust-list">
         <li><CheckCircle2 size={16} /><span>HS Code: 7314.20 / 7314.39</span></li>
-        <li><CheckCircle2 size={16} /><span>1.8 m – 5.2 m [5.9' – 17.1'] Full Range</span></li>
-        <li><CheckCircle2 size={16} /><span>ASTM F2453 / BS 1722-14 / CSI 32 31 16</span></li>
-        <li><CheckCircle2 size={16} /><span>SASO / SABER &amp; SGS / BV PSI Ready</span></li>
+        <li><CheckCircle2 size={16} /><span>1.2 m – 5.2 m [3.9' – 17.1'] Custom Heights</span></li>
+        <li><CheckCircle2 size={16} /><span>ASTM F2453 / BS 1722-14 / EN 10223-7</span></li>
+        <li><CheckCircle2 size={16} /><span>SGS / BV Inspection Available</span></li>
       </ul>
     </div>
 
@@ -66,9 +66,13 @@ import CheckCircle2 from '@lucide/astro/icons/circle-check';
           <img
             id="g358-main-img"
             src="/images/358/hero-studio-01-y-arm-blue.jpg"
-            alt="YC-358 High Security Anti-Climb Fence 1-Bay Flange Base Studio Render in RAL 5005 Signal Blue with Y-Arm Razor Wire"
+            alt="Blue 358 security fence with Y-arm, product rendering"
+            width="1000"
+            height="747"
+            fetchpriority="high"
             class="gallery-real-img"
           />
+          <span class="render-note">Product 3D Rendering</span>
         </div>
 
         <!-- 4 Clickable Thumbnails -->
@@ -157,66 +161,78 @@ import CheckCircle2 from '@lucide/astro/icons/circle-check';
     <div class="metric-strip">
       <div class="metric-item">
         <strong>76.2 × 12.7 mm</strong>
-        <span>[3.0" × 0.5"] Anti-Climb Aperture</span>
+        <span>[3.0" × 0.5"] Standard Mesh Pitch</span>
       </div>
       <div class="metric-item">
-        <strong>≥ 75%</strong>
-        <span>Weld Shear vs. Wire Tensile (540–615 MPa)</span>
+        <strong>64.91%</strong>
+        <span>Theoretical Open Area (Perpendicular)</span>
       </div>
       <div class="metric-item">
-        <strong>~41%</strong>
-        <span>CCTV &amp; Thermal Open-Area Visibility</span>
+        <strong>~9.06 kg/m²</strong>
+        <span>[1.86 lb/ft²] 4.0 mm Mesh Weight</span>
       </div>
       <div class="metric-item">
-        <strong>15–20+ Yrs</strong>
-        <span>Tier 2 Heavy HDG + Powder Service Life</span>
+        <strong>15–20 Days</strong>
+        <span>Standard Working-Day Lead Time</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- MODULE 2: GEO Golden Definition + Cut-Resistance Comparison Video Slot -->
+<!-- MODULE 2: Product Definition, Real Close-Up & Core Quick-Facts Table -->
 <section class="section" id="definition">
-  <div class="container geo-grid">
-    <div class="geo-def-box">
-      <span class="section-eyebrow">Engineering Definition (Metric + Imperial)</span>
-      <h2 class="section-title">What Is 358 Prison Mesh Fencing?</h2>
-      <h3>Exact 3-5-8 Aperture &amp; Wire Geometry</h3>
-      <p class="geo-lead">
-        <strong>358 high security fence</strong> (commonly specified as <strong>358 prison mesh fencing</strong> or
-        <strong>anti-climb welded wire mesh</strong>) is a rigid perimeter security panel named after its imperial
-        dimensions: <strong>3" × 0.5" × 8 GA</strong>. In metric engineering terms, each resistance-welded intersection
-        forms a strict center-to-center mesh opening of <strong>76.2 mm [3.00"] horizontal (vertical wire spacing) ×
-        12.7 mm [0.50"] vertical (horizontal wire spacing)</strong> welded from <strong>4.0 mm [8 GA]</strong> low-carbon
-        steel wire (540–615 MPa tensile strength).
-      </p>
-      <p class="geo-body">
-        With a clear inner aperture of only <strong>72.2 × 8.7 mm [2.84" × 0.34"]</strong>, fingers and boot toes cannot
-        gain a climbing foothold, and standard bolt-cutter jaws or wire shears cannot fit between horizontal wires—making
-        358 welded mesh fencing the global benchmark for high-security infrastructure while maintaining ~41% unobstructed
-        CCTV visibility.
-      </p>
+  <div class="container">
+    <div class="geo-grid">
+      <div class="geo-def-box">
+        <span class="section-eyebrow">Product Overview · Metric &amp; Imperial</span>
+        <h2 class="section-title">What Is a 358 Security Fence?</h2>
+        <p class="geo-lead">
+          A <strong>358 security fence</strong> is a welded steel mesh fencing system designed to resist climbing while
+          maintaining clear visibility through the perimeter. The name “358” refers to its traditional imperial
+          specification: <strong>3" × 0.5"</strong> mesh spacing and <strong>8-gauge</strong> wire.
+        </p>
+        <p class="geo-body">
+          A standard 358 fence panel has <strong>76.2 × 12.7 mm [3.00" × 0.50"]</strong> center-to-center wire spacing,
+          a <strong>4.0 mm</strong> wire diameter (metric mm governs all production orders), a theoretical clear opening
+          of <strong>72.2 × 8.7 mm [2.84" × 0.34"]</strong>, and a theoretical perpendicular open area of
+          <strong>64.91%</strong>. YueChu Fence supplies custom 358 panels, steel posts, mounting brackets, and complete
+          fencing systems direct from our Anping factory.
+        </p>
+      </div>
+
+      <figure class="field-proof-card">
+        <div class="field-proof-img-wrap">
+          <img
+            src="/images/358/anti-climb-finger-proof-real.jpg"
+            alt="Close-up of 358 anti-climb welded mesh"
+            width="960"
+            height="660"
+            loading="lazy"
+          />
+          <span class="field-proof-badge">REAL MESH CLOSE-UP</span>
+        </div>
+        <figcaption class="field-proof-cap">
+          <strong>Close-Up of 358 Anti-Climb Welded Mesh</strong>
+          <span>
+            Tight 12.7 mm [0.50"] vertical wire pitch leaves an 8.7 mm [0.34"] clear gap between horizontal wires,
+            making finger or toe holds difficult while keeping straight-through perimeter visibility.
+          </span>
+        </figcaption>
+      </figure>
     </div>
 
-    <figure class="field-proof-card">
-      <div class="field-proof-img-wrap">
-        <img
-          src="/images/358/anti-climb-finger-proof-real.jpg"
-          alt="Physical hand-scale anti-climb verification on installed 358 welded wire mesh fence showing 8.7 mm (0.34 in) clear vertical gap blocking fingers and bolt cutters"
-          width="960"
-          height="660"
-          loading="lazy"
-        />
-        <span class="field-proof-badge">FIELD VERIFICATION · 8.7 mm [0.34"] CLEAR GAP</span>
+    <!-- Core Product Quick-Facts Table (GEO / Buyer Reference) -->
+    <div class="fact-table-wrap">
+      <h3 class="fact-table-title">358 Security Fence Quick-Reference Specifications</h3>
+      <div class="fact-grid" role="table" aria-label="358 Security Fence Core Specifications">
+        {CORE_FACT_ROWS.map((r) => (
+          <div class="fact-row" role="row">
+            <span class="fact-k" role="rowheader">{r.attribute}</span>
+            <strong class="fact-v" role="cell">{r.value}</strong>
+          </div>
+        ))}
       </div>
-      <figcaption class="field-proof-cap">
-        <strong>Anti-Climb Finger-Proof &amp; Anti-Cut Geometry</strong>
-        <span>
-          Real-world scale check on installed 358 security mesh: narrow 12.7 mm [0.50"] center-to-center vertical pitch
-          blocks fingertips, boot toes, and conventional bolt-cutter jaws while keeping ~41% CCTV visibility.
-        </span>
-      </figcaption>
-    </figure>
+    </div>
   </div>
 </section>
 
@@ -349,6 +365,19 @@ import CheckCircle2 from '@lucide/astro/icons/circle-check';
     object-fit: contain;
     display: block;
     padding: 6px;
+  }
+
+  .render-note {
+    position: absolute;
+    right: 10px;
+    bottom: 8px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid var(--border-light);
+    padding: 2px 7px;
+    border-radius: 999px;
   }
 
   .slot-frame {
@@ -556,6 +585,60 @@ import CheckCircle2 from '@lucide/astro/icons/circle-check';
     font-size: 0.8rem;
     line-height: 1.5;
     color: var(--text-muted);
+  }
+
+  .fact-table-wrap {
+    margin-top: 30px;
+    background: var(--bg-light);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 20px 22px;
+  }
+
+  .fact-table-title {
+    margin: 0 0 14px;
+    font-size: 1rem;
+    color: var(--brand-navy-900);
+  }
+
+  .fact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px 24px;
+  }
+
+  .fact-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-light);
+    font-size: 0.86rem;
+  }
+
+  .fact-k {
+    color: var(--text-muted);
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+
+  .fact-v {
+    color: var(--brand-navy-900);
+    text-align: right;
+  }
+
+  @media (max-width: 820px) {
+    .fact-grid {
+      grid-template-columns: 1fr;
+    }
+    .fact-row {
+      flex-direction: column;
+      gap: 2px;
+    }
+    .fact-v {
+      text-align: left;
+    }
   }
 
   @media (max-width: 1024px) {

@@ -29,7 +29,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
         </div>
         <ul>
           <li>Anti-climb &amp; bolt-cutter resistance is mandatory (data centers, substations, airports, ports, detention).</li>
-          <li>Perimeter cameras (CCTV) or PIDS fiber-optic intrusion sensors require rigid, glare-free ~41% open visibility.</li>
+          <li>Perimeter cameras (CCTV) or fence-mounted intrusion sensors require rigid welded panels with 64.91% theoretical open area.</li>
           <li>Coastal or chemical exposure demands Tier 2 heavy HDG (≥250–280 g/m²) + powder or Tier 3 AISI 316 stainless steel.</li>
           <li>Tender documents reference CSI 32 31 16, ASTM F2453, BS 1722-14, or SASO / SABER compliance.</li>
         </ul>
@@ -189,6 +189,12 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
         </p>
         <p class="form-error" id="f358-err" hidden></p>
       </form>
+    </div>
+
+    <!-- Technical Attribution & Freshness Bar (E-E-A-T / GEO) -->
+    <div class="tech-review-bar">
+      <span><strong>Technical Review:</strong> YueChu Fence Engineering Team (Anping Yuechu Metal Products Co., Ltd.)</span>
+      <span><strong>Last Updated:</strong> December 2026</span>
     </div>
   </div>
 </section>
@@ -534,6 +540,25 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
     color: #991b1b;
     border: 1px solid #fecaca;
     font-size: 0.86rem;
+  }
+
+  .tech-review-bar {
+    margin-top: 24px;
+    padding: 12px 18px;
+    background: var(--bg-light);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .tech-review-bar strong {
+    color: var(--brand-navy-900);
   }
 
   @media (max-width: 820px) {
