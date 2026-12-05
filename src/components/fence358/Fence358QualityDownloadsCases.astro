@@ -185,63 +185,57 @@ const psiGallery = [
 
     <div class="dl-layout">
       <div>
-        <h3 class="sub-h3">Direct No-Form Downloads</h3>
-        <div class="dl-list">
-          <a href="/downloads/358/YC-358-PANEL-01.pdf" target="_blank" class="dl-card">
+        <h3 class="sub-h3">Direct Downloads (No Form Required)</h3>
+        <div class="dl-list dl-list-compact">
+          <a href="/downloads/358/YC-358-PANEL-01.pdf" target="_blank" class="dl-card dl-card-compact">
             <div class="dl-info">
-              <span class="badge">CAD PDF · YC-358-PANEL-01 (REV A)</span>
-              <strong>358 Welded Wire Panel Detail Drawing (PDF)</strong>
-              <small>76.2 × 12.7 mm [3.0" × 0.5"] mesh geometry, side profile, isometric weld &amp; 1.2 m–5.2 m weight chart</small>
+              <strong>YC-358-PANEL-01 · Panel Detail Drawing</strong>
+              <small>76.2 × 12.7 mm mesh geometry, side profile &amp; weight table</small>
             </div>
-            <span class="btn btn-primary btn-sm"><Download size={15} /><span>Download PDF</span></span>
+            <span class="btn btn-primary btn-sm"><Download size={14} /><span>PDF</span></span>
           </a>
 
-          <a href="/downloads/358/YC-358-INSTALL-01.pdf" target="_blank" class="dl-card">
+          <a href="/downloads/358/YC-358-INSTALL-01.pdf" target="_blank" class="dl-card dl-card-compact">
             <div class="dl-info">
-              <span class="badge">CAD PDF · YC-358-INSTALL-01 (REV B)</span>
-              <strong>358 High Security Fence Installation Detail Drawing (PDF)</strong>
-              <small>2-bay elevation, 60×60×2.5 &amp; 80×80×3.0 HSS posts, flange plate 152×152×6 mm &amp; M8 clip details</small>
+              <strong>YC-358-INSTALL-01 · Post &amp; Flange Installation</strong>
+              <small>2-bay elevation, 60/80 mm posts, 152×152×6 mm flange &amp; M8 clip</small>
             </div>
-            <span class="btn btn-primary btn-sm"><Download size={15} /><span>Download PDF</span></span>
+            <span class="btn btn-primary btn-sm"><Download size={14} /><span>PDF</span></span>
           </a>
 
-          <a href="/downloads/358/YC-358-CORNER-01.pdf" target="_blank" class="dl-card">
+          <a href="/downloads/358/YC-358-CORNER-01.pdf" target="_blank" class="dl-card dl-card-compact">
             <div class="dl-info">
-              <span class="badge">CAD PDF · YC-358-CORNER-01 (REV A)</span>
-              <strong>358 Corner Post Plan Views Drawing (90° / &gt;90° / &lt;90° PDF)</strong>
-              <small>Single corner post, dual obtuse/acute posts, Ø400–450 mm shared pile &amp; enlarged 90° corner fixing</small>
+              <strong>YC-358-CORNER-01 · Corner Post Plan Views</strong>
+              <small>90°, &gt;90°, &lt;90° corner layouts &amp; shared concrete pile option</small>
             </div>
-            <span class="btn btn-primary btn-sm"><Download size={15} /><span>Download PDF</span></span>
+            <span class="btn btn-primary btn-sm"><Download size={14} /><span>PDF</span></span>
           </a>
 
-          <a href="/downloads/358/YC-358-CSI-32-31-16-Specification.html" target="_blank" class="dl-card">
+          <a href="/downloads/358/YC-358-CSI-32-31-16-Specification.html" target="_blank" class="dl-card dl-card-compact">
             <div class="dl-info">
-              <span class="badge">CSI MASTERFORMAT 32 31 16</span>
-              <strong>358 High Security Fence Engineering Specification (Print / Save PDF)</strong>
-              <small>Complete PART 1 General · PART 2 Products · PART 3 Execution in dual units</small>
+              <strong>CSI 32 31 16 Specification Sheet</strong>
+              <small>Dual-unit Part 1–3 engineering spec (printable / save as PDF)</small>
             </div>
-            <span class="btn btn-outline-dark btn-sm"><Download size={15} /><span>Open / PDF</span></span>
+            <span class="btn btn-outline-dark btn-sm"><Download size={14} /><span>Spec</span></span>
           </a>
 
-          <a href="/downloads/358/YC-358-Tender-Clause-Template.doc" download class="dl-card">
+          <a href="/downloads/358/YC-358-Tender-Clause-Template.doc" download class="dl-card dl-card-compact">
             <div class="dl-info">
-              <span class="badge">EDITABLE WORD (.DOC)</span>
-              <strong>General Tender Technical Clause Template (EPC / Consultant Ready)</strong>
-              <small>Copy-paste specification clauses covering 358 aperture, weld shear, coating &amp; PSI</small>
+              <strong>Editable Tender Clause Template (.DOC)</strong>
+              <small>Word format covering mesh pitch, weld shear, coating &amp; QC</small>
             </div>
-            <span class="btn btn-outline-dark btn-sm"><Download size={15} /><span>Download .DOC</span></span>
+            <span class="btn btn-outline-dark btn-sm"><Download size={14} /><span>.DOC</span></span>
           </a>
         </div>
 
-        <div class="expert-callout">
-          <strong>Unsure about wind load, CCTV sightlines, or post wall thickness?</strong>
-          <p>Our Anping structural team issues custom project shop drawings (CAD/PDF) free of charge within 24 hours.</p>
-          <a href="#rfq-358" class="btn btn-primary btn-sm">Request Free 24h Project CAD Drawing</a>
+        <div class="expert-callout expert-callout-compact">
+          <span>Need custom wind-load calculations or project shop drawings?</span>
+          <a href="#rfq-358" class="btn btn-primary btn-sm">Request Custom CAD →</a>
         </div>
       </div>
 
       <div class="checklist-box">
-        <h3 class="sub-h3">5-Step Engineer Checklist — How to Specify 358 Fencing</h3>
+        <h3 class="sub-h3">5-Step Specification Checklist</h3>
         <ol class="checklist-ol">
           {ENGINEER_CHECKLIST.map((item) => (
             <li>
@@ -553,6 +547,36 @@ const psiGallery = [
     display: flex;
     flex-direction: column;
     gap: 14px;
+  }
+
+  .dl-list-compact {
+    gap: 9px;
+  }
+
+  .dl-card-compact {
+    padding: 11px 14px;
+  }
+
+  .dl-card-compact .dl-info strong {
+    margin: 0 0 2px;
+    font-size: 0.9rem;
+  }
+
+  .dl-card-compact .dl-info small {
+    font-size: 0.78rem;
+  }
+
+  .expert-callout-compact {
+    margin-top: 12px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--brand-navy-900);
   }
 
   .dl-card {
