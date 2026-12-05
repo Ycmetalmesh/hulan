@@ -1,0 +1,577 @@
+---
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import Download from '@lucide/astro/icons/download';
+import ShieldCheck from '@lucide/astro/icons/shield-check';
+import Play from '@lucide/astro/icons/play';
+import CheckCircle2 from '@lucide/astro/icons/circle-check';
+---
+
+<!-- Clean Non-Sticky Breadcrumb (matches site-wide product pages, no double header) -->
+<div class="bc-bar-358">
+  <div class="container">
+    <nav class="bc-nav-358" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span>/</span>
+      <a href="/#products">Perimeter Security Fencing</a>
+      <span>/</span>
+      <span aria-current="page">358 High Security Fence</span>
+    </nav>
+  </div>
+</div>
+
+<!-- MODULE 1: Branded Hero + 4 Quantified Trust Metrics -->
+<section class="hero hero-358">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="container hero-358-grid">
+    <div class="hero-358-copy">
+      <span class="badge badge-dark">YC-358 SERIES (STANDARD / PRO / HEAVY) · ANPING DIRECT FACTORY</span>
+      <h1>358 High Security Fence — Anti-Climb Prison Mesh Welded Fencing Systems</h1>
+      <p class="hero-sub">
+        Factory-direct <strong>76.2 × 12.7 mm [3.0" × 0.5"]</strong> anti-climb welded mesh panels engineered for
+        data centers, power substations, airports, ports, chemical plants, and correctional perimeters. Supplied with
+        dual-unit CAD/CSI 32 31 16 specifications, SGS/BV Pre-Shipment Inspection (PSI), and 15–25 day container delivery.
+      </p>
+
+      <div class="hero-ctas">
+        <a href="#rfq-358" class="btn btn-primary">
+          <span>Request Project Quote</span>
+          <ArrowRight size={17} />
+        </a>
+        <a href="/358-3d-configurator/" class="btn btn-outline-light">
+          <span>Open 3D Configurator</span>
+        </a>
+        <a href="#downloads" class="btn btn-outline-light">
+          <Download size={17} />
+          <span>Download Free Spec &amp; CAD</span>
+        </a>
+      </div>
+
+      <ul class="hero-trust-list">
+        <li><CheckCircle2 size={16} /><span>HS Code: 7314.20 / 7314.39</span></li>
+        <li><CheckCircle2 size={16} /><span>1.8 m – 5.2 m [5.9' – 17.1'] Full Range</span></li>
+        <li><CheckCircle2 size={16} /><span>ASTM F2453 / BS 1722-14 / CSI 32 31 16</span></li>
+        <li><CheckCircle2 size={16} /><span>SASO / SABER &amp; SGS / BV PSI Ready</span></li>
+      </ul>
+    </div>
+
+    <!-- Interactive 4-View 3D Rendered Product Gallery (RAL 5005 Signal Blue) -->
+    <div class="hero-visual-slot">
+      <div class="slot-card">
+        <div class="slot-head">
+          <span class="badge" id="g358-badge">01 · Y-ARM + BTO-22 CONCERTINA RAZOR WIRE</span>
+          <a id="g358-pdf-link" href="/358-3d-configurator/" class="pdf-mini-link">Customize in 3D ↗</a>
+        </div>
+
+        <div class="gallery-stage">
+          <img
+            id="g358-main-img"
+            src="/images/358/hero-studio-01-y-arm-blue.jpg"
+            alt="YC-358 High Security Anti-Climb Fence 1-Bay Flange Base Studio Render in RAL 5005 Signal Blue with Y-Arm Razor Wire"
+            class="gallery-real-img"
+          />
+        </div>
+
+        <!-- 4 Clickable Thumbnails -->
+        <div class="thumb-strip" role="tablist" aria-label="358 3D Model Gallery Views">
+          <button
+            type="button"
+            class="thumb-btn active"
+            data-src="/images/358/hero-studio-01-y-arm-blue.jpg"
+            data-badge="01 · Y-ARM + BTO-22 CONCERTINA RAZOR WIRE"
+            data-link="/358-3d-configurator/"
+            data-link-text="Customize in 3D ↗"
+          >
+            <strong>01</strong>
+            <span>Y-Arm + Razor</span>
+          </button>
+          <button
+            type="button"
+            class="thumb-btn"
+            data-src="/images/358/hero-studio-04-flat-top-blue.jpg"
+            data-badge="02 · FLAT-TOP STANDARD 358 SECURITY FENCE"
+            data-link="/358-3d-configurator/"
+            data-link-text="Customize in 3D ↗"
+          >
+            <strong>02</strong>
+            <span>Flat Top</span>
+          </button>
+          <button
+            type="button"
+            class="thumb-btn"
+            data-src="/images/358/hero-studio-02-cranked-barbed-blue.jpg"
+            data-badge="03 · 45° CRANKED ARM + 3-STRAND BARBED WIRE"
+            data-link="/358-3d-configurator/"
+            data-link-text="Customize in 3D ↗"
+          >
+            <strong>03</strong>
+            <span>45° Barbed Arm</span>
+          </button>
+          <button
+            type="button"
+            class="thumb-btn"
+            data-src="/images/358/hero-3d-03-front-elevation-blue.png"
+            data-badge="04 · 358 MESH CLOSE-UP (3&quot; × 0.5&quot; × 8 GA)"
+            data-link="/358-3d-configurator/"
+            data-link-text="Customize in 3D ↗"
+          >
+            <strong>04</strong>
+            <span>3-5-8 Spec</span>
+          </button>
+        </div>
+
+        <div class="slot-foot">
+          <div>
+            <strong>Anping Yuechu Metal Products Co., Ltd.</strong>
+            <small>21+ Years · 6,000 ㎡ Factory · 60+ Engineers &amp; Technicians</small>
+          </div>
+          <a href="#calculator" class="btn btn-primary btn-sm">Open BOM Calculator</a>
+        </div>
+      </div>
+    </div>
+
+<script is:inline>
+  (function () {
+    const img = document.getElementById('g358-main-img');
+    const badge = document.getElementById('g358-badge');
+    const linkEl = document.getElementById('g358-pdf-link');
+
+    document.querySelectorAll('.thumb-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.thumb-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const src = btn.getAttribute('data-src') || '';
+        if (badge) badge.textContent = btn.getAttribute('data-badge') || '';
+        if (linkEl) {
+          linkEl.href = btn.getAttribute('data-link') || '/358-3d-configurator/';
+          linkEl.textContent = btn.getAttribute('data-link-text') || 'Customize in 3D ↗';
+        }
+        if (img) img.src = src;
+      });
+    });
+  })();
+</script>
+  </div>
+
+  <!-- 4 Hard Quantified Metric Strip -->
+  <div class="container">
+    <div class="metric-strip">
+      <div class="metric-item">
+        <strong>76.2 × 12.7 mm</strong>
+        <span>[3.0" × 0.5"] Anti-Climb Aperture</span>
+      </div>
+      <div class="metric-item">
+        <strong>≥ 75%</strong>
+        <span>Weld Shear vs. Wire Tensile (540–615 MPa)</span>
+      </div>
+      <div class="metric-item">
+        <strong>~41%</strong>
+        <span>CCTV &amp; Thermal Open-Area Visibility</span>
+      </div>
+      <div class="metric-item">
+        <strong>15–20+ Yrs</strong>
+        <span>Tier 2 Heavy HDG + Powder Service Life</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 2: GEO Golden Definition + Cut-Resistance Comparison Video Slot -->
+<section class="section" id="definition">
+  <div class="container geo-grid">
+    <div class="geo-def-box">
+      <span class="section-eyebrow">Engineering Definition (Metric + Imperial)</span>
+      <h2 class="section-title">What Is 358 Prison Mesh Fencing?</h2>
+      <h3>Exact 3-5-8 Aperture &amp; Wire Geometry</h3>
+      <p class="geo-lead">
+        <strong>358 high security fence</strong> (commonly specified as <strong>358 prison mesh fencing</strong> or
+        <strong>anti-climb welded wire mesh</strong>) is a rigid perimeter security panel named after its imperial
+        dimensions: <strong>3" × 0.5" × 8 GA</strong>. In metric engineering terms, each resistance-welded intersection
+        forms a strict center-to-center mesh opening of <strong>76.2 mm [3.00"] horizontal (vertical wire spacing) ×
+        12.7 mm [0.50"] vertical (horizontal wire spacing)</strong> welded from <strong>4.0 mm [8 GA]</strong> low-carbon
+        steel wire (540–615 MPa tensile strength).
+      </p>
+      <p class="geo-body">
+        With a clear inner aperture of only <strong>72.2 × 8.7 mm [2.84" × 0.34"]</strong>, fingers and boot toes cannot
+        gain a climbing foothold, and standard bolt-cutter jaws or wire shears cannot fit between horizontal wires—making
+        358 welded mesh fencing the global benchmark for high-security infrastructure while maintaining ~41% unobstructed
+        CCTV visibility.
+      </p>
+    </div>
+
+    <figure class="field-proof-card">
+      <div class="field-proof-img-wrap">
+        <img
+          src="/images/358/anti-climb-finger-proof-real.jpg"
+          alt="Physical hand-scale anti-climb verification on installed 358 welded wire mesh fence showing 8.7 mm (0.34 in) clear vertical gap blocking fingers and bolt cutters"
+          width="960"
+          height="660"
+          loading="lazy"
+        />
+        <span class="field-proof-badge">FIELD VERIFICATION · 8.7 mm [0.34"] CLEAR GAP</span>
+      </div>
+      <figcaption class="field-proof-cap">
+        <strong>Anti-Climb Finger-Proof &amp; Anti-Cut Geometry</strong>
+        <span>
+          Real-world scale check on installed 358 security mesh: narrow 12.7 mm [0.50"] center-to-center vertical pitch
+          blocks fingertips, boot toes, and conventional bolt-cutter jaws while keeping ~41% CCTV visibility.
+        </span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .bc-bar-358 {
+    background: var(--bg-light);
+    border-bottom: 1px solid var(--border-light);
+    padding-block: 10px;
+  }
+
+  .bc-nav-358 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+
+  .bc-nav-358 a:hover {
+    color: var(--brand-blue-500);
+  }
+
+  .bc-nav-358 [aria-current='page'] {
+    color: var(--brand-navy-900);
+    font-weight: 600;
+  }
+
+  .hero-358 {
+    padding-block: 48px 56px;
+  }
+
+  .hero-358-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.15fr 0.95fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .hero-358-copy h1 {
+    font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+    font-weight: 800;
+    margin: 14px 0 14px;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-358-copy .hero-sub {
+    font-size: 1rem;
+    margin: 0 0 24px;
+    max-width: 620px;
+  }
+
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .hero-trust-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 16px;
+    font-size: 0.86rem;
+    font-weight: 500;
+  }
+
+  .hero-trust-list li {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .hero-trust-list svg {
+    color: var(--brand-blue-500);
+    flex-shrink: 0;
+  }
+
+  .slot-card {
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .slot-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .slot-head small {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    font-family: monospace;
+  }
+
+  .pdf-mini-link {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--brand-blue-500);
+  }
+
+  .pdf-mini-link:hover {
+    text-decoration: underline;
+  }
+
+  .gallery-stage {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-light);
+    background: #ffffff;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .gallery-real-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    padding: 6px;
+  }
+
+  .slot-frame {
+    width: 100%;
+    height: 100%;
+    background: var(--brand-blue-50);
+    border: 1px dashed #93b4ec;
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    gap: 8px;
+  }
+
+  .thumb-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .thumb-btn {
+    border: 1px solid var(--border-light);
+    background: var(--bg-light);
+    border-radius: var(--radius-sm);
+    padding: 8px 6px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-family: inherit;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .thumb-btn strong {
+    font-size: 0.72rem;
+    color: var(--brand-blue-500);
+  }
+
+  .thumb-btn span {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--brand-navy-900);
+  }
+
+  .thumb-btn.active {
+    background: var(--brand-blue-50);
+    border-color: var(--brand-blue-500);
+    box-shadow: 0 0 0 2px rgba(21, 94, 239, 0.14);
+  }
+
+  .slot-icon {
+    color: var(--brand-blue-500);
+  }
+
+  .slot-frame strong {
+    color: var(--brand-navy-900);
+    font-size: 0.96rem;
+  }
+
+  .slot-frame span {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    max-width: 360px;
+  }
+
+  .slot-foot {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .slot-foot strong {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--brand-navy-900);
+  }
+
+  .slot-foot small {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+  }
+
+  /* 4 Quantified Metrics */
+  .metric-strip {
+    position: relative;
+    margin-top: 38px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .metric-item {
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-top: 3px solid var(--brand-blue-500);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .metric-item strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    color: var(--brand-navy-900);
+    margin-bottom: 4px;
+  }
+
+  .metric-item span {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  /* Module 2: GEO Definition */
+  .geo-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 36px;
+    align-items: center;
+  }
+
+  .geo-def-box h3 {
+    font-size: 1.05rem;
+    color: var(--brand-blue-500);
+    margin: 0 0 10px;
+  }
+
+  .geo-lead {
+    font-size: 1.02rem;
+    color: var(--text-dark);
+    line-height: 1.72;
+    margin: 0 0 14px;
+    padding: 16px 18px;
+    background: var(--brand-blue-50);
+    border-inline-start: 4px solid var(--brand-blue-500);
+    border-radius: var(--radius-sm);
+  }
+
+  .geo-body {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .field-proof-card {
+    margin: 0;
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+
+  .field-proof-img-wrap {
+    position: relative;
+    aspect-ratio: 16 / 11;
+    background: var(--brand-navy-900);
+    overflow: hidden;
+  }
+
+  .field-proof-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .field-proof-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(11, 42, 80, 0.88);
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 5px 10px;
+    border-radius: 999px;
+    backdrop-filter: blur(4px);
+  }
+
+  .field-proof-cap {
+    padding: 14px 18px 16px;
+    background: #ffffff;
+  }
+
+  .field-proof-cap strong {
+    display: block;
+    font-size: 0.92rem;
+    color: var(--brand-navy-900);
+    margin-bottom: 4px;
+  }
+
+  .field-proof-cap span {
+    display: block;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 1024px) {
+    .hero-358-grid,
+    .geo-grid {
+      grid-template-columns: 1fr;
+    }
+    .metric-strip {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .metric-strip,
+    .hero-trust-list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

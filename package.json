@@ -15,7 +15,8 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.7.0",
     "@lucide/astro": "^1.41.0",
-    "astro": "^5.7.0"
+    "astro": "^5.7.0",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",

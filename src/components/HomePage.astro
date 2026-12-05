@@ -136,13 +136,15 @@ const featuredProjects = [
             <span class="badge">FLAGSHIP SYSTEM · HS 7314.20</span>
             <span class="hero-card-spec">76.2 × 12.7 mm</span>
           </div>
-          <FenceDiagram type="358" variant="hero" />
+          <div class="hero-cad-frame">
+            <img src="/images/358/hero-studio-01-y-arm-blue.jpg" alt="YC-358 High Security Anti-Climb Fence 1-Bay Flange Base Studio Render in RAL 5005 Signal Blue" />
+          </div>
           <div class="hero-card-foot">
             <div>
               <strong>358 Anti-Climb Security Fence</strong>
               <small>4.0 mm Wire · HDG + Powder Coated · 1,000h+ Salt Spray</small>
             </div>
-            <a href={getLocalizedPath('/products/358-anti-climb-fence/', locale)} class="btn btn-primary btn-sm">
+            <a href="/358-security-fence/" class="btn btn-primary btn-sm">
               {t.sections.viewSpecs}
             </a>
           </div>
@@ -178,7 +180,7 @@ const featuredProjects = [
       <div class="products-grid">
         {PRODUCTS.map((product) => {
           const p = product.locales[locale];
-          const url = getLocalizedPath(`/products/${product.slug}/`, locale);
+          const url = product.slug === '358-anti-climb-fence' ? '/358-security-fence/' : getLocalizedPath(`/products/${product.slug}/`, locale);
           return (
             <article class="card product-card">
               <a href={url} class="product-thumb">
@@ -428,6 +430,25 @@ const featuredProjects = [
     align-items: center;
     justify-content: space-between;
     margin-bottom: 12px;
+  }
+
+  .hero-cad-frame {
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-cad-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    padding: 6px;
   }
 
   .hero-card-spec {

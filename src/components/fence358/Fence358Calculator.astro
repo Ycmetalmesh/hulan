@@ -1,0 +1,514 @@
+---
+import Calculator from '@lucide/astro/icons/calculator';
+import ArrowDownCircle from '@lucide/astro/icons/circle-arrow-down';
+import { HEIGHT_SPECS, WIRE_VARIANTS, CORROSION_TIERS, RAL_COLORS } from '../../data/fence358';
+---
+
+<section class="section section-muted" id="calculator">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Interactive B2B Engineering Estimator</span>
+      <h2 class="section-title">358 Security Fence BOM Calculator &amp; RAL Selector</h2>
+      <p class="section-subtitle">
+        Configure fence height, wire gauge, isolated corrosion tier, RAL color, and total perimeter run to calculate
+        exact dual-unit panel weights, post &amp; clamp-bar BOM, 20GP/40HQ container count, and indicative FOB factory range.
+      </p>
+    </div>
+
+    <div class="calc-shell">
+      <!-- LEFT: 4-Step Controls -->
+      <div class="calc-controls">
+        <h3>Step 1–4 Project Parameters</h3>
+
+        <div class="calc-group">
+          <label for="calc-height">1. Fence Height (Metric [Imperial])</label>
+          <select id="calc-height">
+            {HEIGHT_SPECS.map((h) => (
+              <option value={h.heightM} selected={h.heightM === 2.4}>
+                {h.heightM.toFixed(1)} m [{h.heightFt}] — {h.nominalSize}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div class="calc-group">
+          <label for="calc-variant">2. Wire Gauge / Structural Variant</label>
+          <select id="calc-variant">
+            {WIRE_VARIANTS.map((v) => (
+              <option value={v.id} selected={v.id === '358'}>
+                {v.code} — {v.wireSpec} ({v.areaDensity})
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div class="calc-group">
+          <label for="calc-coating">3. Isolated Corrosion Protection Tier</label>
+          <select id="calc-coating">
+            {CORROSION_TIERS.map((c) => (
+              <option value={c.id} selected={c.id === 'tier2'}>
+                {c.shortName} ({c.serviceLife})
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div class="calc-group">
+          <label>RAL Architectural / Military Powder Coating Swatch</label>
+          <div class="ral-grid" role="radiogroup" aria-label="RAL Color Selection">
+            {RAL_COLORS.map((ral, idx) => (
+              <button
+                type="button"
+                class={`ral-chip ${idx === 0 ? 'active' : ''}`}
+                data-ral-code={`${ral.code} ${ral.name}`}
+                data-ral-hex={ral.hex}
+              >
+                <span class="ral-dot" style={`background:${ral.hex};`}></span>
+                <span class="ral-txt">
+                  <strong>{ral.code}</strong>
+                  <small>{ral.name}</small>
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="calc-row-2">
+          <div class="calc-group">
+            <label for="calc-length">4. Total Perimeter Length</label>
+            <div class="len-input-wrap">
+              <input id="calc-length" type="number" min="25" max="100000" step="10" value="500" />
+              <select id="calc-unit" aria-label="Length unit">
+                <option value="m" selected>Meters (m)</option>
+                <option value="ft">Feet (ft)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="calc-group">
+            <label for="calc-install">Panel Mounting Method</label>
+            <select id="calc-install">
+              <option value="overlap" selected>75 mm [2.95"] Overlap (2,440 mm [96.1"] centers)</option>
+              <option value="flush">Flush-Finish No Overlap (2,515 mm [99.0"] centers)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Real-Time Dual-Unit BOM Output -->
+      <div class="calc-output">
+        <div class="calc-out-head">
+          <div class="calc-out-title">
+            <Calculator size={20} />
+            <h3>Real-Time Dual-Unit BOM, Weight &amp; Container Estimate</h3>
+          </div>
+          <span class="ral-preview-pill" id="out-ral-pill">
+            <span class="ral-dot" id="out-ral-dot" style="background:#00529b;"></span>
+            <span id="out-ral-text">RAL 5005 Signal Blue</span>
+          </span>
+        </div>
+
+        <div class="bom-kpi-grid">
+          <div class="bom-kpi">
+            <small>Panels Required</small>
+            <strong id="out-panels">205 panels</strong>
+            <span id="out-panel-size">2,400 × 2,515 mm [94.5" × 99.0"]</span>
+          </div>
+          <div class="bom-kpi">
+            <small>Single Panel Weight</small>
+            <strong id="out-panel-wt">54.9 kg [121 lb]</strong>
+            <span id="out-na-size">NA 8' Exact: 2,430/2,442 × 2,518 mm</span>
+          </div>
+          <div class="bom-kpi">
+            <small>Posts &amp; Clamp Bars</small>
+            <strong id="out-posts">206 posts / 206 bars</strong>
+            <span id="out-post-spec">3,100 × 60×60×2.5 or 80×80×3.0 mm</span>
+          </div>
+          <div class="bom-kpi">
+            <small>Tamper-Proof M8 Bolts</small>
+            <strong id="out-bolts">1,854 sets</strong>
+            <span id="out-clamp-spec">2,400 × 60 × 5.0 mm clamp bar</span>
+          </div>
+        </div>
+
+        <div class="bom-summary-list">
+          <div class="bom-line">
+            <span>Total Perimeter Run</span>
+            <strong id="out-run">500 m [1,640 ft]</strong>
+          </div>
+          <div class="bom-line">
+            <span>Estimated Mesh + Post Gross Weight</span>
+            <strong id="out-total-wt">~14.6 t [32,187 lb]</strong>
+          </div>
+          <div class="bom-line">
+            <span>Estimated Container Loading</span>
+            <strong id="out-container">1 × 20GP (or 49% of 40HQ)</strong>
+          </div>
+          <div class="bom-line bom-price-line">
+            <span>Indicative FOB Tianjin Factory Reference</span>
+            <strong id="out-fob">USD $38 – $56 / m ($19,000 – $28,000)</strong>
+          </div>
+        </div>
+
+        <p class="bom-disclaimer">
+          * Indicative factory reference range only (excludes ocean freight, gates, razor wire &amp; extra corner/end posts).
+          Exact FOB/CIF quotation confirmed within 12 hours against current wire-rod pricing and project CAD drawings.
+        </p>
+
+        <button type="button" class="btn btn-primary btn-block" id="btn-sync-rfq">
+          <ArrowDownCircle size={18} />
+          <span>Load This BOM Into 4-Step Quote Form</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ HEIGHT_SPECS, WIRE_VARIANTS, CORROSION_TIERS }}>
+  (function () {
+    const heightEl = document.getElementById('calc-height');
+    const variantEl = document.getElementById('calc-variant');
+    const coatingEl = document.getElementById('calc-coating');
+    const lengthEl = document.getElementById('calc-length');
+    const unitEl = document.getElementById('calc-unit');
+    const installEl = document.getElementById('calc-install');
+    const syncBtn = document.getElementById('btn-sync-rfq');
+
+    let selectedRal = 'RAL 5005 Signal Blue';
+    let selectedHex = '#00529b';
+    let lastState = null;
+
+    document.querySelectorAll('.ral-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.ral-chip').forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        selectedRal = chip.getAttribute('data-ral-code') || 'RAL 9005 Jet Black';
+        selectedHex = chip.getAttribute('data-ral-hex') || '#14171a';
+        recalc();
+      });
+    });
+
+    function recalc() {
+      const hVal = parseFloat(heightEl.value) || 2.4;
+      const hSpec = HEIGHT_SPECS.find((x) => x.heightM === hVal) || HEIGHT_SPECS[2];
+      const vSpec = WIRE_VARIANTS.find((x) => x.id === variantEl.value) || WIRE_VARIANTS[1];
+      const cSpec = CORROSION_TIERS.find((x) => x.id === coatingEl.value) || CORROSION_TIERS[1];
+
+      const rawLen = Math.max(10, parseFloat(lengthEl.value) || 500);
+      const isFt = unitEl.value === 'ft';
+      const lenM = isFt ? rawLen * 0.3048 : rawLen;
+      const lenFt = isFt ? rawLen : rawLen * 3.28084;
+
+      const bayM = installEl.value === 'overlap' ? 2.44 : 2.515;
+      const bays = Math.ceil(lenM / bayM);
+      const panels = bays * vSpec.panelMultiplier;
+      const posts = bays + 1;
+      const clampBars = posts * vSpec.panelMultiplier;
+      const bolts = clampBars * hSpec.boltsAvg;
+
+      const singlePanelKg = hSpec.weightKg * vSpec.weightFactor;
+      const singlePanelLb = Math.round(singlePanelKg * 2.20462);
+      // Approximate post + clamp bar + hardware weight (~18-45 kg per post depending on height)
+      const postUnitKg = hVal <= 2.0 ? 14 : hVal <= 2.4 ? 19 : hVal <= 3.0 ? 28 : hVal <= 3.6 ? 36 : hVal <= 4.0 ? 48 : 68;
+      const totalKg = panels * singlePanelKg + posts * postUnitKg;
+      const totalTons = totalKg / 1000;
+      const totalLb = Math.round(totalKg * 2.20462);
+
+      // Container estimate (payload & panel volume envelope)
+      const effPanels20GP = Math.max(40, Math.floor(hSpec.panelsPer20GP / vSpec.weightFactor));
+      const effPanels40HQ = Math.max(60, Math.floor(hSpec.panelsPer40HQ / vSpec.weightFactor));
+      const c20 = Math.max(1, Math.ceil(panels / effPanels20GP));
+      const c40 = Math.max(1, Math.ceil(panels / effPanels40HQ));
+      let containerText = '';
+      if (panels <= effPanels20GP) {
+        const pct = Math.min(100, Math.round((panels / effPanels20GP) * 100));
+        containerText = `1 × 20GP (~${pct}% load)`;
+      } else if (panels <= effPanels40HQ) {
+        const pct = Math.min(100, Math.round((panels / effPanels40HQ) * 100));
+        containerText = `1 × 40HQ (~${pct}% load) or ${c20} × 20GP`;
+      } else {
+        containerText = `~${c40} × 40HQ (or ${c20} × 20GP)`;
+      }
+
+      const unitLow = Math.round(hSpec.fobLowPerM * vSpec.priceFactor * cSpec.priceFactor);
+      const unitHigh = Math.round(hSpec.fobHighPerM * vSpec.priceFactor * cSpec.priceFactor);
+      const totLow = Math.round(unitLow * lenM);
+      const totHigh = Math.round(unitHigh * lenM);
+
+      document.getElementById('out-ral-dot').style.background = selectedHex;
+      document.getElementById('out-ral-text').textContent = selectedRal;
+      document.getElementById('out-panels').textContent = `${panels.toLocaleString()} panels`;
+      document.getElementById('out-panel-size').textContent = hSpec.nominalSize;
+      document.getElementById('out-panel-wt').textContent = `${singlePanelKg.toFixed(1)} kg [${singlePanelLb.toLocaleString()} lb]`;
+      document.getElementById('out-na-size').textContent = hSpec.exactNaSize || `Standard 2,515 mm [99.0"] panel width`;
+      document.getElementById('out-posts').textContent = `${posts.toLocaleString()} posts / ${clampBars.toLocaleString()} bars`;
+      document.getElementById('out-post-spec').textContent = hSpec.postSpec;
+      document.getElementById('out-bolts').textContent = `${bolts.toLocaleString()} M8 sets`;
+      document.getElementById('out-clamp-spec').textContent = hSpec.clampBarSpec;
+      document.getElementById('out-run').textContent = `${Math.round(lenM).toLocaleString()} m [${Math.round(lenFt).toLocaleString()} ft]`;
+      document.getElementById('out-total-wt').textContent = `~${totalTons.toFixed(1)} t [${totalLb.toLocaleString()} lb]`;
+      document.getElementById('out-container').textContent = containerText;
+      document.getElementById('out-fob').textContent = `USD $${unitLow}–$${unitHigh}/m ($${totLow.toLocaleString()}–$${totHigh.toLocaleString()})`;
+
+      lastState = {
+        heightLabel: `${hSpec.heightM.toFixed(1)} m [${hSpec.heightFt}]`,
+        lengthSummary: `${Math.round(lenM).toLocaleString()} m [${Math.round(lenFt).toLocaleString()} ft]`,
+        variantLabel: `${vSpec.code} (${vSpec.wireSpec})`,
+        coatingLabel: cSpec.shortName,
+        ral: selectedRal,
+        installMethod: installEl.value === 'overlap' ? '75 mm [2.95"] Overlap' : 'Flush-Finish (No Overlap)',
+        bomSummary: `Auto-synced BOM: ${hSpec.heightM.toFixed(1)}m [${hSpec.heightFt}] × ${Math.round(lenM)}m [${Math.round(lenFt)}ft] | ${vSpec.code} (${vSpec.wireSpec}) | ${cSpec.shortName} | ${selectedRal} | ${installEl.value === 'overlap' ? '75mm Overlap' : 'Flush-Finish'} | Est. ${panels} panels, ${posts} posts (${hSpec.postSpec}), ${clampBars} clamp bars, ${bolts} M8 bolt sets (~${totalTons.toFixed(1)} t, ${containerText}).`,
+      };
+    }
+
+    [heightEl, variantEl, coatingEl, lengthEl, unitEl, installEl].forEach((el) => {
+      el.addEventListener('change', recalc);
+      el.addEventListener('input', recalc);
+    });
+
+    if (syncBtn) {
+      syncBtn.addEventListener('click', () => {
+        if (!lastState) recalc();
+        window.dispatchEvent(new CustomEvent('yc358:sync-bom', { detail: lastState }));
+        const rfqEl = document.getElementById('rfq-358');
+        if (rfqEl) rfqEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
+    recalc();
+  })();
+</script>
+
+<style>
+  .calc-shell {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .calc-controls,
+  .calc-output {
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .calc-output {
+    border-top: 4px solid var(--brand-blue-500);
+  }
+
+  .calc-controls h3,
+  .calc-output h3 {
+    font-size: 1.08rem;
+    color: var(--brand-navy-900);
+    margin: 0 0 18px;
+  }
+
+  .calc-group {
+    margin-bottom: 16px;
+  }
+
+  .calc-group label {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--brand-navy-900);
+    margin-bottom: 6px;
+  }
+
+  .calc-group select,
+  .calc-group input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 0.9rem;
+    background: #ffffff;
+    color: var(--text-dark);
+  }
+
+  .calc-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .len-input-wrap {
+    display: grid;
+    grid-template-columns: 1fr 118px;
+    gap: 8px;
+  }
+
+  .ral-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .ral-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    background: #ffffff;
+    cursor: pointer;
+    text-align: start;
+    font-family: inherit;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .ral-chip.active {
+    border-color: var(--brand-blue-500);
+    box-shadow: 0 0 0 2px rgba(21, 94, 239, 0.16);
+    background: var(--brand-blue-50);
+  }
+
+  .ral-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    flex-shrink: 0;
+  }
+
+  .ral-txt {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .ral-txt strong {
+    font-size: 0.78rem;
+    color: var(--text-dark);
+  }
+
+  .ral-txt small {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+  }
+
+  .calc-out-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .calc-out-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--brand-blue-500);
+  }
+
+  .calc-out-title h3 {
+    margin: 0;
+  }
+
+  .ral-preview-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border-light);
+    background: var(--bg-light);
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  .bom-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .bom-kpi {
+    background: var(--bg-light);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+  }
+
+  .bom-kpi small {
+    display: block;
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .bom-kpi strong {
+    display: block;
+    font-size: 1.05rem;
+    color: var(--brand-navy-900);
+    margin: 3px 0;
+  }
+
+  .bom-kpi span {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .bom-summary-list {
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    margin-bottom: 14px;
+  }
+
+  .bom-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border-light);
+    font-size: 0.88rem;
+  }
+
+  .bom-line:last-child {
+    border-bottom: none;
+  }
+
+  .bom-price-line {
+    background: var(--brand-blue-50);
+  }
+
+  .bom-price-line strong {
+    color: var(--brand-blue-600);
+  }
+
+  .bom-disclaimer {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    margin: 0 0 16px;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 960px) {
+    .calc-shell,
+    .calc-row-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .ral-grid,
+    .bom-kpi-grid {
+      grid-template-columns: 1fr;
+    }
+    .bom-line {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

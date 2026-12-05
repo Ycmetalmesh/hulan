@@ -1,0 +1,497 @@
+---
+import Layers from '@lucide/astro/icons/layers';
+import Shield from '@lucide/astro/icons/shield';
+import Wrench from '@lucide/astro/icons/wrench';
+import DoorOpen from '@lucide/astro/icons/door-open';
+import { HEIGHT_SPECS, WIRE_VARIANTS, HARDWARE_TIERS } from '../../data/fence358';
+
+const cadSheets = [
+  {
+    code: 'YC-358-PANEL-01',
+    title: '358 Welded Wire Panel Detail',
+    dims: '2,518 mm [99.1"] width · 76.2×12.7 mm [3"×0.5"] mesh · Ø4.0 mm [8 GA] · 1.2–5.2 m weight table.',
+    img: '/images/358/YC-358-PANEL-01.png',
+    pdf: '/downloads/358/YC-358-PANEL-01.pdf',
+  },
+  {
+    code: 'YC-358-INSTALL-01',
+    title: 'Post, Flange & Fixing Detail',
+    dims: '2,540 mm [100"] post centers · 152×152×6 mm [6"×6"×1/4"] flange · spider clip & M8 shear nut.',
+    img: '/images/358/YC-358-INSTALL-01.png',
+    pdf: '/downloads/358/YC-358-INSTALL-01.pdf',
+  },
+  {
+    code: 'YC-358-CORNER-01',
+    title: 'Corner Post Plan Views (90° / >90° / <90°)',
+    dims: 'Single 90° post, dual >90° & <90° corners, and Ø400–450 mm [Ø16"–18"] shared concrete pile.',
+    img: '/images/358/YC-358-CORNER-01.png',
+    pdf: '/downloads/358/YC-358-CORNER-01.pdf',
+  },
+];
+---
+
+<!-- MODULE 4: Full-Height Metric & Imperial System Table (Flat HTML, Zero Hidden Tabs) -->
+<section class="section" id="specs-table">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Full-Height Engineering Schedule (4.0 mm [8 GA] Standard)</span>
+      <h2 class="section-title">358 Fence Panel &amp; Post Specifications (1.8 m – 5.2 m)</h2>
+      <p class="section-subtitle">
+        All dimensions listed in dual units (Metric [Imperial]) for international EPC tenders. Standard panel width is
+        2,515 mm [99.0"]; North American exact wire-pitch manufacturing sizes are listed alongside nominal dimensions.
+      </p>
+    </div>
+
+    <h3 class="sub-h3">Standard 4.0 mm [8 GA] Metric &amp; Imperial System Matrix</h3>
+    <div class="table-wrap">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>Height</th>
+            <th>Panel Size (H × W)</th>
+            <th>Theoretical Weight (Black Wire)</th>
+            <th>Recommended SHS Post (L × Section × Wall)</th>
+            <th>Flat Clamp Bar (L × W × T)</th>
+            <th>M8 Bolts / Post</th>
+          </tr>
+        </thead>
+        <tbody>
+          {HEIGHT_SPECS.map((row) => (
+            <tr>
+              <td><strong>{row.heightM.toFixed(1)} m [{row.heightFt}]</strong></td>
+              <td>
+                <div>{row.nominalSize}</div>
+                {row.exactNaSize && <small class="na-note">{row.exactNaSize}</small>}
+              </td>
+              <td><strong>~{row.weightKg} kg [{row.weightLb} lb]</strong></td>
+              <td>{row.postSpec}</td>
+              <td>{row.clampBarSpec}</td>
+              <td><strong>{row.boltsPerPost}</strong></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-h3" style="margin-top:34px;">Wire Gauge Variants Quick Reference (3510 / 358 / 356 / 2D / 3D V-Beam / Double-Skin)</h3>
+    <div class="variants-grid">
+      {WIRE_VARIANTS.map((v) => (
+        <div class="variant-card">
+          <span class="badge">{v.wireSpec}</span>
+          <h4>{v.code}</h4>
+          <p class="v-density"><strong>{v.areaDensity}</strong></p>
+          <p class="v-note">{v.delayNote}</p>
+        </div>
+      ))}
+    </div>
+    <p class="variant-footnote">
+      Also fabricated in <strong>358 2D Double Horizontal Wire</strong>, <strong>358 3D V-Beam Bent Panels</strong>
+      (for enhanced rigidity without heavier posts), and <strong>Clear View / ClearVu Style Flush-Finish Systems</strong>
+      engineered to project wind-load and delay specifications.
+    </p>
+  </div>
+</section>
+
+<!-- MODULE 5: Official CAD Sheets + 75mm Overlap vs Flush + 3-Tier Fixing Matrix -->
+<section class="section section-muted" id="details-hardware">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Engineering Details &amp; Mounting Architecture</span>
+      <h2 class="section-title">CAD Detail Drawings, Installation &amp; 3-Tier Hardware</h2>
+      <p class="section-subtitle">
+        Downloadable dual-unit CAD sheets, mounting method comparison, and our 3-tier tamper-proof fixing hardware matrix.
+      </p>
+    </div>
+
+    <h3 class="sub-h3">Official CAD Drawings (Click to View / Download PDF)</h3>
+    <div class="detail-slot-grid">
+      {cadSheets.map((d) => (
+        <article class="detail-slot-card cad-sheet-card">
+          <a href={d.pdf} target="_blank" class="cad-preview-link" aria-label={`Open ${d.code} PDF`}>
+            <img src={d.img} alt={`${d.code} ${d.title}`} loading="lazy" />
+          </a>
+          <div class="cad-card-body">
+            <div class="ds-top">
+              <span class="ds-code">{d.code}</span>
+              <a href={d.pdf} download class="cad-dl-link">PDF ↓</a>
+            </div>
+            <h4>{d.title}</h4>
+            <p>{d.dims}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- 75mm Overlap vs Flush-Finish Comparison -->
+    <h3 class="sub-h3" style="margin-top:36px;">75 mm [2.95"] Panel Overlap vs. Flush-Finish Installation</h3>
+    <div class="compare-2">
+      <div class="compare-box">
+        <span class="badge">MAXIMUM ANTI-PRY RIGIDITY</span>
+        <h4>75 mm [2.95"] Panel Overlap Installation</h4>
+        <ul>
+          <li><strong>Post Centers:</strong> 2,440 mm [96.1"] (adjacent panel edges overlap 75 mm across the post face).</li>
+          <li><strong>Security Advantage:</strong> Single full-height clamp bar locks both vertical end wires simultaneously, eliminating pry-bar leverage between panels.</li>
+          <li><strong>Recommended For:</strong> Correctional facilities, international airports, military perimeters, and border zones.</li>
+        </ul>
+      </div>
+      <div class="compare-box">
+        <span class="badge">ARCHITECTURAL &amp; FUTURE-READY</span>
+        <h4>Flush-Finish (No-Overlap) Installation</h4>
+        <ul>
+          <li><strong>Post Centers:</strong> 2,515 mm [99.0"] (panels butt neatly at post centerline behind a continuous cover bar or spider clips).</li>
+          <li><strong>Upgrade Path:</strong> Pre-specifying heavier <strong>80×80×3.0 mm</strong> or <strong>100×100×4.0 mm</strong> posts allows future retrofitting to a <strong>Double-Skin</strong> dual-layer fence or razor-wire topping <em>without excavating existing concrete foundations</em>.</li>
+          <li><strong>Recommended For:</strong> Hyperscale data centers, Clear View style commercial campuses, and fast-track EPC projects.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 3-Tier Fixing Hardware Matrix -->
+    <h3 class="sub-h3" style="margin-top:36px;">3-Tier Tamper-Proof Fixing Matrix (Spider Bracket / Light Clamp Bar / Heavy Full-Height Clamp Bar)</h3>
+    <div class="table-wrap">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>Hardware Tier</th>
+            <th>Bracket / Clamp Bar Spec</th>
+            <th>Mounting Positions</th>
+            <th>Standard Fastener</th>
+            <th>High-Security Upgrade</th>
+            <th>Best-Fit Security Level</th>
+          </tr>
+        </thead>
+        <tbody>
+          {HARDWARE_TIERS.map((hw) => (
+            <tr>
+              <td><strong>{hw.tier}</strong></td>
+              <td>{hw.clampSpec}</td>
+              <td>{hw.positions}</td>
+              <td>{hw.fastenerStd}</td>
+              <td><strong>{hw.fastenerUpgrade}</strong></td>
+              <td>{hw.securityLevel}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 6: Toppings, PE Privacy Inserts & Matching 358 Security Gates -->
+<section class="section" id="accessories">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Complete Perimeter System Integration</span>
+      <h2 class="section-title">Security Toppings, Anti-Tamper Fixings &amp; 358 Gates</h2>
+      <p class="section-subtitle">
+        One-stop factory supply of pre-drilled extension posts, razor coils, stamped spider clips, full-height
+        anti-pry clamp bars with stainless security bolts, PE privacy inserts, and matching 358 swing or sliding gates.
+      </p>
+    </div>
+
+    <div class="acc-cards-grid">
+      <article class="card acc-card">
+        <div class="acc-img-slot">
+          <img src="/images/358/acc-razor-wire.jpg" alt="Cranked and Y-Arms with BTO-22 Concertina Razor Wire" loading="lazy" width="960" height="540" />
+        </div>
+        <div class="acc-body">
+          <h3>Cranked &amp; Y-Arms with BTO-22 / CBT-65 Razor Wire</h3>
+          <p>
+            Pre-punched 45° single cranked arms or 500 mm [19.7"] Y-arms supporting 3–6 strands of high-tensile barbed
+            wire or Ø450–730 mm [18"–29"] BTO-22 / CBT-65 AISI 304 stainless steel concertina razor coils.
+          </p>
+          <a href="/358-3d-configurator/" class="acc-link">Configure Topping in 3D →</a>
+        </div>
+      </article>
+
+      <article class="card acc-card">
+        <div class="acc-img-slot">
+          <img src="/images/358/acc-spider-clip-shear-nut.jpg" alt="Close-up of stamped comb-tooth spider clip and M8 stainless steel anti-tamper shear nut securing 358 anti-climb mesh to SHS square post" loading="lazy" width="960" height="540" />
+        </div>
+        <div class="acc-body">
+          <h3>Spider Clips, Clamp Bars &amp; M8 Anti-Tamper Shear Nuts</h3>
+          <p>
+            Factory-stamped 3.0–5.0 mm [0.12"–0.20"] comb-tooth U-channel spider clips and full-height cover clamp bars
+            locked with <strong>M8 / M10 AISI 304 &amp; 316 stainless steel breakaway shear nuts</strong>. Optional
+            serrated wall spikes and UV-stabilized PE privacy inserts are also supplied to match project wind loads.
+          </p>
+          <a href="#details-hardware" class="acc-link">Compare 3-Tier Fixing Hardware ↑</a>
+        </div>
+      </article>
+
+      <article class="card acc-card">
+        <div class="acc-img-slot">
+          <img src="/images/358/acc-clamp-bar-bolts.jpg" alt="Full-height heavy anti-pry cover clamp bar with dual stainless steel smooth cup-head security bolts securing 358 anti-climb mesh panel" loading="lazy" width="960" height="540" />
+        </div>
+        <div class="acc-body">
+          <h3>Full-Height Anti-Pry Clamp Bars &amp; Matching 358 Gates</h3>
+          <p>
+            Continuous <strong>40–100 × 5–8 mm [1.57"–3.94" × 0.20"–0.31"]</strong> steel cover clamp bars with smooth
+            AISI 304/316 cup-head bolts prevent crowbar prying at post seams. Paired with matching RHS box-frame 358
+            swing gates (1.2–8.0 m [4'–26']) and motorized cantilever sliding gates (4.0–12.0 m [13'–39']).
+          </p>
+          <a href="#rfq-358" class="acc-link">Request Hardware &amp; Gate Drawings →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  #specs-table .table-wrap th,
+  #specs-table .table-wrap td {
+    padding: 10px 10px;
+    font-size: 0.83rem;
+  }
+
+  .sub-h3 {
+    font-size: 1.12rem;
+    color: var(--brand-navy-900);
+    margin: 0 0 14px;
+  }
+
+  .na-note {
+    display: block;
+    font-size: 0.76rem;
+    color: var(--brand-blue-600);
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  .variants-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .variant-card {
+    background: var(--bg-light);
+    border: 1px solid var(--border-light);
+    border-top: 3px solid var(--brand-navy-900);
+    border-radius: var(--radius-md);
+    padding: 18px;
+  }
+
+  .variant-card h4 {
+    font-size: 1rem;
+    color: var(--brand-navy-900);
+    margin: 10px 0 6px;
+  }
+
+  .v-density {
+    font-size: 0.86rem;
+    color: var(--brand-blue-600);
+    margin: 0 0 8px;
+  }
+
+  .v-note {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .variant-footnote {
+    margin: 14px 0 0;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  .detail-slot-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .detail-slot-card {
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cad-preview-link {
+    display: block;
+    aspect-ratio: 16 / 11;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border-light);
+    padding: 8px;
+  }
+
+  .cad-preview-link img,
+  .cad-detail-crop img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .cad-detail-crop {
+    aspect-ratio: 4 / 3;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border-light);
+    padding: 10px;
+  }
+
+  .cad-card-body {
+    padding: 16px;
+  }
+
+  .cad-dl-link {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--brand-blue-500);
+  }
+
+  .cad-dl-link:hover {
+    text-decoration: underline;
+  }
+
+  .ds-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .ds-code {
+    background: var(--brand-navy-900);
+    color: #ffffff;
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+
+  .ds-top small {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    font-family: monospace;
+  }
+
+  .detail-slot-card h4 {
+    font-size: 0.96rem;
+    color: var(--brand-navy-900);
+    margin: 0 0 6px;
+  }
+
+  .detail-slot-card p {
+    font-size: 0.83rem;
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .compare-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .compare-box {
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 22px;
+  }
+
+  .compare-box h4 {
+    font-size: 1.05rem;
+    color: var(--brand-navy-900);
+    margin: 10px 0 12px;
+  }
+
+  .compare-box ul {
+    margin: 0;
+    padding-inline-start: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .acc-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+
+  .acc-card {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .acc-img-slot {
+    aspect-ratio: 16 / 9;
+    background: var(--brand-blue-50);
+    border-bottom: 1px solid var(--border-light);
+    overflow: hidden;
+  }
+
+  .acc-img-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .acc-img-fb {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: var(--brand-blue-500);
+    font-size: 0.72rem;
+    font-family: monospace;
+  }
+
+  .acc-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+
+  .acc-card h3 {
+    font-size: 1.04rem;
+    color: var(--brand-navy-900);
+    margin: 0;
+  }
+
+  .acc-card p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin: 0;
+    flex: 1;
+  }
+
+  .acc-link {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--brand-blue-500);
+    margin-top: 6px;
+  }
+
+  @media (max-width: 1024px) {
+    .variants-grid,
+    .detail-slot-grid,
+    .acc-cards-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .variants-grid,
+    .detail-slot-grid,
+    .compare-2,
+    .acc-cards-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

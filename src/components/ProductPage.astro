@@ -90,7 +90,7 @@ const faqSchema = {
             return (
               <li>
                 <a
-                  href={getLocalizedPath(`/products/${item.slug}/`, locale)}
+                  href={item.slug === '358-anti-climb-fence' ? '/358-security-fence/' : getLocalizedPath(`/products/${item.slug}/`, locale)}
                   class={active ? 'active' : ''}
                 >
                   <span>{item.locales[locale].shortName}</span>
@@ -301,7 +301,7 @@ const faqSchema = {
         <h2>{t.productPage.relatedTitle}</h2>
         <div class="related-grid">
           {related.map((rel) => (
-            <a href={getLocalizedPath(`/products/${rel.slug}/`, locale)} class="card rel-card">
+            <a href={rel.slug === '358-anti-climb-fence' ? '/358-security-fence/' : getLocalizedPath(`/products/${rel.slug}/`, locale)} class="card rel-card">
               <FenceDiagram type={rel.diagramType} />
               <div class="rel-body">
                 <strong>{rel.locales[locale].shortName}</strong>

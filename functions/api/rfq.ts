@@ -16,6 +16,8 @@ const ALLOWED_HOSTS = new Set([
   '127.0.0.1',
 ]);
 
+const ALLOWED_EXTENSIONS = /\.(pdf|dwg|dxf|xlsx|xls|csv|doc|docx|png|jpg|jpeg)$/i;
+
 function jsonResponse(status: number, body: Record<string, unknown>) {
   return new Response(JSON.stringify(body), {
     status,
@@ -54,13 +56,36 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
     const name = cleanText(body.name, 120);
     const contact = cleanText(body.contact, 200);
     const product = cleanText(body.product, 160) || 'Perimeter Security Fencing';
-    const specs = cleanText(body.specs, 300);
-    const message = cleanText(body.message, 3000);
+    const specs = cleanText(body.specs, 500);
+    const message = cleanText(body.message, 4000);
     const pageUrl = cleanText(body.pageUrl, 400) || url.origin;
     const turnstileToken = cleanText(body.turnstileToken, 2048);
 
     if (!name || !contact) {
       return jsonResponse(400, { ok: false, error: 'Please enter your name and email or WhatsApp.' });
+    }
+
+    // Optional BOQ / CAD attachment (base64, max ~5.5 MB encoded)
+    const attachments: { filename: string; content: string }[] = [];
+    if (body.attachment && typeof body.attachment === 'object') {
+      const att = body.attachment as Record<string, unknown>;
+      const rawName = cleanText(att.filename, 140).replace(/[^\w.\- ]/g, '_');
+      const contentBase64 = typeof att.contentBase64 === 'string' ? att.contentBase64.trim() : '';
+      if (rawName && contentBase64) {
+        if (!ALLOWED_EXTENSIONS.test(rawName)) {
+          return jsonResponse(400, {
+            ok: false,
+            error: 'Unsupported attachment format. Allowed: PDF, DWG, DXF, XLSX, CSV, DOC/DOCX, PNG, JPG.',
+          });
+        }
+        if (contentBase64.length > 6_000_000) {
+          return jsonResponse(413, {
+            ok: false,
+            error: 'Attachment exceeds 4 MB limit. Please email larger CAD files directly to sales@yuechufence.com.',
+          });
+        }
+        attachments.push({ filename: rawName, content: contentBase64 });
+      }
     }
 
     // Verify Cloudflare Turnstile if TURNSTILE_SECRET_KEY is configured
@@ -87,7 +112,7 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       }
     }
 
-    // Send email via Resend API (matches ycmetalmesh.com production architecture)
+    // Send email via Resend API
     if (!env.RESEND_API_KEY || !env.RESEND_FROM || !env.RFQ_TO_EMAIL) {
       return jsonResponse(503, {
         ok: false,
@@ -101,7 +126,8 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       `Product: ${product}`,
       `Name: ${name}`,
       `Email / WhatsApp: ${contact}`,
-      `Height / Length / Port: ${specs || 'Not provided'}`,
+      `Specifications: ${specs || 'Not provided'}`,
+      `Attachment: ${attachments.length ? attachments[0].filename : 'None'}`,
       `Page: ${pageUrl}`,
       '',
       'Project Details:',
@@ -121,6 +147,7 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
         ...(isReplyEmail ? { reply_to: contact } : {}),
         subject: `[YueChu Fence RFQ] ${product} — ${name}`,
         text: emailText,
+        ...(attachments.length ? { attachments } : {}),
       }),
     });
 

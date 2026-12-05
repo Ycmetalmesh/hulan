@@ -41,7 +41,7 @@ const homeUrl = getLocalizedPath('/', locale);
       <ul class="footer-list">
         {PRODUCTS.map((p) => (
           <li>
-            <a href={getLocalizedPath(`/products/${p.slug}/`, locale)}>
+            <a href={p.slug === '358-anti-climb-fence' ? '/358-security-fence/' : getLocalizedPath(`/products/${p.slug}/`, locale)}>
               {p.locales[locale].shortName}
             </a>
           </li>
@@ -189,7 +189,7 @@ const homeUrl = getLocalizedPath('/', locale);
 
   .footer-bottom {
     border-top: 1px solid var(--border-dark);
-    padding-block: 18px;
+    padding: 18px 0 68px;
     font-size: 0.82rem;
   }
 

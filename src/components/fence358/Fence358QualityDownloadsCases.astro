@@ -1,0 +1,800 @@
+---
+import FileCheck2 from '@lucide/astro/icons/file-check';
+import Download from '@lucide/astro/icons/download';
+import Award from '@lucide/astro/icons/award';
+import Truck from '@lucide/astro/icons/truck';
+import Globe2 from '@lucide/astro/icons/globe';
+import HelpCircle from '@lucide/astro/icons/circle-question-mark';
+import {
+  CORROSION_TIERS,
+  PSI_TOLERANCES,
+  STANDARDS_LIST,
+  ENGINEER_CHECKLIST,
+  CASE_STUDIES,
+  FAQ_ITEMS,
+} from '../../data/fence358';
+
+const psiGallery = [
+  {
+    step: 'QC-01',
+    src: '/images/358/psi/psi-03-caliper-clear-opening-72-7mm.jpg',
+    title: 'Digital Caliper Aperture Audit (72.73 mm [2.86"] Clear)',
+    alt: 'IP54 digital caliper measuring 72.73 mm clear horizontal aperture on RAL 6005 358 high security welded mesh fence',
+    caption: 'IP54 vernier caliper verifying 76.2 mm [3.00"] horizontal center-to-center wire spacing (72.73 mm clear) within ASTM F2453 ±2.0 mm PSI tolerance.',
+  },
+  {
+    step: 'QC-02',
+    src: '/images/358/psi/psi-02-vertical-pitch-12-7mm.jpg',
+    title: 'Vertical Wire Pitch Check (12.7 mm [0.50"] C/C)',
+    alt: 'Steel tape inspecting 12.7 mm vertical wire pitch next to stamped spider clip and M8 security bolt on 358 prison mesh fence',
+    caption: 'Tape verification beside stamped spider clip and M8 carriage bolt confirming tight 12.7 mm [0.50"] vertical pitch that blocks bolt-cutter entry.',
+  },
+  {
+    step: 'QC-03',
+    src: '/images/358/psi/psi-04-horizontal-pitch-76-2mm.jpg',
+    title: 'Multi-Bay Horizontal Pitch Audit (76.2 mm [3.00"] C/C)',
+    alt: 'Cumulative steel tape check across multiple 76.2 mm horizontal bays on 358 anti-climb welded wire mesh panel',
+    caption: 'Cumulative horizontal pitch audit across consecutive vertical wires confirming uniform resistance-weld spacing with zero pitch drift.',
+  },
+  {
+    step: 'QC-04',
+    src: '/images/358/psi/psi-08-finger-proof-anti-climb-test.jpg',
+    title: 'Anti-Climb Finger-Proof & Flush-Edge Verification',
+    alt: 'Physical anti-climb finger-proof check on RAL 6005 powder-coated 358 security mesh with flush-cut burr-free edges',
+    caption: 'Physical inspection confirming the 8.7 mm [0.34"] clear vertical gap blocks finger or toe holds, with clean flush-cut burr-free panel edges.',
+  },
+  {
+    step: 'QC-05',
+    src: '/images/358/psi/psi-01-post-section-100mm.jpg',
+    title: 'SHS Post Section Width Check (100 mm [3.94"])',
+    alt: 'Steel tape verifying 100 mm heavy-duty square hollow section SHS steel post width with RAL 6005 powder coating',
+    caption: 'Heavy-duty 100 × 100 mm [3.94" × 3.94"] structural SHS post measured prior to packing, verifying true section dimensions and uniform powder finish.',
+  },
+  {
+    step: 'QC-06',
+    src: '/images/358/psi/psi-07-post-length-2600mm-y-arm.jpg',
+    title: 'Y-Arm Post Length & Weld Seam Check (2,600 mm [102.4"])',
+    alt: 'Full-length steel tape audit of 2600 mm welded Y-arm security fence post with spider clip and clamp bar',
+    caption: 'Full-length post audit confirming 2,600 mm [102.4"] height, continuous welded Y-arm fork, pre-punched mounting slots, and zero bare spots.',
+  },
+  {
+    step: 'QC-07',
+    src: '/images/358/psi/psi-05-panel-width-3d-vbend.jpg',
+    title: 'Full-Width 358 V-Beam Panel & Clip Trial Fit',
+    alt: 'Factory pre-shipment trial fit measuring full-width 358 3D V-Beam anti-climb fence panel clamped to SHS post',
+    caption: 'Pre-shipment trial fit verifying overall panel width, V-beam bend geometry, and smooth spider-clip + M8 stainless fastener engagement.',
+  },
+  {
+    step: 'QC-08',
+    src: '/images/358/psi/psi-06-y-post-trial-assembly.jpg',
+    title: 'Complete Bay Assembly Against Client CAD Drawing',
+    alt: 'Full bay trial assembly of 358 anti-climb mesh panel and Y-arm posts against engineering drawing sheet at Anping factory',
+    caption: 'Complete bay trial-assembled on our Anping factory floor against approved engineering drawings before waterproof export pallet wrapping.',
+  },
+];
+---
+
+<!-- MODULE 7: Corrosion Tiers, PSI Inspection Tolerances & International Standards -->
+<section class="section section-muted" id="quality-psi">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Metallurgy, Corrosion Control &amp; Factory QC</span>
+      <h2 class="section-title">Corrosion Tiers, 8-Point PSI Inspection &amp; Standards</h2>
+      <p class="section-subtitle">
+        Every production batch is drawn from certified Q195/Q235 low-carbon steel rod (<strong>540–615 MPa tensile;
+        minimum ≥ 510 MPa</strong>) with automated resistance welds verified at <strong>≥ 75% of wire tensile shear
+        strength</strong>. Coating tiers are strictly isolated so tender specifications never mix zinc weights.
+      </p>
+    </div>
+
+    <h3 class="sub-h3">Three Isolated Anti-Corrosion Coating Systems (Zero Cross-Tier Mixing)</h3>
+    <div class="tier-grid">
+      {CORROSION_TIERS.map((tier) => (
+        <article class="tier-card">
+          <span class="badge">{tier.serviceLife}</span>
+          <h4>{tier.name}</h4>
+          <p><strong>Zinc / Base Metal:</strong> {tier.zincSpec}</p>
+          <p><strong>Topcoat:</strong> {tier.powderSpec}</p>
+          <p class="tier-best"><strong>Best For:</strong> {tier.bestFor}</p>
+        </article>
+      ))}
+    </div>
+
+    <div class="esg-note">
+      <strong>Recycled Steel &amp; ESG Compliance:</strong> Manufactured using high-recyclability electric-arc steel
+      wire and RoHS-compliant lead-free polyester powders to support LEED, BREEAM, and European CBAM carbon reporting.
+    </div>
+
+    <h3 class="sub-h3" style="margin-top:34px;">Factory Pre-Shipment Inspection (PSI) Dimensional &amp; Coating Tolerance Table</h3>
+    <div class="table-wrap">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>Inspection Checkpoint</th>
+            <th>Nominal Target</th>
+            <th>Allowed PSI Tolerance</th>
+            <th>Verification Method (In-House / SGS / BV)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {PSI_TOLERANCES.map((row) => (
+            <tr>
+              <td><strong>{row.item}</strong></td>
+              <td>{row.spec}</td>
+              <td><strong>{row.tolerance}</strong></td>
+              <td>{row.method}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <h3 class="sub-h3" style="margin-top:30px;">Real Anping Factory Pre-Shipment Inspection (PSI) Evidence (8-Point Visual Audit)</h3>
+    <p class="psi-gallery-intro">
+      Every export order from our Anping 358 fence factory undergoes documented dimensional, aperture, coating, and
+      full-bay trial-fit verification before container sealing (SGS / Bureau Veritas witness inspection welcomed).
+    </p>
+    <div class="psi-gallery-grid">
+      {psiGallery.map((item) => (
+        <figure class="psi-card">
+          <a href={item.src} target="_blank" class="psi-img-wrap" aria-label={`Enlarge ${item.title}`}>
+            <img src={item.src} alt={item.alt} loading="lazy" />
+            <span class="psi-step-badge">{item.step}</span>
+          </a>
+          <figcaption class="psi-caption">
+            <strong>{item.title}</strong>
+            <p>{item.caption}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <h3 class="sub-h3" style="margin-top:34px;">ASTM, BS EN, LPS 1175 &amp; ASTM F2781 Compliance Notes</h3>
+    <div class="standards-grid">
+      {STANDARDS_LIST.map((st) => (
+        <div class="std-item">
+          <FileCheck2 size={18} class="std-icon" />
+          <div>
+            <strong>{st.code}</strong>
+            <p>{st.scope}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 8: Free No-Form Downloads + 5-Step Engineer Checklist -->
+<section class="section" id="downloads">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Design-Institute Ready Documentation</span>
+      <h2 class="section-title">Free CSI 32 31 16 Specs, CAD &amp; Tender Downloads</h2>
+      <p class="section-subtitle">
+        No email gate or lead wall—download our engineering specifications directly for your tender package, or request
+        project-specific wind-load and CAD shop drawings within 24 hours.
+      </p>
+    </div>
+
+    <div class="dl-layout">
+      <div>
+        <h3 class="sub-h3">Direct No-Form Downloads</h3>
+        <div class="dl-list">
+          <a href="/downloads/358/YC-358-PANEL-01.pdf" target="_blank" class="dl-card">
+            <div class="dl-info">
+              <span class="badge">CAD PDF · YC-358-PANEL-01 (REV A)</span>
+              <strong>358 Welded Wire Panel Detail Drawing (PDF)</strong>
+              <small>76.2 × 12.7 mm [3.0" × 0.5"] mesh geometry, side profile, isometric weld &amp; 1.2 m–5.2 m weight chart</small>
+            </div>
+            <span class="btn btn-primary btn-sm"><Download size={15} /><span>Download PDF</span></span>
+          </a>
+
+          <a href="/downloads/358/YC-358-INSTALL-01.pdf" target="_blank" class="dl-card">
+            <div class="dl-info">
+              <span class="badge">CAD PDF · YC-358-INSTALL-01 (REV B)</span>
+              <strong>358 High Security Fence Installation Detail Drawing (PDF)</strong>
+              <small>2-bay elevation, 60×60×2.5 &amp; 80×80×3.0 HSS posts, flange plate 152×152×6 mm &amp; M8 clip details</small>
+            </div>
+            <span class="btn btn-primary btn-sm"><Download size={15} /><span>Download PDF</span></span>
+          </a>
+
+          <a href="/downloads/358/YC-358-CORNER-01.pdf" target="_blank" class="dl-card">
+            <div class="dl-info">
+              <span class="badge">CAD PDF · YC-358-CORNER-01 (REV A)</span>
+              <strong>358 Corner Post Plan Views Drawing (90° / &gt;90° / &lt;90° PDF)</strong>
+              <small>Single corner post, dual obtuse/acute posts, Ø400–450 mm shared pile &amp; enlarged 90° corner fixing</small>
+            </div>
+            <span class="btn btn-primary btn-sm"><Download size={15} /><span>Download PDF</span></span>
+          </a>
+
+          <a href="/downloads/358/YC-358-CSI-32-31-16-Specification.html" target="_blank" class="dl-card">
+            <div class="dl-info">
+              <span class="badge">CSI MASTERFORMAT 32 31 16</span>
+              <strong>358 High Security Fence Engineering Specification (Print / Save PDF)</strong>
+              <small>Complete PART 1 General · PART 2 Products · PART 3 Execution in dual units</small>
+            </div>
+            <span class="btn btn-outline-dark btn-sm"><Download size={15} /><span>Open / PDF</span></span>
+          </a>
+
+          <a href="/downloads/358/YC-358-Tender-Clause-Template.doc" download class="dl-card">
+            <div class="dl-info">
+              <span class="badge">EDITABLE WORD (.DOC)</span>
+              <strong>General Tender Technical Clause Template (EPC / Consultant Ready)</strong>
+              <small>Copy-paste specification clauses covering 358 aperture, weld shear, coating &amp; PSI</small>
+            </div>
+            <span class="btn btn-outline-dark btn-sm"><Download size={15} /><span>Download .DOC</span></span>
+          </a>
+        </div>
+
+        <div class="expert-callout">
+          <strong>Unsure about wind load, CCTV sightlines, or post wall thickness?</strong>
+          <p>Our Anping structural team issues custom project shop drawings (CAD/PDF) free of charge within 24 hours.</p>
+          <a href="#rfq-358" class="btn btn-primary btn-sm">Request Free 24h Project CAD Drawing</a>
+        </div>
+      </div>
+
+      <div class="checklist-box">
+        <h3 class="sub-h3">5-Step Engineer Checklist — How to Specify 358 Fencing</h3>
+        <ol class="checklist-ol">
+          {ENGINEER_CHECKLIST.map((item) => (
+            <li>
+              <span class="chk-num">{item.step}</span>
+              <div>
+                <strong>{item.title}</strong>
+                <p>{item.detail}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 9: Inline Critical-Infrastructure Case Studies + Direct Factory Verification -->
+<section class="section section-dark" id="cases-factory">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Proven Global Delivery &amp; Direct Factory Assurance</span>
+      <h2 class="section-title">Critical-Infrastructure Projects &amp; Factory Verification</h2>
+    </div>
+
+    <div class="cases-grid">
+      {CASE_STUDIES.map((cs, idx) => {
+        const imgPaths = [
+          '/images/358/case-datacenter.jpg',
+          '/images/358/case-airport.jpg',
+          '/images/358/case-chemical-316.jpg',
+        ];
+        const imgPath = imgPaths[idx] || imgPaths[0];
+        return (
+          <article class="case-card">
+            <div class="case-img-slot">
+              <img src={imgPath} alt={cs.title} loading="lazy" width="960" height="540" />
+            </div>
+            <div class="case-body">
+              <div class="case-top">
+                <Globe2 size={15} />
+                <span>{cs.sector} · {cs.location}</span>
+              </div>
+              <h3>{cs.title}</h3>
+              <p class="case-specs">{cs.specs}</p>
+              <p class="case-outcome">{cs.outcome}</p>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <div class="factory-bar">
+      <div class="fb-item">
+        <Award size={22} />
+        <div>
+          <strong>ISO 9001 &amp; ISO 14001 Ready</strong>
+          <span>SGS / BV third-party inspection welcomed before container sealing</span>
+        </div>
+      </div>
+      <div class="fb-item">
+        <Truck size={22} />
+        <div>
+          <strong>15–25 Day Fast Export Lead Time</strong>
+          <span>Stocked 4.0 mm [8 GA] wire &amp; standard 2.4 m / 3.0 m production lines</span>
+        </div>
+      </div>
+      <div class="fb-item">
+        <FileCheck2 size={22} />
+        <div>
+          <strong>Anti-Scratch Export Pallet Packing</strong>
+          <span>Timber compression battens, moisture-barrier wrap &amp; corner guards for 20GP / 40HQ loading</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 11: Flat-Rendered Engineering FAQ (Synced With FAQPage JSON-LD) -->
+<section class="section section-muted" id="faq">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Engineering &amp; Procurement Answers</span>
+      <h2 class="section-title">358 High Security Fence Engineering FAQ</h2>
+      <p class="section-subtitle">
+        Direct technical answers on CCTV visibility, 316 stainless steel for chemical plants, PIDS fiber compatibility,
+        container payload, and PSI verification.
+      </p>
+    </div>
+
+    <div class="faq-flat-grid">
+      {FAQ_ITEMS.map((item) => (
+        <article class="faq-flat-card">
+          <div class="faq-q">
+            <HelpCircle size={18} />
+            <h3>{item.q}</h3>
+          </div>
+          <p>{item.a}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .sub-h3 {
+    font-size: 1.12rem;
+    color: var(--brand-navy-900);
+    margin: 0 0 14px;
+  }
+
+  .tier-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .tier-card {
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-top: 4px solid var(--brand-blue-500);
+    border-radius: var(--radius-md);
+    padding: 20px;
+  }
+
+  .tier-card h4 {
+    font-size: 1rem;
+    color: var(--brand-navy-900);
+    margin: 10px 0 12px;
+  }
+
+  .tier-card p {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    margin: 0 0 8px;
+  }
+
+  .tier-best {
+    margin-bottom: 0 !important;
+    padding-top: 8px;
+    border-top: 1px solid var(--border-light);
+  }
+
+  .esg-note {
+    margin-top: 18px;
+    padding: 12px 16px;
+    background: #ffffff;
+    border-inline-start: 4px solid var(--brand-blue-500);
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+    color: var(--text-dark);
+  }
+
+  .psi-gallery-intro {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin: -6px 0 18px;
+    max-width: 780px;
+  }
+
+  .psi-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .psi-card {
+    margin: 0;
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+
+  .psi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--brand-blue-500);
+  }
+
+  .psi-img-wrap {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #e2e8f0;
+  }
+
+  .psi-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .psi-step-badge {
+    position: absolute;
+    top: 8px;
+    inset-inline-start: 8px;
+    background: rgba(11, 42, 80, 0.9);
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 3px 7px;
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+  }
+
+  .psi-caption {
+    padding: 12px 14px 14px;
+  }
+
+  .psi-caption strong {
+    display: block;
+    font-size: 0.86rem;
+    color: var(--brand-navy-900);
+    margin-bottom: 5px;
+    line-height: 1.3;
+  }
+
+  .psi-caption p {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.48;
+  }
+
+  .standards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .std-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+  }
+
+  .std-icon {
+    color: var(--brand-blue-500);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .std-item strong {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--brand-navy-900);
+    margin-bottom: 3px;
+  }
+
+  .std-item p {
+    font-size: 0.83rem;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .std-item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    background: var(--brand-blue-50);
+    border-color: #c7d7f5;
+  }
+
+  /* Module 8: Downloads & Checklist */
+  .dl-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  .dl-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .dl-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px;
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .dl-card:hover {
+    border-color: var(--brand-blue-500);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .dl-info strong {
+    display: block;
+    font-size: 0.96rem;
+    color: var(--brand-navy-900);
+    margin: 6px 0 3px;
+  }
+
+  .dl-info small {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .expert-callout {
+    margin-top: 18px;
+    padding: 18px;
+    background: var(--brand-blue-50);
+    border: 1px solid #bfdbfe;
+    border-radius: var(--radius-md);
+  }
+
+  .expert-callout strong {
+    display: block;
+    color: var(--brand-navy-900);
+    margin-bottom: 4px;
+  }
+
+  .expert-callout p {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    margin: 0 0 12px;
+  }
+
+  .checklist-box {
+    background: var(--bg-light);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+  }
+
+  .checklist-ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .checklist-ol li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .chk-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    background: var(--brand-navy-900);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .checklist-ol strong {
+    display: block;
+    font-size: 0.92rem;
+    color: var(--brand-navy-900);
+    margin-bottom: 2px;
+  }
+
+  .checklist-ol p {
+    font-size: 0.83rem;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  /* Module 9: Cases & Factory Bar */
+  .cases-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+
+  .case-card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .case-img-slot {
+    aspect-ratio: 16 / 10;
+    background: rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid var(--border-dark);
+    overflow: hidden;
+  }
+
+  .case-img-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .case-img-fb {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: #93c5fd;
+    text-align: center;
+    padding: 14px;
+  }
+
+  .case-img-fb strong {
+    font-size: 0.84rem;
+    color: #ffffff;
+  }
+
+  .case-img-fb span {
+    font-size: 0.72rem;
+    font-family: monospace;
+    color: var(--text-on-dark-muted);
+  }
+
+  .case-body {
+    padding: 20px;
+  }
+
+  .case-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .case-card h3 {
+    font-size: 1.04rem;
+    color: #ffffff;
+    margin: 0 0 10px;
+  }
+
+  .case-specs {
+    font-size: 0.84rem;
+    color: #e2e8f0;
+    margin: 0 0 10px;
+  }
+
+  .case-outcome {
+    font-size: 0.82rem;
+    color: var(--text-on-dark-muted);
+    margin: 0;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-dark);
+  }
+
+  .factory-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-dark);
+  }
+
+  .fb-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .fb-item svg {
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .fb-item strong {
+    display: block;
+    font-size: 0.94rem;
+    color: #ffffff;
+    margin-bottom: 2px;
+  }
+
+  .fb-item span {
+    font-size: 0.82rem;
+    color: var(--text-on-dark-muted);
+  }
+
+  /* Module 11: Flat FAQ */
+  .faq-flat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  .faq-flat-card {
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 20px;
+  }
+
+  .faq-q {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    color: var(--brand-blue-500);
+    margin-bottom: 8px;
+  }
+
+  .faq-q svg {
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  .faq-q h3 {
+    font-size: 0.98rem;
+    color: var(--brand-navy-900);
+    margin: 0;
+  }
+
+  .faq-flat-card p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.62;
+  }
+
+  @media (max-width: 1100px) {
+    .psi-gallery-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 960px) {
+    .tier-grid,
+    .standards-grid,
+    .dl-layout,
+    .cases-grid,
+    .factory-bar,
+    .faq-flat-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .psi-gallery-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,464 @@
+---
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import Factory from '@lucide/astro/icons/factory';
+
+interface ProcessStage {
+  step: string;
+  tag: string;
+  title: string;
+  image: string;
+  alt: string;
+  summary: string;
+  specs: string[];
+}
+
+const PROCESS_STAGES: ProcessStage[] = [
+  {
+    step: '01',
+    tag: 'PANEL FABRICATION',
+    title: 'Automated Multi-Spot Resistance Welding',
+    image: '/images/358/process/process-01-cnc-resistance-welding.jpg',
+    alt: 'Live CNC multi-spot resistance welding line fabricating 76.2 x 12.7 mm (3.0 x 0.5 in) 358 anti-climb security mesh panels at Anping Yuechu factory',
+    summary:
+      'Straightened Q195/Q235 low-carbon steel wires (4.0 mm [8 GA] standard, 3.0–5.0 mm options) are fused at every intersection on automated multi-head resistance welding lines. Closed-loop current control guarantees uniform weld penetration without burning zinc-ready wire surfaces.',
+    specs: [
+      'Aperture: 76.2 × 12.7 mm ±1.5 mm [3.0" × 0.5"]',
+      'Weld Shear: ≥ 75% Wire Tensile (540–615 MPa)',
+      'Flatness: ≤ 15 mm/m [0.18 in/ft]',
+    ],
+  },
+  {
+    step: '02',
+    tag: 'POST & BASE PLATE',
+    title: '6-Axis Robotic MIG Post & Flange Welding',
+    image: '/images/358/process/process-02-robotic-post-welding.jpg',
+    alt: '6-axis industrial robotic arm MIG-welding square HSS 358 security fence posts to 4-hole steel base flange plates in a precision jig fixture',
+    summary:
+      'Square HSS posts (60×60, 80×80, or 100×100 mm) are locked in precision hydraulic jigs while 6-axis robotic MIG cells weld 152×152×6 mm [6.0"×6.0"×0.25"] base flange plates and Y-arm/45° cranked extensions—eliminating manual angular drift for fast site bolting.',
+    specs: [
+      'Post Squareness: 90° ±0.5° Jig-Verified',
+      'Flange: 152 × 152 × 6 mm [6" × 6" × 1/4"]',
+      'Full 360° Continuous Fillet Weld',
+    ],
+  },
+  {
+    step: '03',
+    tag: 'SURFACE PROTECTION',
+    title: 'Overhead Pretreatment & Electrostatic Powder Coating',
+    image: '/images/358/process/process-03-powder-coating-line.jpg',
+    alt: 'RAL 5005 blue 358 anti-climb security fence panels suspended on an automated yellow overhead electrostatic powder coating conveyor line',
+    summary:
+      'Following hot-dip galvanizing or Galfan zinc-aluminum pretreatment, panels travel through a continuous overhead conveyor for zinc-phosphate conversion, electrostatic AkzoNobel / Tiger polyester powder spraying, and 180–200 °C [356–392 °F] oven curing.',
+    specs: [
+      'Powder DFT: 80–120 µm [3.1–4.7 mil]',
+      'Salt Spray: 1,000h+ Neutral (ISO 9227)',
+      'UV Adhesion: Grade 0 Cross-Hatch (ISO 2409)',
+    ],
+  },
+  {
+    step: '04',
+    tag: 'EXPORT LOGISTICS',
+    title: 'Anti-Scratch Palletizing & Container Packing',
+    image: '/images/358/process/process-04-export-pallet-packing.jpg',
+    alt: 'Finished powder-coated 358 security fence panels stacked with protective timber compression battens and stretch-wrap pallets for 20GP and 40HQ export containers',
+    summary:
+      'Finished panels are interleaved with anti-chafe protection, compressed under heat-treated timber battens on reinforced steel or export pallets, steel-strapped, and stretch-wrapped against sea-freight humidity—ready for crane or forklift unloading at project sites.',
+    specs: [
+      '40HQ Capacity: ~240–280 Complete Bays',
+      'ISPM-15 Compliant Timber Battens',
+      'Batch-Labeled by Bay Height & RAL Code',
+    ],
+  },
+];
+---
+
+<section class="section proc-section" id="manufacturing-process" aria-labelledby="proc-heading">
+  <div class="container">
+    <div class="proc-header">
+      <div class="proc-head-copy">
+        <span class="section-eyebrow">IN-HOUSE ANPING FACTORY · ZERO SUBCONTRACTING</span>
+        <h2 id="proc-heading" class="section-title">
+          In-House 358 Security Fence Manufacturing Process
+        </h2>
+        <p class="section-subtitle">
+          Every <strong>YC-358 anti-climb fence</strong> order is fabricated end-to-end inside our
+          <strong>6,000 ㎡ [64,583 ft²]</strong> ISO 9001 Anping facility—from automated multi-spot panel welding and
+          6-axis robotic post fabrication to overhead electrostatic polyester coating and container-optimized export
+          packing. Direct production control eliminates trading markups and keeps aperture tolerances within
+          <strong>±1.5 mm [±0.06"]</strong> across multi-kilometer perimeter tenders.
+        </p>
+      </div>
+      <div class="proc-head-badge">
+        <Factory size={20} />
+        <div>
+          <strong>Direct Source Factory</strong>
+          <span>21+ Years · Anping, Hebei, China</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Desktop 4-Step Flow Indicator -->
+    <ol class="proc-flow-bar" aria-label="4-Stage 358 Security Fence Manufacturing Workflow">
+      {PROCESS_STAGES.map((s) => (
+        <li>
+          <span class="flow-num">{s.step}</span>
+          <span class="flow-label">{s.tag}</span>
+        </li>
+      ))}
+    </ol>
+
+    <!-- 2x2 Visual Manufacturing Grid -->
+    <div class="proc-grid">
+      {PROCESS_STAGES.map((stage) => (
+        <article class="proc-card">
+          <figure class="proc-figure">
+            <img
+              src={stage.image}
+              alt={stage.alt}
+              width="960"
+              height="720"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption class="proc-fig-badge">
+              <span class="step-pill">STAGE {stage.step}</span>
+              <span class="tag-pill">{stage.tag}</span>
+            </figcaption>
+          </figure>
+
+          <div class="proc-body">
+            <h3>{stage.title}</h3>
+            <p>{stage.summary}</p>
+            <ul class="proc-spec-list">
+              {stage.specs.map((spec) => (
+                <li>{spec}</li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- Bottom Production Proof Strip -->
+    <div class="proc-proof-bar">
+      <div class="proof-metrics">
+        <div class="proof-item">
+          <strong>6,000 ㎡</strong>
+          <span>[64,583 ft²] In-House Plant</span>
+        </div>
+        <div class="proof-item">
+          <strong>±1.5 mm</strong>
+          <span>[±0.06"] Aperture Tolerance</span>
+        </div>
+        <div class="proof-item">
+          <strong>15–20 Days</strong>
+          <span>Standard 40HQ Lead Time</span>
+        </div>
+        <div class="proof-item">
+          <strong>100% Traceable</strong>
+          <span>ISO 9001 &amp; SGS/BV Witness Ready</span>
+        </div>
+      </div>
+      <a href="#quality-psi" class="proc-proof-link">
+        <span>Inspect 8-Point PSI QC Records</span>
+        <ArrowRight size={15} />
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .proc-section {
+    background: #ffffff;
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .proc-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  .proc-head-copy {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .proc-head-copy .section-subtitle {
+    margin-bottom: 0;
+  }
+
+  .proc-head-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #ffffff;
+    border: 1px solid #c7d7f5;
+    border-radius: var(--radius-md);
+    color: var(--brand-navy-900);
+    box-shadow: var(--shadow-sm);
+    flex-shrink: 0;
+  }
+
+  .proc-head-badge strong {
+    display: block;
+    font-size: 0.88rem;
+    line-height: 1.25;
+  }
+
+  .proc-head-badge span {
+    display: block;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+  }
+
+  /* 4-Step Flow Bar */
+  .proc-flow-bar {
+    list-style: none;
+    margin: 0 0 24px;
+    padding: 12px 18px;
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+
+  .proc-flow-bar li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+  }
+
+  .proc-flow-bar li:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    right: 6px;
+    color: #93b4ec;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  .flow-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--brand-navy-900);
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 0.76rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .flow-label {
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--brand-navy-900);
+  }
+
+  /* 2x2 Card Grid */
+  .proc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+
+  .proc-card {
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .proc-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: #b7cef4;
+  }
+
+  .proc-figure {
+    margin: 0;
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: #0b2a50;
+    overflow: hidden;
+  }
+
+  .proc-figure img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+
+  .proc-card:hover .proc-figure img {
+    transform: scale(1.03);
+  }
+
+  .proc-fig-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .step-pill {
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    padding: 4px 9px;
+    border-radius: 999px;
+    box-shadow: 0 2px 6px rgba(11, 42, 80, 0.28);
+  }
+
+  .tag-pill {
+    background: rgba(11, 42, 80, 0.86);
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    backdrop-filter: blur(4px);
+  }
+
+  .proc-body {
+    padding: 20px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .proc-body h3 {
+    margin: 0 0 8px;
+    font-size: 1.08rem;
+    color: var(--brand-navy-900);
+    line-height: 1.3;
+  }
+
+  .proc-body p {
+    margin: 0 0 14px;
+    font-size: 0.88rem;
+    line-height: 1.62;
+    color: var(--text-body);
+    flex: 1;
+  }
+
+  .proc-spec-list {
+    list-style: none;
+    margin: 0;
+    padding: 12px 0 0;
+    border-top: 1px solid var(--border-light);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .proc-spec-list li {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--brand-navy-900);
+    background: var(--brand-blue-50);
+    border: 1px solid #d4e3fc;
+    border-radius: 6px;
+    padding: 4px 9px;
+    line-height: 1.35;
+  }
+
+  /* Bottom Proof Strip */
+  .proc-proof-bar {
+    margin-top: 22px;
+    padding: 16px 22px;
+    background: var(--brand-navy-900);
+    color: #ffffff;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .proof-metrics {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+
+  .proof-item strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: #ffffff;
+    line-height: 1.2;
+  }
+
+  .proof-item span {
+    display: block;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .proc-proof-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 15px;
+    border-radius: var(--radius-sm);
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.15s ease;
+  }
+
+  .proc-proof-link:hover {
+    background: var(--accent-hover);
+  }
+
+  @media (max-width: 960px) {
+    .proc-flow-bar {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .proc-flow-bar li:not(:last-child)::after {
+      display: none;
+    }
+  }
+
+  @media (max-width: 780px) {
+    .proc-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .proc-proof-bar {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

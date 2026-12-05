@@ -1,0 +1,634 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { HEIGHT_SPECS, RAL_COLORS } from '../data/fence358';
+
+const pageTitle = 'Interactive 3D 358 High Security Fence Configurator | YueChu Fence';
+const pageDesc =
+  'Customize and inspect our YC-358 anti-climb high security fence in real-time 3D: height (1.8 m–5.2 m), 76.2×12.7 mm welded mesh, SHS posts, foundations, clamp bars, razor wire & RAL colors.';
+---
+
+<BaseLayout
+  locale="en"
+  canonicalPath="/358-3d-configurator/"
+  title={pageTitle}
+  description={pageDesc}
+>
+  <div class="bc-bar-3d">
+    <div class="container bc-inner">
+      <nav aria-label="Breadcrumb">
+        <a href="/">Home</a> / <a href="/358-security-fence/">358 High Security Fence</a> / <strong>3D Interactive Model</strong>
+      </nav>
+      <a href="/358-security-fence/#rfq-358" class="btn btn-primary btn-sm">Request Quote for This 3D Design</a>
+    </div>
+  </div>
+
+  <section class="config-section">
+    <div class="container">
+      <div class="config-header">
+        <div>
+          <span class="badge">REAL-TIME WEBGL 3D · 1:1 ENGINEERING SCALE</span>
+          <h1>Interactive 3D YC-358 High Security Fence Model</h1>
+          <p>
+            Drag to rotate 360°, scroll to zoom right into the <strong>76.2 × 12.7 mm [3.00" × 0.50"]</strong> welded
+            wires, and customize height, wire gauge, posts, foundations, hardware, razor-wire topping, and RAL color live.
+          </p>
+        </div>
+      </div>
+
+      <div class="viewer-layout">
+        <!-- LEFT: 3D Viewport -->
+        <div class="stage-col">
+          <div class="stage-toolbar">
+            <div class="cam-btns">
+              <button type="button" class="cam-btn active" data-cam="iso">3D Isometric</button>
+              <button type="button" class="cam-btn" data-cam="front">Front Elevation</button>
+              <button type="button" class="cam-btn" data-cam="closeup">Zoom Mesh Detail</button>
+              <button type="button" class="cam-btn" data-cam="base">Base / Footing View</button>
+              <button type="button" class="cam-btn cam-btn-explode" id="btn-explode-toggle">Exploded View</button>
+              <button type="button" class="cam-btn" data-cam="top">Top Plan</button>
+            </div>
+            <button type="button" class="btn btn-outline-dark btn-sm" id="btn-3d-snap">Save PNG Snapshot</button>
+          </div>
+
+          <!-- Interactive Exploded Assembly Slider & Layer Legend -->
+          <div class="explode-bar">
+            <div class="explode-slider-wrap">
+              <label for="c3d-explode"><strong>Assembly Exploded View</strong> (<span id="explode-pct">0%</span>)</label>
+              <input id="c3d-explode" type="range" min="0" max="100" value="0" step="1" />
+            </div>
+            <div class="explode-legend">
+              <span>1. Rear Shear Nut</span>
+              <span>→ 2. SHS Post</span>
+              <span>→ 3. 358 Mesh Panel</span>
+              <span>→ 4. Spider Clip / Clamp Bar</span>
+              <span>→ 5. M8 Security Bolt</span>
+            </div>
+          </div>
+
+          <div class="canvas-wrap" id="fence-3d-canvas" aria-label="Interactive 3D 358 Security Fence Viewport">
+            <div class="canvas-loading">Initializing 3D YC-358 Mesh Model...</div>
+          </div>
+
+          <div class="readout-strip">
+            <div><small>Aperture (H × V)</small><strong>76.2 × 12.7 mm [3.0" × 0.5"]</strong></div>
+            <div><small>Panel Size</small><strong id="ro-size">2,400 × 2,518 mm [94.5" × 99.1"]</strong></div>
+            <div><small>Single Panel Wt</small><strong id="ro-wt">~54.9 kg [121 lb]</strong></div>
+            <div><small>Post Section</small><strong id="ro-post">80 × 80 × 3.0 mm HSS</strong></div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Parametric Controls -->
+        <aside class="controls-col">
+          <h2>Modify 3D Fence Parameters</h2>
+
+          <div class="ctrl-group">
+            <label for="c3d-height">Fence Height (Metric [Imperial])</label>
+            <select id="c3d-height">
+              {HEIGHT_SPECS.map((h) => (
+                <option value={h.heightM} selected={h.heightM === 2.4}>
+                  {h.heightM.toFixed(1)} m [{h.heightFt}]
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div class="ctrl-row-2">
+            <div class="ctrl-group">
+              <label for="c3d-bays">Number of Bays</label>
+              <select id="c3d-bays">
+                <option value="1">1 Bay (2.5 m)</option>
+                <option value="2" selected>2 Bays (5.0 m)</option>
+                <option value="3">3 Bays (7.6 m)</option>
+              </select>
+            </div>
+            <div class="ctrl-group">
+              <label for="c3d-post">HSS Post Section</label>
+              <select id="c3d-post">
+                <option value="60">60 × 60 × 2.5 mm</option>
+                <option value="80" selected>80 × 80 × 3.0 mm</option>
+                <option value="100">100 × 100 × 4.0 mm</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <label for="c3d-variant">Wire Gauge / Structure</label>
+            <select id="c3d-variant">
+              <option value="3510">3510 Commercial (3.0 mm [10 GA])</option>
+              <option value="358" selected>YC-358 Standard (4.0 mm [8 GA])</option>
+              <option value="356">YC-356 Heavy (5.0 mm [6 GA])</option>
+              <option value="double-skin">YC-358 Double-Skin (Dual Front + Rear)</option>
+            </select>
+          </div>
+
+          <div class="ctrl-group">
+            <label>Base Installation (Embedded / Flange Plate / Curb)</label>
+            <div class="base-toggle-grid" role="radiogroup" aria-label="Base Installation Type">
+              <button type="button" class="base-btn active" data-foundation="embedded">
+                <strong>Embedded</strong>
+                <small>In-Ground Footing</small>
+              </button>
+              <button type="button" class="base-btn" data-foundation="flange">
+                <strong>Flange Plate</strong>
+                <small>152×152 mm + 4 Bolts</small>
+              </button>
+              <button type="button" class="base-btn" data-foundation="curb">
+                <strong>Anti-Dig Curb</strong>
+                <small>300×450 mm Beam</small>
+              </button>
+            </div>
+            <input type="hidden" id="c3d-foundation" value="embedded" />
+          </div>
+
+          <div class="ctrl-group">
+            <label for="c3d-hardware">Fixing Hardware</label>
+            <select id="c3d-hardware">
+              <option value="spider">Spider Clips + M8 One-Way Screws</option>
+              <option value="clamp" selected>Full-Height Clamp Bar + M8 Bolts</option>
+              <option value="heavy">Heavy Anti-Pry Bar + SS304 Shear Nuts</option>
+            </select>
+          </div>
+
+          <div class="ctrl-group">
+            <label for="c3d-topping">Top Security Extension</label>
+            <select id="c3d-topping">
+              <option value="none">None (Flat Top)</option>
+              <option value="cranked">45° Cranked Arm + 3-Strand Barbed Wire</option>
+              <option value="y-concertina" selected>Y-Arm + BTO-22 Concertina Razor Coil</option>
+            </select>
+          </div>
+
+          <div class="ctrl-group">
+            <label>RAL Coating / Galvanized Finish</label>
+            <div class="swatch-grid">
+              {RAL_COLORS.map((ral, idx) => (
+                <button
+                  type="button"
+                  class={`sw-btn ${idx === 0 ? 'active' : ''}`}
+                  data-hex={ral.hex}
+                  data-galv="false"
+                  title={`${ral.code} ${ral.name}`}
+                >
+                  <span class="sw-dot" style={`background:${ral.hex};`}></span>
+                  <span>{ral.code.replace('RAL ', '')}</span>
+                </button>
+              ))}
+              <button type="button" class="sw-btn" data-hex="#c4ccd4" data-galv="true" title="Hot-Dip Galvanized">
+                <span class="sw-dot" style="background:linear-gradient(135deg,#e2e8f0,#94a3b8);"></span>
+                <span>HDG</span>
+              </button>
+            </div>
+          </div>
+
+          <a href="/358-security-fence/#rfq-358" class="btn btn-primary btn-block" style="margin-top:8px;">
+            Get Factory Quote for This Configuration
+          </a>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initFence3DViewer } from '../scripts/fence358-3d';
+
+  const WEIGHT_MAP: Record<number, number> = {
+    1.8: 41.3,
+    2.0: 45.9,
+    2.4: 54.9,
+    3.0: 68.9,
+    3.6: 82.5,
+    4.0: 91.6,
+    5.2: 119.2,
+  };
+
+  const wrap = document.getElementById('fence-3d-canvas');
+  if (wrap) {
+    const viewer = initFence3DViewer(wrap, {
+      heightM: 2.4,
+      bays: 2,
+      variant: '358',
+      postSizeMm: 80,
+      foundation: 'embedded',
+      hardware: 'clamp',
+      topping: 'y-concertina',
+      colorHex: '#003870',
+      isGalv: false,
+    });
+
+    const hEl = document.getElementById('c3d-height') as HTMLSelectElement;
+    const bEl = document.getElementById('c3d-bays') as HTMLSelectElement;
+    const pEl = document.getElementById('c3d-post') as HTMLSelectElement;
+    const vEl = document.getElementById('c3d-variant') as HTMLSelectElement;
+    const fEl = document.getElementById('c3d-foundation') as HTMLInputElement;
+    const hwEl = document.getElementById('c3d-hardware') as HTMLSelectElement;
+    const tEl = document.getElementById('c3d-topping') as HTMLSelectElement;
+
+    document.querySelectorAll('.base-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.base-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        fEl.value = btn.getAttribute('data-foundation') || 'embedded';
+        applyControls();
+      });
+    });
+
+    const roSize = document.getElementById('ro-size');
+    const roWt = document.getElementById('ro-wt');
+    const roPost = document.getElementById('ro-post');
+
+    function syncReadout() {
+      const h = parseFloat(hEl.value) || 2.4;
+      const v = vEl.value;
+      const mult = v === '3510' ? 0.56 : v === '356' ? 1.56 : v === 'double-skin' ? 2.0 : 1.0;
+      const wtKg = (WEIGHT_MAP[h] || 54.9) * mult;
+      const wtLb = Math.round(wtKg * 2.20462);
+      const hIn = (h * 39.3701).toFixed(1);
+      if (roSize) roSize.textContent = `${Math.round(h * 1000).toLocaleString()} × 2,518 mm [${hIn}" × 99.1"]`;
+      if (roWt) roWt.textContent = `~${wtKg.toFixed(1)} kg [${wtLb} lb]`;
+      const ps = pEl.value;
+      const wall = ps === '60' ? '2.5' : ps === '80' ? '3.0' : '4.0';
+      if (roPost) roPost.textContent = `${ps} × ${ps} × ${wall} mm HSS`;
+    }
+
+    function applyControls() {
+      viewer.updateConfig({
+        heightM: parseFloat(hEl.value) || 2.4,
+        bays: parseInt(bEl.value, 10) || 2,
+        postSizeMm: (parseInt(pEl.value, 10) as 60 | 80 | 100) || 80,
+        variant: vEl.value as '3510' | '358' | '356' | 'double-skin',
+        foundation: fEl.value as 'embedded' | 'flange' | 'curb',
+        hardware: hwEl.value as 'spider' | 'clamp' | 'heavy',
+        topping: tEl.value as 'none' | 'cranked' | 'y-concertina',
+      });
+      syncReadout();
+    }
+
+    [hEl, bEl, pEl, vEl, fEl, hwEl, tEl].forEach((el) => el.addEventListener('change', applyControls));
+
+    document.querySelectorAll('.sw-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.sw-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        viewer.updateConfig({
+          colorHex: btn.getAttribute('data-hex') || '#14171a',
+          isGalv: btn.getAttribute('data-galv') === 'true',
+        });
+      });
+    });
+
+    document.querySelectorAll('.cam-btn[data-cam]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cam-btn[data-cam]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        viewer.setCameraPreset((btn.getAttribute('data-cam') as 'iso' | 'front' | 'closeup' | 'base' | 'exploded' | 'top') || 'iso');
+      });
+    });
+
+    const explodeSlider = document.getElementById('c3d-explode') as HTMLInputElement;
+    const explodePct = document.getElementById('explode-pct');
+    const explodeBtn = document.getElementById('btn-explode-toggle');
+
+    function setExplodeUI(pct: number, moveCamera = false) {
+      const clamped = Math.max(0, Math.min(100, pct));
+      if (explodeSlider) explodeSlider.value = String(clamped);
+      if (explodePct) explodePct.textContent = `${clamped}%`;
+      if (explodeBtn) explodeBtn.classList.toggle('active', clamped > 0);
+      viewer.setExplode(clamped / 100);
+      if (moveCamera && clamped > 0) {
+        viewer.setCameraPreset('exploded');
+      }
+    }
+
+    if (explodeSlider) {
+      explodeSlider.addEventListener('input', () => {
+        setExplodeUI(parseInt(explodeSlider.value, 10) || 0, false);
+      });
+    }
+
+    if (explodeBtn) {
+      explodeBtn.addEventListener('click', () => {
+        const cur = parseInt(explodeSlider?.value || '0', 10);
+        if (cur > 10) {
+          setExplodeUI(0, false);
+          viewer.setCameraPreset('iso');
+        } else {
+          setExplodeUI(100, true);
+        }
+      });
+    }
+
+    const snapBtn = document.getElementById('btn-3d-snap');
+    if (snapBtn) {
+      snapBtn.addEventListener('click', () => {
+        const dataUrl = viewer.exportSnapshot();
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = `YC-358-Fence-3D-${hEl.value}m.png`;
+        a.click();
+      });
+    }
+
+    syncReadout();
+  }
+</script>
+
+<style>
+  .bc-bar-3d {
+    background: var(--bg-light);
+    border-bottom: 1px solid var(--border-light);
+    padding-block: 10px;
+  }
+
+  .bc-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+
+  .bc-inner a:hover {
+    color: var(--brand-blue-500);
+  }
+
+  .config-section {
+    padding-block: 32px 64px;
+  }
+
+  .config-header h1 {
+    font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+    color: var(--brand-navy-900);
+    margin: 10px 0 8px;
+  }
+
+  .config-header p {
+    color: var(--text-muted);
+    max-width: 780px;
+    margin: 0 0 24px;
+    font-size: 0.95rem;
+  }
+
+  .viewer-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .stage-col {
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+
+  .stage-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 12px 16px;
+    background: var(--bg-light);
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .cam-btns {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .cam-btn {
+    padding: 6px 12px;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    background: #ffffff;
+    color: var(--brand-navy-900);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .cam-btn.active {
+    background: var(--brand-navy-900);
+    color: #ffffff;
+    border-color: var(--brand-navy-900);
+  }
+
+  .cam-btn-explode {
+    border-color: var(--brand-blue-500);
+    color: var(--brand-blue-600);
+  }
+
+  .cam-btn-explode.active {
+    background: var(--brand-blue-500);
+    border-color: var(--brand-blue-500);
+    color: #ffffff;
+  }
+
+  .explode-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 10px 16px;
+    background: #f8fafd;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .explode-slider-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.8rem;
+    color: var(--brand-navy-900);
+  }
+
+  .explode-slider-wrap input[type='range'] {
+    width: 150px;
+    accent-color: var(--brand-blue-500);
+    cursor: pointer;
+  }
+
+  .explode-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .canvas-wrap {
+    width: 100%;
+    height: 560px;
+    background: #eef4fb;
+    position: relative;
+    cursor: grab;
+  }
+
+  .canvas-wrap:active {
+    cursor: grabbing;
+  }
+
+  .canvas-loading {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--brand-navy-900);
+    font-weight: 600;
+  }
+
+  .readout-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    padding: 14px 16px;
+    border-top: 1px solid var(--border-light);
+    background: #ffffff;
+  }
+
+  .readout-strip small {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  .readout-strip strong {
+    font-size: 0.84rem;
+    color: var(--brand-navy-900);
+  }
+
+  .controls-col {
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-top: 4px solid var(--brand-blue-500);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .controls-col h2 {
+    font-size: 1.05rem;
+    color: var(--brand-navy-900);
+    margin: 0 0 16px;
+  }
+
+  .ctrl-group {
+    margin-bottom: 13px;
+  }
+
+  .ctrl-group label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--brand-navy-900);
+    margin-bottom: 5px;
+  }
+
+  .ctrl-group select {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 0.86rem;
+    background: #ffffff;
+    color: var(--text-dark);
+  }
+
+  .ctrl-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .base-toggle-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+
+  .base-btn {
+    border: 1px solid var(--border-light);
+    background: #ffffff;
+    border-radius: var(--radius-sm);
+    padding: 8px 6px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-family: inherit;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .base-btn strong {
+    font-size: 0.74rem;
+    color: var(--brand-navy-900);
+  }
+
+  .base-btn small {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+  }
+
+  .base-btn.active {
+    background: var(--brand-blue-50);
+    border-color: var(--brand-blue-500);
+    box-shadow: 0 0 0 2px rgba(21, 94, 239, 0.16);
+  }
+
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+
+  .sw-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    background: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .sw-btn.active {
+    border-color: var(--brand-blue-500);
+    box-shadow: 0 0 0 2px rgba(21, 94, 239, 0.16);
+  }
+
+  .sw-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 1024px) {
+    .viewer-layout {
+      grid-template-columns: 1fr;
+    }
+    .canvas-wrap {
+      height: 440px;
+    }
+    .readout-strip {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

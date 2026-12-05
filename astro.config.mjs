@@ -6,5 +6,8 @@ export default defineConfig({
   site: 'https://www.yuechufence.com',
   output: 'static',
   trailingSlash: 'always',
+  redirects: {
+    '/products/358-anti-climb-fence/': '/358-security-fence/',
+  },
   integrations: [sitemap()],
 });

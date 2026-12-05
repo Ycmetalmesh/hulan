@@ -116,8 +116,8 @@ svg {
 }
 
 .section-header {
-  max-width: 720px;
-  margin-bottom: 40px;
+  max-width: 100%;
+  margin-bottom: 36px;
 }
 
 .section-eyebrow {
@@ -137,8 +137,9 @@ svg {
 }
 
 .section-title {
-  font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+  font-size: clamp(1.5rem, 2.3vw, 2.05rem);
   font-weight: 800;
+  line-height: 1.22;
   margin-bottom: 12px;
   color: var(--brand-navy-900);
 }
@@ -150,6 +151,7 @@ svg {
 .section-subtitle {
   font-size: 1rem;
   color: var(--text-muted);
+  max-width: 780px;
   margin: 0;
 }
 

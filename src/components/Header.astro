@@ -48,7 +48,7 @@ function pickLabel(item: { labelEn: string; labelAr: string; labelEs: string }) 
               <ul>
                 {cat.items.map((item) => (
                   <li>
-                    <a href={getLocalizedPath(`/products/${item.slug}/`, locale)}>
+                    <a href={item.slug === '358-anti-climb-fence' ? '/358-security-fence/' : getLocalizedPath(`/products/${item.slug}/`, locale)}>
                       {pickLabel(item)}
                     </a>
                   </li>
@@ -80,7 +80,7 @@ function pickLabel(item: { labelEn: string; labelAr: string; labelEs: string }) 
   <div class="mobile-drawer" id="mobile-drawer" hidden>
     <div class="container mobile-drawer-inner">
       <a href={homeUrl}>{t.nav.home}</a>
-      <a href={getLocalizedPath('/products/358-anti-climb-fence/', locale)}>358 Anti-Climb Fence</a>
+      <a href="/358-security-fence/">358 High Security Fence</a>
       <a href={getLocalizedPath('/products/3d-curved-welded-mesh-fence/', locale)}>3D Curved Mesh Fence</a>
       <a href={getLocalizedPath('/products/stadium-sports-fence/', locale)}>Stadium & Sports Fence</a>
       <a href={getLocalizedPath('/products/zinc-steel-fence/', locale)}>Zinc Steel Fence</a>
