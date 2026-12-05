@@ -11,7 +11,7 @@ import { HEIGHT_SPECS, WIRE_VARIANTS, CORROSION_TIERS, RAL_COLORS } from '../../
       <h2 class="section-title">358 Security Fence BOM Calculator &amp; RAL Selector</h2>
       <p class="section-subtitle">
         Select fence height, wire gauge, surface treatment, RAL color, and total perimeter length to estimate panel
-        counts, gross weight, 20GP/40HQ container load (complete bays), and indicative FOB factory range.
+        counts, posts, clamp bars, gross weight, and 20GP/40HQ container loading.
       </p>
     </div>
 
@@ -142,22 +142,18 @@ import { HEIGHT_SPECS, WIRE_VARIANTS, CORROSION_TIERS, RAL_COLORS } from '../../
           </div>
           <div class="bom-line">
             <span>Estimated Container Loading</span>
-            <strong id="out-container">1 × 20GP (or 49% of 40HQ)</strong>
-          </div>
-          <div class="bom-line bom-price-line">
-            <span>Indicative FOB Tianjin Factory Reference</span>
-            <strong id="out-fob">USD $38 – $56 / m ($19,000 – $28,000)</strong>
+            <strong id="out-container">1 × 20GP (complete bays)</strong>
           </div>
         </div>
 
         <p class="bom-disclaimer">
-          * Indicative factory reference range only (excludes ocean freight, gates, razor wire &amp; extra corner/end posts).
-          Exact FOB/CIF quotation confirmed within 12 hours against current wire-rod pricing and project CAD drawings.
+          * Estimates exclude matching gates, razor wire toppings, and extra corner/end posts. Load this BOM into the
+          quote form below for an exact FOB/CIF factory quotation within 12 hours.
         </p>
 
-        <button type="button" class="btn btn-primary btn-block" id="btn-sync-rfq">
+        <button type="button" class="btn btn-primary btn-block calc-sync-cta" id="btn-sync-rfq">
           <ArrowDownCircle size={18} />
-          <span>Load This BOM Into 4-Step Quote Form</span>
+          <span>Load This BOM Into Quote Form</span>
         </button>
       </div>
     </div>
@@ -230,17 +226,12 @@ import { HEIGHT_SPECS, WIRE_VARIANTS, CORROSION_TIERS, RAL_COLORS } from '../../
         containerText = `~${c40} × 40HQ (or ${c20} × 20GP)`;
       }
 
-      const unitLow = Math.round(hSpec.fobLowPerM * vSpec.priceFactor * cSpec.priceFactor);
-      const unitHigh = Math.round(hSpec.fobHighPerM * vSpec.priceFactor * cSpec.priceFactor);
-      const totLow = Math.round(unitLow * lenM);
-      const totHigh = Math.round(unitHigh * lenM);
-
       document.getElementById('out-ral-dot').style.background = selectedHex;
       document.getElementById('out-ral-text').textContent = selectedRal;
       document.getElementById('out-panels').textContent = `${panels.toLocaleString()} panels`;
       document.getElementById('out-panel-size').textContent = hSpec.nominalSize;
       document.getElementById('out-panel-wt').textContent = `${singlePanelKg.toFixed(1)} kg [${singlePanelLb.toLocaleString()} lb]`;
-      document.getElementById('out-na-size').textContent = hSpec.exactNaSize || `Standard 2,515 mm [99.0"] panel width`;
+      document.getElementById('out-na-size').textContent = hSpec.exactNaSize || `Standard 2,518 mm [99.1"] overall width`;
       document.getElementById('out-posts').textContent = `${posts.toLocaleString()} posts / ${clampBars.toLocaleString()} bars`;
       document.getElementById('out-post-spec').textContent = hSpec.postSpec;
       document.getElementById('out-bolts').textContent = `${bolts.toLocaleString()} M8 sets`;
@@ -248,7 +239,6 @@ import { HEIGHT_SPECS, WIRE_VARIANTS, CORROSION_TIERS, RAL_COLORS } from '../../
       document.getElementById('out-run').textContent = `${Math.round(lenM).toLocaleString()} m [${Math.round(lenFt).toLocaleString()} ft]`;
       document.getElementById('out-total-wt').textContent = `~${totalTons.toFixed(1)} t [${totalLb.toLocaleString()} lb]`;
       document.getElementById('out-container').textContent = containerText;
-      document.getElementById('out-fob').textContent = `USD $${unitLow}–$${unitHigh}/m ($${totLow.toLocaleString()}–$${totHigh.toLocaleString()})`;
 
       lastState = {
         heightLabel: `${hSpec.heightM.toFixed(1)} m [${hSpec.heightFt}]`,
@@ -284,7 +274,7 @@ import { HEIGHT_SPECS, WIRE_VARIANTS, CORROSION_TIERS, RAL_COLORS } from '../../
     display: grid;
     grid-template-columns: 1fr 1.05fr;
     gap: 28px;
-    align-items: start;
+    align-items: stretch;
   }
 
   .calc-controls,
@@ -294,6 +284,13 @@ import { HEIGHT_SPECS, WIRE_VARIANTS, CORROSION_TIERS, RAL_COLORS } from '../../
     border-radius: var(--radius-lg);
     padding: 24px;
     box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .calc-sync-cta {
+    margin-top: auto;
   }
 
   .calc-output {
