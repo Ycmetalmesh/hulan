@@ -363,7 +363,7 @@ export const TYPICAL_APPLICATIONS = [
     image: '/images/358/case-datacenter.jpg',
     alt: 'Galvanized 358 security fence with Y-arm barbed wire around an industrial utility building',
     specs: 'Typical build: 2.4 m–3.0 m [7.9\'–9.8\'] · 4.0 mm 358 Mesh · Hot-Dip Galvanized or RAL 7016 / 9005 · 80×80×3.0 mm Posts · Y-Arm Topping',
-    note: 'Provides clear perimeter sightlines (64.91% theoretical perpendicular open area) while preventing unauthorized climbing around electrical equipment.',
+    note: 'Provides clear perimeter sightlines for CCTV cameras while preventing unauthorized climbing around electrical equipment.',
   },
   {
     sector: 'Airports, Ports & Logistics',

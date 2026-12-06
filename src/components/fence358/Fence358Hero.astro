@@ -81,6 +81,7 @@ import { CORE_FACT_ROWS } from '../../data/fence358';
             type="button"
             role="tab"
             aria-selected="true"
+            tabindex="0"
             class="thumb-btn active"
             data-src="/images/358/hero-studio-01-y-arm-blue.jpg"
             data-alt="Blue 358 security fence with Y-arm and concertina razor wire, 2-bay product rendering"
@@ -95,6 +96,7 @@ import { CORE_FACT_ROWS } from '../../data/fence358';
             type="button"
             role="tab"
             aria-selected="false"
+            tabindex="-1"
             class="thumb-btn"
             data-src="/images/358/hero-studio-04-flat-top-blue.jpg"
             data-alt="Blue flat-top 358 security fence with flange base plates, 2-bay product rendering"
@@ -109,6 +111,7 @@ import { CORE_FACT_ROWS } from '../../data/fence358';
             type="button"
             role="tab"
             aria-selected="false"
+            tabindex="-1"
             class="thumb-btn"
             data-src="/images/358/hero-studio-02-cranked-barbed-blue.jpg"
             data-alt="Blue 358 security fence with 45-degree barbed wire arm, 2-bay product rendering"
@@ -123,6 +126,7 @@ import { CORE_FACT_ROWS } from '../../data/fence358';
             type="button"
             role="tab"
             aria-selected="false"
+            tabindex="-1"
             class="thumb-btn"
             data-src="/images/358/hero-3d-03-front-elevation-blue.png"
             data-alt="358 mesh geometry close-up showing 76.2 x 12.7 mm spacing and 4.0 mm wire"
@@ -150,25 +154,47 @@ import { CORE_FACT_ROWS } from '../../data/fence358';
     const img = document.getElementById('g358-main-img');
     const badge = document.getElementById('g358-badge');
     const linkEl = document.getElementById('g358-pdf-link');
+    const tabs = Array.from(document.querySelectorAll('.thumb-btn'));
 
-    document.querySelectorAll('.thumb-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.thumb-btn').forEach((b) => {
-          b.classList.remove('active');
-          b.setAttribute('aria-selected', 'false');
-        });
-        btn.classList.add('active');
-        btn.setAttribute('aria-selected', 'true');
-        const src = btn.getAttribute('data-src') || '';
-        const alt = btn.getAttribute('data-alt') || '';
-        if (badge) badge.textContent = btn.getAttribute('data-badge') || '';
-        if (linkEl) {
-          linkEl.href = btn.getAttribute('data-link') || '/358-3d-configurator/';
-          linkEl.textContent = btn.getAttribute('data-link-text') || 'Customize in 3D ↗';
+    function activateTab(btn, shouldFocus) {
+      tabs.forEach((b) => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+        b.setAttribute('tabindex', '-1');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      btn.setAttribute('tabindex', '0');
+      if (shouldFocus) btn.focus();
+      const src = btn.getAttribute('data-src') || '';
+      const alt = btn.getAttribute('data-alt') || '';
+      if (badge) badge.textContent = btn.getAttribute('data-badge') || '';
+      if (linkEl) {
+        linkEl.href = btn.getAttribute('data-link') || '/358-3d-configurator/';
+        linkEl.textContent = btn.getAttribute('data-link-text') || 'Customize in 3D ↗';
+      }
+      if (img) {
+        img.src = src;
+        if (alt) img.alt = alt;
+      }
+    }
+
+    tabs.forEach((btn, idx) => {
+      btn.addEventListener('click', () => activateTab(btn, false));
+      btn.addEventListener('keydown', (e) => {
+        let nextIdx = -1;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+          nextIdx = (idx + 1) % tabs.length;
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          nextIdx = (idx - 1 + tabs.length) % tabs.length;
+        } else if (e.key === 'Home') {
+          nextIdx = 0;
+        } else if (e.key === 'End') {
+          nextIdx = tabs.length - 1;
         }
-        if (img) {
-          img.src = src;
-          if (alt) img.alt = alt;
+        if (nextIdx !== -1) {
+          e.preventDefault();
+          activateTab(tabs[nextIdx], true);
         }
       });
     });
@@ -184,8 +210,8 @@ import { CORE_FACT_ROWS } from '../../data/fence358';
         <span>[3.0" × 0.5"] Standard Mesh Pitch</span>
       </div>
       <div class="metric-item">
-        <strong>64.91%</strong>
-        <span>Theoretical Open Area (Perpendicular)</span>
+        <strong>4.0 mm</strong>
+        <span>[8 GA] Standard Wire Diameter</span>
       </div>
       <div class="metric-item">
         <strong>~9.06 kg/m²</strong>

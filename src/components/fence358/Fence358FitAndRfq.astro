@@ -29,7 +29,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
         </div>
         <ul>
           <li>Anti-climb &amp; bolt-cutter resistance is mandatory (data centers, substations, airports, ports, detention).</li>
-          <li>Perimeter cameras (CCTV) or fence-mounted intrusion sensors require rigid welded panels with 64.91% theoretical open area.</li>
+          <li>Perimeter cameras (CCTV) or fence-mounted intrusion sensors require rigid welded panels with clear straight-through visibility.</li>
           <li>Coastal or chemical exposure demands Tier 2 heavy HDG (≥250–280 g/m²) + powder or Tier 3 AISI 316 stainless steel.</li>
           <li>Tender documents reference CSI 32 31 16, ASTM F2453, BS 1722-14, or SASO / SABER compliance.</li>
         </ul>
@@ -85,8 +85,12 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
               </select>
             </div>
             <div class="form-field">
-              <label for="f358-length">Total Length &amp; Destination Port *</label>
-              <input id="f358-length" name="lengthPort" type="text" required placeholder="e.g. 500 m [1,640 ft], Dammam / Jebel Ali / San Antonio" />
+              <label for="f358-length">Total Perimeter Length *</label>
+              <input id="f358-length" name="length" type="text" required placeholder="e.g. 500 m [1,640 ft]" />
+            </div>
+            <div class="form-field">
+              <label for="f358-port">Destination Port / City *</label>
+              <input id="f358-port" name="port" type="text" required placeholder="e.g. Dammam / Jebel Ali / Houston" />
             </div>
           </div>
 
@@ -223,12 +227,19 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
       const lEl = document.getElementById('f358-length');
       const wEl = document.getElementById('f358-wire');
       const rEl = document.getElementById('f358-ral');
+      const mEl = document.getElementById('f358-mount');
       const nEl = document.getElementById('f358-notes');
 
       if (hEl && d.heightLabel) hEl.value = d.heightLabel;
       if (lEl && d.lengthSummary) lEl.value = d.lengthSummary;
       if (wEl && d.variantLabel) wEl.value = `${d.variantLabel} · ${d.coatingLabel || ''}`;
       if (rEl && d.ral) rEl.value = d.ral;
+      if (mEl && d.installValue) {
+        mEl.value =
+          d.installValue === 'flush'
+            ? 'In-Ground Embed + Flush-Finish (No Overlap)'
+            : 'In-Ground Embed (600–1000 mm) + 75 mm Overlap';
+      }
       if (nEl && d.bomSummary) nEl.value = d.bomSummary;
       if (syncBanner) syncBanner.hidden = false;
     });
@@ -279,7 +290,8 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
 
         const specs = [
           `Height: ${fd.get('height')}`,
-          `Run/Port: ${fd.get('lengthPort')}`,
+          `Length: ${fd.get('length')}`,
+          `Destination Port: ${fd.get('port')}`,
           `Wire/Coating: ${fd.get('wireCoating')}`,
           `RAL: ${fd.get('ralColor')}`,
         ].join(' | ');
@@ -447,6 +459,13 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
     border: 1px solid var(--border-light);
     border-radius: var(--radius-md);
     padding: 16px;
+    min-width: 0;
+  }
+
+  .rfq-step-box select,
+  .rfq-step-box input {
+    min-width: 0;
+    max-width: 100%;
   }
 
   .rfq-step-box h4 {
