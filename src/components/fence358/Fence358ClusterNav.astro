@@ -1,0 +1,156 @@
+---
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+const CLUSTER_LINKS = [
+  {
+    href: '/358-security-fence/',
+    tag: 'Pillar Page',
+    title: '358 Security Fence Overview & BOM Calculator',
+    desc: 'Full 1.8 m–5.2 m specs, CAD PDFs, 8-point QC records, and live BOM / container estimator.',
+  },
+  {
+    href: '/358-fence-variants/',
+    tag: 'Mesh Variants',
+    title: '358 Fence Variants: 3510, 358, 356, 2D, 3D & Double-Skin',
+    desc: 'Wire gauge weights, Clear View V-beam bends, double-wire reinforcement, and forced-entry selection.',
+  },
+  {
+    href: '/358-fence-posts-fixings-gates/',
+    tag: 'System Hardware',
+    title: 'Posts, 3-Tier Fixings, Toppings & Matching Gates',
+    desc: 'SHS/H/round posts, spider clips vs anti-pry clamp bars, M8 shear nuts, razor arms, and 358 gates.',
+  },
+  {
+    href: '/358-fence-applications/',
+    tag: 'Sector Specs',
+    title: '358 Fence Applications by Industry & Environment',
+    desc: 'Data centers, substations, airports, rail corridors, detention perimeters, and coastal 316 SS specs.',
+  },
+];
+---
+
+<section class="section section-muted" id="cluster-nav">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">YC-358 Engineering Documentation</span>
+      <h2 class="section-title">Explore the Complete 358 Security Fence System</h2>
+    </div>
+
+    <div class="cluster-grid">
+      {CLUSTER_LINKS.map((item) => {
+        const isCurrent = currentPath === item.href;
+        return (
+          <a
+            href={item.href}
+            class={`cluster-card ${isCurrent ? 'is-current' : ''}`}
+            aria-current={isCurrent ? 'page' : undefined}
+          >
+            <div class="cluster-top">
+              <span class="cluster-tag">{item.tag}</span>
+              {isCurrent ? (
+                <span class="cluster-current-pill">Current Page</span>
+              ) : (
+                <ArrowRight size={16} class="cluster-arrow" />
+              )}
+            </div>
+            <h3>{item.title}</h3>
+            <p>{item.desc}</p>
+          </a>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .cluster-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .cluster-card {
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+    min-width: 0;
+  }
+
+  .cluster-card:hover {
+    border-color: var(--brand-blue-500);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .cluster-card.is-current {
+    border-color: var(--brand-blue-500);
+    background: var(--brand-blue-50);
+    pointer-events: none;
+  }
+
+  .cluster-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .cluster-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--brand-blue-600);
+  }
+
+  .cluster-current-pill {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--brand-blue-500);
+    color: #ffffff;
+  }
+
+  .cluster-arrow {
+    color: var(--brand-blue-500);
+    flex-shrink: 0;
+  }
+
+  .cluster-card h3 {
+    margin: 0;
+    font-size: 0.96rem;
+    line-height: 1.35;
+    color: var(--brand-navy-900);
+  }
+
+  .cluster-card p {
+    margin: 0;
+    font-size: 0.83rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 1024px) {
+    .cluster-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .cluster-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

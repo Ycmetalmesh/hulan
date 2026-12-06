@@ -1,0 +1,476 @@
+---
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import CheckCircle2 from '@lucide/astro/icons/circle-check';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Fence358ClusterNav from '../components/fence358/Fence358ClusterNav.astro';
+import Fence358SubpageRfq from '../components/fence358/Fence358SubpageRfq.astro';
+import { SITE } from '../data/site';
+import { VARIANT_MATRIX, VARIANT_FAQS } from '../data/fence358Subpages';
+
+const pageTitle = '358 Fence Variants: 3510, 358, 356, 2D, 3D V-Beam & Double-Skin | YueChu';
+const pageDesc =
+  'Compare 3510 (3.0 mm), standard 358 (4.0 mm), heavy 356 (5.0 mm), 2D twin-wire, 3D V-Beam Clear View, and Double-Skin anti-climb mesh panels with dual-unit weights.';
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.siteUrl}/` },
+    { '@type': 'ListItem', position: 2, name: '358 Security Fence', item: `${SITE.siteUrl}/358-security-fence/` },
+    { '@type': 'ListItem', position: 3, name: '358 Fence Variants', item: `${SITE.siteUrl}/358-fence-variants/` },
+  ],
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: VARIANT_FAQS.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<BaseLayout
+  locale="en"
+  canonicalPath="/358-fence-variants/"
+  title={pageTitle}
+  description={pageDesc}
+  ogImage="/images/358/subpages/sub-variant-3d-clearview.jpg"
+  schemaJson={[breadcrumbSchema, faqSchema]}
+  hasMobileProductBar={true}
+>
+  <div class="sub-bc">
+    <div class="container">
+      <nav class="sub-bc-nav" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <a href="/358-security-fence/">358 Security Fence</a>
+        <span>/</span>
+        <span aria-current="page">358 Fence Variants</span>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section class="sub-hero">
+    <div class="container sub-hero-grid">
+      <div class="sub-hero-copy">
+        <span class="badge">YC-358 STRUCTURAL VARIANTS · ANPING FACTORY</span>
+        <h1>358 Fence Variants: 3510, 358, 356, 2D, 3D V-Beam &amp; Double-Skin</h1>
+        <p class="sub-hero-lead">
+          All YC-358 variants maintain the core <strong>76.2 × 12.7 mm [3.00" × 0.50"]</strong> anti-climb aperture while
+          scaling wire diameter (<strong>3.0 mm to 5.0 mm</strong>), horizontal reinforcement, and double-layer layouts to
+          match site threat level and wind load. Minimum order is <strong>50 panels</strong> with <strong>15–20 working-day</strong>
+          production after deposit and drawing sign-off.
+        </p>
+        <div class="sub-hero-ctas">
+          <a href="#sub-rfq" class="btn btn-primary">
+            <span>Request Variant Quote</span>
+            <ArrowRight size={15} />
+          </a>
+          <a href="/358-security-fence/#calculator" class="btn btn-outline">
+            <span>Compare Weights in BOM Calculator</span>
+          </a>
+        </div>
+        <ul class="sub-hero-checks">
+          <li><CheckCircle2 size={15} /><span>Metric wire diameter (mm) governs all orders</span></li>
+          <li><CheckCircle2 size={15} /><span>Flat, 2D twin-wire, 3D V-Beam &amp; Double-Skin</span></li>
+          <li><CheckCircle2 size={15} /><span>Standard 2,518 mm [99.1"] panel width</span></li>
+        </ul>
+      </div>
+
+      <figure class="sub-hero-media">
+        <img
+          src="/images/358/subpages/sub-variant-3d-clearview.jpg"
+          alt="Black 3D V-beam Clear View style 358 anti-climb fence installed around a commercial campus"
+          width="960"
+          height="640"
+          fetchpriority="high"
+        />
+        <figcaption>3D V-Beam / Clear View style 358 anti-climb mesh panel with pressed horizontal rigidity folds.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Full Variant Comparison Table -->
+  <section class="section" id="variant-matrix">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Metric &amp; Imperial Comparison</span>
+        <h2 class="section-title">3510 vs. 358 vs. 356, 2D, 3D &amp; Double-Skin Specifications</h2>
+        <p class="section-subtitle">
+          Panel weights below are calculated for a standard 2.4 m × 2,518 mm [7.9' × 99.1"] panel before post and clamp-bar
+          hardware. Theoretical perpendicular open area for standard 4.0 mm 358 mesh is 64.91%.
+        </p>
+      </div>
+
+      <div class="table-scroll">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Model Code</th>
+              <th>Wire Diameter (mm Governs)</th>
+              <th>Clear Opening</th>
+              <th>Mesh Weight</th>
+              <th>2.4 m Panel Weight</th>
+              <th>Panel Structure</th>
+              <th>Typical Application</th>
+            </tr>
+          </thead>
+          <tbody>
+            {VARIANT_MATRIX.map((v) => (
+              <tr>
+                <td>
+                  <strong>{v.code}</strong>
+                  <div class="td-sub">{v.name}</div>
+                </td>
+                <td>{v.wireSpec}</td>
+                <td>{v.clearOpening}</td>
+                <td>{v.meshWeight}</td>
+                <td><strong>{v.panel24Weight}</strong></td>
+                <td>{v.structure}</td>
+                <td>{v.typicalUse}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visual Breakdown Cards -->
+  <section class="section section-muted" id="variant-profiles">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Structural Profiles</span>
+        <h2 class="section-title">Choosing Between Flat 358, 3D V-Beam &amp; Heavy-Duty Configurations</h2>
+      </div>
+
+      <div class="visual-grid-3">
+        <article class="visual-card">
+          <img
+            src="/images/358/subpages/sub-variant-flat-green.jpg"
+            alt="Green RAL 6005 flat-top standard 358 welded anti-climb security fence panel"
+            width="960"
+            height="640"
+            loading="lazy"
+          />
+          <div class="visual-body">
+            <span class="v-tag">YC-358 Flat Standard</span>
+            <h3>Flat 4.0 mm 358 &amp; 5.0 mm 356 Panels</h3>
+            <p>
+              Zero horizontal bends eliminate intermediate footholds. Standard 4.0 mm (~9.06 kg/m²) suits substations,
+              airports, and data centers; 5.0 mm (~14.16 kg/m²) steps up bolt-cutter resistance for detention and defense
+              sites.
+            </p>
+          </div>
+        </article>
+
+        <article class="visual-card">
+          <img
+            src="/images/358/subpages/sub-variant-3d-clearview.jpg"
+            alt="Black 3D V-beam Clear View style anti-climb mesh fence along a landscaped business park"
+            width="960"
+            height="640"
+            loading="lazy"
+          />
+          <div class="visual-body">
+            <span class="v-tag">YC-358-3D / Clear View Style</span>
+            <h3>3D V-Beam Pressed Rigidity Panels</h3>
+            <p>
+              Two to four horizontal V-folds (50–70 mm depth) stiffen 3.0 mm (3510) or 4.0 mm (358) panels against wind
+              deflection while pairing cleanly with spider clip brackets on commercial campuses and estates.
+            </p>
+          </div>
+        </article>
+
+        <article class="visual-card">
+          <img
+            src="/images/358/subpages/sub-variant-mesh-macro.jpg"
+            alt="Close-up geometry of 76.2 by 12.7 mm welded 358 wire intersections"
+            width="960"
+            height="640"
+            loading="lazy"
+          />
+          <div class="visual-body">
+            <span class="v-tag">2D Twin-Wire &amp; Double-Skin</span>
+            <h3>High-Rigidity &amp; Forced-Entry Upgrades</h3>
+            <p>
+              2D panels add 6.0 mm twin horizontal stiffening wires for tall 3.6 m–5.2 m wind zones. Double-Skin mounts two
+              4.0 mm panels on opposite sides of heavy posts for extended delay where projects reference ASTM F2781 or LPS 1175.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQs -->
+  <section class="section" id="variant-faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Engineering Q&amp;A</span>
+        <h2 class="section-title">358 Mesh Variant Selection FAQ</h2>
+      </div>
+      <div class="faq-flat-grid">
+        {VARIANT_FAQS.map((item) => (
+          <article class="faq-flat-item">
+            <h3>{item.q}</h3>
+            <p>{item.a}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Fence358ClusterNav currentPath="/358-fence-variants/" />
+
+  <Fence358SubpageRfq
+    productLabel="358 Fence Variants (3510 / 358 / 356 / 2D / 3D / Double-Skin)"
+    heading="Request Factory Pricing for Your 358 Mesh Variant"
+    subtitle="Send your target wire diameter (3.0 / 4.0 / 5.0 mm), panel profile, total perimeter length, and destination port. We reply within 12 hours with dual-unit CAD details and 20GP/40HQ loading."
+    defaultSpec="YC-358 Standard 4.0 mm [8 GA] Flat Panel — 2.4 m [7.9'] Height"
+  />
+</BaseLayout>
+
+<style>
+  .sub-bc {
+    background: var(--bg-light);
+    border-bottom: 1px solid var(--border-light);
+    padding-block: 10px;
+  }
+
+  .sub-bc-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+
+  .sub-bc-nav a:hover {
+    color: var(--brand-blue-500);
+  }
+
+  .sub-bc-nav [aria-current='page'] {
+    color: var(--brand-navy-900);
+    font-weight: 600;
+  }
+
+  .sub-hero {
+    padding-block: 44px 52px;
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .sub-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 32px;
+    align-items: center;
+  }
+
+  .sub-hero-copy h1 {
+    margin: 12px 0 14px;
+    font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+    line-height: 1.18;
+    color: var(--brand-navy-900);
+  }
+
+  .sub-hero-lead {
+    margin: 0 0 20px;
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+  }
+
+  .sub-hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .sub-hero-checks {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    font-size: 0.84rem;
+    color: var(--brand-navy-900);
+    font-weight: 600;
+  }
+
+  .sub-hero-checks li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .sub-hero-checks svg {
+    color: var(--brand-blue-500);
+    flex-shrink: 0;
+  }
+
+  .sub-hero-media {
+    margin: 0;
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+
+  .sub-hero-media img {
+    width: 100%;
+    height: auto;
+    display: block;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+
+  .sub-hero-media figcaption {
+    padding: 10px 14px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    background: var(--bg-light);
+    border-top: 1px solid var(--border-light);
+  }
+
+  .table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    background: #ffffff;
+  }
+
+  .spec-table {
+    width: 100%;
+    min-width: 780px;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+  }
+
+  .spec-table th {
+    background: var(--brand-navy-900);
+    color: #ffffff;
+    text-align: left;
+    padding: 12px 14px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.02em;
+  }
+
+  .spec-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border-light);
+    color: var(--text-dark);
+    vertical-align: top;
+  }
+
+  .spec-table tbody tr:nth-child(even) {
+    background: #f8fafc;
+  }
+
+  .td-sub {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .visual-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .visual-card {
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .visual-card img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    display: block;
+  }
+
+  .visual-body {
+    padding: 18px;
+  }
+
+  .v-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--brand-blue-600);
+    margin-bottom: 6px;
+  }
+
+  .visual-body h3 {
+    margin: 0 0 8px;
+    font-size: 1.04rem;
+    color: var(--brand-navy-900);
+  }
+
+  .visual-body p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.58;
+    color: var(--text-muted);
+  }
+
+  .faq-flat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .faq-flat-item {
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 20px;
+  }
+
+  .faq-flat-item h3 {
+    margin: 0 0 8px;
+    font-size: 0.98rem;
+    color: var(--brand-navy-900);
+  }
+
+  .faq-flat-item p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 960px) {
+    .sub-hero-grid,
+    .visual-grid-3 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .faq-flat-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

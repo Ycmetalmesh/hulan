@@ -7,6 +7,7 @@ import Fence358Calculator from '../components/fence358/Fence358Calculator.astro'
 import Fence358SpecAndDetails from '../components/fence358/Fence358SpecAndDetails.astro';
 import Fence358ManufacturingProcess from '../components/fence358/Fence358ManufacturingProcess.astro';
 import Fence358QualityDownloadsCases from '../components/fence358/Fence358QualityDownloadsCases.astro';
+import Fence358ClusterNav from '../components/fence358/Fence358ClusterNav.astro';
 import Fence358FitAndRfq from '../components/fence358/Fence358FitAndRfq.astro';
 import { SITE } from '../data/site';
 import { FAQ_ITEMS } from '../data/fence358';
@@ -84,6 +85,9 @@ const faqSchema = {
 
   <!-- Modules 8, 9, 10 & 11: Surface Treatments, QC Inspection, Standards, Downloads, Typical Applications & FAQ -->
   <Fence358QualityDownloadsCases />
+
+  <!-- Internal Cluster Navigation to 358 Technical Subpages -->
+  <Fence358ClusterNav currentPath="/358-security-fence/" />
 
   <!-- Module 12: Honest Fit Guide + Technical Review + 4-Step Quote Form (Auto-Synced With Calculator) -->
   <Fence358FitAndRfq />

@@ -1,0 +1,527 @@
+---
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import CheckCircle2 from '@lucide/astro/icons/circle-check';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Fence358ClusterNav from '../components/fence358/Fence358ClusterNav.astro';
+import Fence358SubpageRfq from '../components/fence358/Fence358SubpageRfq.astro';
+import { SITE } from '../data/site';
+import { POST_SPECS, FIXING_TIERS, GATE_SPECS, HARDWARE_FAQS } from '../data/fence358Subpages';
+
+const pageTitle = '358 Fence Posts, 3-Tier Fixings, Razor Arms & Matching Gates | YueChu';
+const pageDesc =
+  'Complete 358 security fence hardware: SHS/RHS/IPE and round posts, spider clips vs anti-pry clamp bars, M8 shear nuts, Y-arm concertina toppings, and matching 358 gates.';
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.siteUrl}/` },
+    { '@type': 'ListItem', position: 2, name: '358 Security Fence', item: `${SITE.siteUrl}/358-security-fence/` },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'Posts, Fixings & Gates',
+      item: `${SITE.siteUrl}/358-fence-posts-fixings-gates/`,
+    },
+  ],
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: HARDWARE_FAQS.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<BaseLayout
+  locale="en"
+  canonicalPath="/358-fence-posts-fixings-gates/"
+  title={pageTitle}
+  description={pageDesc}
+  ogImage="/images/358/subpages/sub-post-clamp-bar.jpg"
+  schemaJson={[breadcrumbSchema, faqSchema]}
+  hasMobileProductBar={true}
+>
+  <div class="sub-bc">
+    <div class="container">
+      <nav class="sub-bc-nav" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <a href="/358-security-fence/">358 Security Fence</a>
+        <span>/</span>
+        <span aria-current="page">Posts, Fixings &amp; Gates</span>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section class="sub-hero">
+    <div class="container sub-hero-grid">
+      <div class="sub-hero-copy">
+        <span class="badge">SYSTEM HARDWARE &amp; MATCHING GATES · ANPING FACTORY</span>
+        <h1>358 Fence Posts, 3-Tier Fixings, Toppings &amp; Matching Gates</h1>
+        <p class="sub-hero-lead">
+          A 358 perimeter is only as secure as its post section, clamp bar, and tamper-proof fasteners. YueChu supplies
+          complete factory-matched <strong>SHS, RHS, IPE, and tubular posts</strong>, 3-tier anti-pry hardware,
+          <strong>Y-arm razor toppings</strong>, and <strong>swing or cantilever sliding 358 gates</strong> packed together
+          for 20GP/40HQ export.
+        </p>
+        <div class="sub-hero-ctas">
+          <a href="#sub-rfq" class="btn btn-primary">
+            <span>Request Hardware &amp; Gate Quote</span>
+            <ArrowRight size={15} />
+          </a>
+          <a href="/358-security-fence/#downloads" class="btn btn-outline">
+            <span>Download Installation CAD PDFs</span>
+          </a>
+        </div>
+        <ul class="sub-hero-checks">
+          <li><CheckCircle2 size={15} /><span>2,440 mm [96.1"] Overlap or 2,540 mm [100.0"] Flush</span></li>
+          <li><CheckCircle2 size={15} /><span>M8 / M10 SS304 Shear-Off Security Nuts</span></li>
+          <li><CheckCircle2 size={15} /><span>Swing &amp; Cantilever Sliding Gates up to 14 m</span></li>
+        </ul>
+      </div>
+
+      <figure class="sub-hero-media">
+        <img
+          src="/images/358/subpages/sub-post-clamp-bar.jpg"
+          alt="Black 358 security fence panel secured to steel square post with full-height clamp bar and M8 bolts"
+          width="960"
+          height="640"
+          fetchpriority="high"
+        />
+        <figcaption>Full-height flat clamp bar and M8 through-bolt assembly on powder-coated square steel posts.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Post Specifications Table -->
+  <section class="section" id="post-specs">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Structural Supports</span>
+        <h2 class="section-title">358 Fence Post Sections, Spacing &amp; Footings</h2>
+        <p class="section-subtitle">
+          All steel posts are hot-dip galvanized or pre-galvanized plus polyester powder coated, supplied with UV-stabilized
+          waterproof post caps and optional welded 200×200×10 mm baseplates.
+        </p>
+      </div>
+
+      <div class="table-scroll">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Post Profile</th>
+              <th>Standard Section (Metric [Imperial])</th>
+              <th>Fence Height Range</th>
+              <th>Line-Post Centers</th>
+              <th>Foundation / Base</th>
+              <th>Recommended Use</th>
+            </tr>
+          </thead>
+          <tbody>
+            {POST_SPECS.map((p) => (
+              <tr>
+                <td><strong>{p.type}</strong></td>
+                <td>{p.section}</td>
+                <td>{p.heightRange}</td>
+                <td>{p.centers}</td>
+                <td>{p.foundation}</td>
+                <td>{p.bestFor}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Tier Fixing Hardware -->
+  <section class="section section-muted" id="fixing-tiers">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Tamper-Resistant Fastening</span>
+        <h2 class="section-title">3-Tier Fixing Hardware &amp; Perimeter Toppings</h2>
+      </div>
+
+      <div class="table-scroll" style="margin-bottom: 26px;">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Hardware Tier</th>
+              <th>Clamp / Clip Profile</th>
+              <th>Seam Protection</th>
+              <th>Security Fasteners</th>
+              <th>Best Fit</th>
+            </tr>
+          </thead>
+          <tbody>
+            {FIXING_TIERS.map((f) => (
+              <tr>
+                <td><strong>{f.tier}</strong></td>
+                <td>{f.hardware}</td>
+                <td>{f.seamProtection}</td>
+                <td>{f.fasteners}</td>
+                <td>{f.application}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="visual-grid-3">
+        <article class="visual-card">
+          <img
+            src="/images/358/acc-spider-clip-shear-nut.jpg"
+            alt="Stainless steel spider clip bracket and M8 tamper-proof shear nut for 358 fence"
+            width="800"
+            height="533"
+            loading="lazy"
+          />
+          <div class="visual-body">
+            <span class="v-tag">Tier A · Spider Clips &amp; Shear Nuts</span>
+            <h3>Low-Profile Clear View Fastening</h3>
+            <p>
+              Ideal for stepped terrain and 3D V-Beam panels. Breakaway M8 shear nuts snap off their hex head at torque,
+              leaving a smooth cone that blocks wrench removal.
+            </p>
+          </div>
+        </article>
+
+        <article class="visual-card">
+          <img
+            src="/images/358/acc-razor-wire.jpg"
+            alt="Hot-dip galvanized BTO-22 concertina razor wire coil mounted on Y-arm security extension"
+            width="800"
+            height="533"
+            loading="lazy"
+          />
+          <div class="visual-body">
+            <span class="v-tag">Toppings &amp; Privacy Inserts</span>
+            <h3>Y-Arms, 45° Cranked Arms &amp; PE Inserts</h3>
+            <p>
+              Bolted or welded 500 mm [19.7"] Y-arms carry 450–980 mm BTO-22/CBT-65 concertina coils or 3-strand barbed
+              wire. Optional UV-stabilized PE privacy slats slide vertically where visual screening is needed.
+            </p>
+          </div>
+        </article>
+
+        <article class="visual-card">
+          <img
+            src="/images/358/subpages/sub-post-round-system.jpg"
+            alt="Black 358 anti-climb fence panels mounted on round tubular steel posts"
+            width="960"
+            height="640"
+            loading="lazy"
+          />
+          <div class="visual-body">
+            <span class="v-tag">Round / Pipe Post Option</span>
+            <h3>Tubular Posts for Curved &amp; Sloped Runs</h3>
+            <p>
+              Ø 76 mm and Ø 89 mm round posts accommodate irregular angles without custom corner drilling and allow direct
+              retrofits onto existing industrial pipe-post perimeters.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Matching 358 Security Gates -->
+  <section class="section" id="matching-gates">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Perimeter Access Control</span>
+        <h2 class="section-title">Matching 358 Pedestrian &amp; Vehicle Security Gates</h2>
+        <p class="section-subtitle">
+          Every gate leaf is welded with the same 76.2 × 12.7 mm 358 mesh infill, coated in the same RAL batch, and
+          pre-fitted with heavy-duty hinges, lockboxes, or automation brackets.
+        </p>
+      </div>
+
+      <div class="table-scroll">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Gate Type</th>
+              <th>Clear Opening Width</th>
+              <th>Gate Height</th>
+              <th>Structural Frame</th>
+              <th>Locking &amp; Automation Hardware</th>
+            </tr>
+          </thead>
+          <tbody>
+            {GATE_SPECS.map((g) => (
+              <tr>
+                <td><strong>{g.type}</strong></td>
+                <td>{g.clearOpening}</td>
+                <td>{g.height}</td>
+                <td>{g.frame}</td>
+                <td>{g.hardware}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQs -->
+  <section class="section section-muted" id="hardware-faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Hardware &amp; Gate Q&amp;A</span>
+        <h2 class="section-title">Posts, Fixings &amp; Gates FAQ</h2>
+      </div>
+      <div class="faq-flat-grid">
+        {HARDWARE_FAQS.map((item) => (
+          <article class="faq-flat-item">
+            <h3>{item.q}</h3>
+            <p>{item.a}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Fence358ClusterNav currentPath="/358-fence-posts-fixings-gates/" />
+
+  <Fence358SubpageRfq
+    productLabel="358 Fence Posts, Fixings & Matching Gates"
+    heading="Request a Complete 358 Fence + Hardware + Gate Quotation"
+    subtitle="Specify your post foundation (embed or flanged baseplate), fixing tier (Tier A/B/C), topping type, and gate openings. We will include matching gate shop drawings with your quote."
+    defaultSpec="2.4 m 358 System · 80×80×3.0 mm Posts · 60×5 mm Clamp Bar + SS304 Shear Nuts"
+  />
+</BaseLayout>
+
+<style>
+  .sub-bc {
+    background: var(--bg-light);
+    border-bottom: 1px solid var(--border-light);
+    padding-block: 10px;
+  }
+
+  .sub-bc-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+
+  .sub-bc-nav a:hover {
+    color: var(--brand-blue-500);
+  }
+
+  .sub-bc-nav [aria-current='page'] {
+    color: var(--brand-navy-900);
+    font-weight: 600;
+  }
+
+  .sub-hero {
+    padding-block: 44px 52px;
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .sub-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 32px;
+    align-items: center;
+  }
+
+  .sub-hero-copy h1 {
+    margin: 12px 0 14px;
+    font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+    line-height: 1.18;
+    color: var(--brand-navy-900);
+  }
+
+  .sub-hero-lead {
+    margin: 0 0 20px;
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+  }
+
+  .sub-hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .sub-hero-checks {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    font-size: 0.84rem;
+    color: var(--brand-navy-900);
+    font-weight: 600;
+  }
+
+  .sub-hero-checks li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .sub-hero-checks svg {
+    color: var(--brand-blue-500);
+    flex-shrink: 0;
+  }
+
+  .sub-hero-media {
+    margin: 0;
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+
+  .sub-hero-media img {
+    width: 100%;
+    height: auto;
+    display: block;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+
+  .sub-hero-media figcaption {
+    padding: 10px 14px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    background: var(--bg-light);
+    border-top: 1px solid var(--border-light);
+  }
+
+  .table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    background: #ffffff;
+  }
+
+  .spec-table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+  }
+
+  .spec-table th {
+    background: var(--brand-navy-900);
+    color: #ffffff;
+    text-align: left;
+    padding: 12px 14px;
+    font-weight: 700;
+    font-size: 0.8rem;
+  }
+
+  .spec-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border-light);
+    color: var(--text-dark);
+    vertical-align: top;
+  }
+
+  .spec-table tbody tr:nth-child(even) {
+    background: #f8fafc;
+  }
+
+  .visual-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .visual-card {
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .visual-card img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    display: block;
+  }
+
+  .visual-body {
+    padding: 18px;
+  }
+
+  .v-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--brand-blue-600);
+    margin-bottom: 6px;
+  }
+
+  .visual-body h3 {
+    margin: 0 0 8px;
+    font-size: 1.04rem;
+    color: var(--brand-navy-900);
+  }
+
+  .visual-body p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.58;
+    color: var(--text-muted);
+  }
+
+  .faq-flat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .faq-flat-item {
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 20px;
+  }
+
+  .faq-flat-item h3 {
+    margin: 0 0 8px;
+    font-size: 0.98rem;
+    color: var(--brand-navy-900);
+  }
+
+  .faq-flat-item p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 960px) {
+    .sub-hero-grid,
+    .visual-grid-3,
+    .faq-flat-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

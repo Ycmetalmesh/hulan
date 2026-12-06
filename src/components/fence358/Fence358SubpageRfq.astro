@@ -1,0 +1,331 @@
+---
+import Send from '@lucide/astro/icons/send';
+import MessageCircle from '@lucide/astro/icons/message-circle';
+import { SITE } from '../../data/site';
+
+interface Props {
+  productLabel: string;
+  heading: string;
+  subtitle: string;
+  defaultSpec: string;
+  specPlaceholder?: string;
+}
+
+const {
+  productLabel,
+  heading,
+  subtitle,
+  defaultSpec,
+  specPlaceholder = 'e.g. 2.4 m height, 4.0 mm 358 mesh, RAL 9005, Y-arm razor wire',
+} = Astro.props;
+
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
+---
+
+<section class="section" id="sub-rfq">
+  <div class="container">
+    <div class="sub-rfq-card">
+      <div class="sub-rfq-head">
+        <span class="badge">ANPING DIRECT FACTORY · 50 PANELS MOQ · 15–20 WORKING DAYS</span>
+        <h2>{heading}</h2>
+        <p>{subtitle}</p>
+      </div>
+
+      <form id="form-sub-rfq" class="sub-rfq-form" data-product={productLabel}>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true" />
+
+        <div class="sub-rfq-grid">
+          <div class="form-field">
+            <label for="sub-spec">Required Specification *</label>
+            <input id="sub-spec" name="spec" type="text" required value={defaultSpec} placeholder={specPlaceholder} />
+          </div>
+          <div class="form-field">
+            <label for="sub-length">Total Perimeter Length / Quantity *</label>
+            <input id="sub-length" name="length" type="text" required placeholder="e.g. 800 m [2,625 ft] or 350 panels" />
+          </div>
+          <div class="form-field">
+            <label for="sub-port">Destination Port / City *</label>
+            <input id="sub-port" name="port" type="text" required placeholder="e.g. Dammam / Jebel Ali / Houston / Melbourne" />
+          </div>
+          <div class="form-field">
+            <label for="sub-name">Your Name &amp; Company *</label>
+            <input id="sub-name" name="name" type="text" required maxlength="120" placeholder="e.g. David Chen — Meridian EPC" />
+          </div>
+          <div class="form-field">
+            <label for="sub-contact">Work Email or WhatsApp *</label>
+            <input id="sub-contact" name="contact" type="text" required maxlength="200" placeholder="name@company.com or +1 / +966 ..." />
+          </div>
+          <div class="form-field">
+            <label for="sub-notes">Gates, Toppings or Drawing Notes</label>
+            <input id="sub-notes" name="notes" type="text" maxlength="1000" placeholder="Optional: matching gates, baseplates, SGS/BV inspection" />
+          </div>
+        </div>
+
+        {turnstileSiteKey ? (
+          <div class="turnstile-widget-wrap">
+            <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-action="inquiry" data-theme="light"></div>
+          </div>
+        ) : (
+          <div class="turnstile-box">
+            <span>Cloudflare Turnstile anti-spam verification activates automatically on Cloudflare Pages.</span>
+          </div>
+        )}
+
+        <div class="sub-rfq-actions">
+          <button type="submit" class="btn btn-primary" id="sub-submit-btn">
+            <Send size={16} />
+            <span>Request Factory Quote</span>
+          </button>
+          <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+            <MessageCircle size={16} />
+            <span>WhatsApp ({SITE.whatsappDisplay})</span>
+          </a>
+          <a href="/358-security-fence/#calculator" class="btn btn-outline">
+            <span>Open BOM Calculator</span>
+          </a>
+        </div>
+
+        <p class="form-feedback" id="sub-ok" hidden>
+          Thank you! Your inquiry has been sent to sales@yuechufence.com. Our export team will reply within 12 hours.
+        </p>
+        <p class="form-error" id="sub-err" hidden></p>
+      </form>
+    </div>
+
+    <div class="tech-review-bar">
+      <span><strong>Technical Review:</strong> YueChu Fence Engineering Team (Anping Yuechu Metal Products Co., Ltd.)</span>
+      <span><strong>Last Updated:</strong> December 2026</span>
+    </div>
+  </div>
+</section>
+
+<!-- Mobile Sticky Bottom Inquiry Bar -->
+<div class="mobile-bottom-bar-sub">
+  <a href="#sub-rfq" class="btn btn-primary">
+    <Send size={15} />
+    <span>Request Quote</span>
+  </a>
+  <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+    <MessageCircle size={15} />
+    <span>WhatsApp</span>
+  </a>
+</div>
+
+<script is:inline>
+  (function () {
+    const form = document.getElementById('form-sub-rfq');
+    const okBox = document.getElementById('sub-ok');
+    const errBox = document.getElementById('sub-err');
+    const submitBtn = document.getElementById('sub-submit-btn');
+
+    if (!form) return;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (okBox) okBox.hidden = true;
+      if (errBox) errBox.hidden = true;
+
+      const fd = new FormData(form);
+      const turnstileToken = String(fd.get('cf-turnstile-response') || '');
+      if (form.querySelector('.cf-turnstile') && !turnstileToken) {
+        if (errBox) {
+          errBox.textContent = 'Please complete the Cloudflare Turnstile security check before submitting.';
+          errBox.hidden = false;
+        }
+        return;
+      }
+
+      const specs = [
+        `Spec: ${fd.get('spec')}`,
+        `Length/Qty: ${fd.get('length')}`,
+        `Destination Port: ${fd.get('port')}`,
+      ].join(' | ');
+
+      if (submitBtn) submitBtn.setAttribute('disabled', 'true');
+      try {
+        const res = await fetch('/api/rfq', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            website: String(fd.get('website') || ''),
+            name: String(fd.get('name') || ''),
+            contact: String(fd.get('contact') || ''),
+            product: form.getAttribute('data-product') || '358 Security Fence Subpage RFQ',
+            specs,
+            message: String(fd.get('notes') || 'Submitted via 358 technical subpage.'),
+            pageUrl: window.location.href,
+            turnstileToken,
+          }),
+        });
+        const json = await res.json().catch(() => ({ ok: false, error: 'Unexpected server response.' }));
+        if (res.ok && json.ok) {
+          if (okBox) okBox.hidden = false;
+          form.reset();
+          if (window.turnstile && typeof window.turnstile.reset === 'function') window.turnstile.reset();
+        } else if (errBox) {
+          errBox.textContent = json.error || 'Submission failed. Please message us on WhatsApp.';
+          errBox.hidden = false;
+        }
+      } catch {
+        if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+          if (okBox) okBox.hidden = false;
+          form.reset();
+        } else if (errBox) {
+          errBox.textContent = 'Network error. Please retry or contact us via WhatsApp.';
+          errBox.hidden = false;
+        }
+      } finally {
+        if (submitBtn) submitBtn.removeAttribute('disabled');
+      }
+    });
+  })();
+</script>
+
+<style>
+  .sub-rfq-card {
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-top: 4px solid var(--brand-navy-900);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .sub-rfq-head h2 {
+    margin: 10px 0 8px;
+    font-size: 1.45rem;
+    color: var(--brand-navy-900);
+  }
+
+  .sub-rfq-head p {
+    margin: 0 0 20px;
+    color: var(--text-muted);
+    font-size: 0.94rem;
+    max-width: 760px;
+  }
+
+  .hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .sub-rfq-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+
+  .sub-rfq-grid .form-field {
+    min-width: 0;
+  }
+
+  .sub-rfq-grid input {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .turnstile-widget-wrap {
+    margin-bottom: 16px;
+  }
+
+  .turnstile-box {
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-light);
+    border: 1px dashed #cbd5e1;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+
+  .sub-rfq-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .form-feedback {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .form-error {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .tech-review-bar {
+    margin-top: 20px;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-light);
+    border: 1px solid var(--border-light);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .tech-review-bar strong {
+    color: var(--brand-navy-900);
+  }
+
+  .mobile-bottom-bar-sub {
+    display: none;
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 85;
+    background: var(--brand-navy-900);
+    border-top: 1px solid var(--border-dark);
+    padding: 10px 14px;
+    gap: 10px;
+  }
+
+  .mobile-bottom-bar-sub .btn {
+    flex: 1;
+  }
+
+  @media (max-width: 820px) {
+    .mobile-bottom-bar-sub {
+      display: flex;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .sub-rfq-grid {
+      grid-template-columns: 1fr;
+    }
+    .sub-rfq-card {
+      padding: 20px;
+    }
+    .sub-rfq-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .sub-rfq-actions .btn {
+      width: 100%;
+      white-space: normal;
+      text-align: center;
+    }
+  }
+</style>
