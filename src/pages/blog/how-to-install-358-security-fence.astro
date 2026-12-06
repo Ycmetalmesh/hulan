@@ -1,0 +1,137 @@
+---
+import BlogGuideLayout from '../../components/blog/BlogGuideLayout.astro';
+import { BLOG_GUIDES } from '../../data/blogGuides';
+
+const guide = BLOG_GUIDES[2];
+
+const faqs = [
+  {
+    q: 'What is the exact post-to-post center distance for 358 security fence panels?',
+    a: 'For standard 2,518 mm [99.1 in] wide panels, line-post center-to-center spacing is 2,440 mm [96.1 in] when using 75 mm [2.95 in] panel overlap, or 2,540 mm [100.0 in] when using Flush-Finish (no overlap) mounting where a 22 mm seam is covered by the clamp bar or spider clip.',
+  },
+  {
+    q: 'How deep should 358 fence posts be embedded in concrete?',
+    a: 'For standard 2.4 m [7.9 ft] high fencing, embed posts 600–800 mm [24–31 in] into minimum 300×300 mm C25/30 concrete footings. Tall 3.0 m–5.2 m perimeters, Y-arm concertina toppings, or high-wind coastal zones require 800–1,200 mm [31–47 in] footings confirmed by local wind-load and soil calculations.',
+  },
+  {
+    q: 'How do you install 358 mesh panels on sloped terrain?',
+    a: 'Because rigid welded 358 panels cannot rack like chain-link, slopes are handled by stepping each bay vertically in 100–200 mm increments using longer posts and extra fixing holes, or by burying the lower panel edge into a stepped concrete anti-dig curb to eliminate ground gaps.',
+  },
+];
+---
+
+<BlogGuideLayout
+  guide={guide}
+  faqs={faqs}
+  relatedCommercialHref="/358-fence-posts-fixings-gates/"
+  relatedCommercialLabel="See Posts, 3-Tier Fixings & Gates"
+>
+  <div class="quick-answer">
+    <strong>Quick Installation Reference:</strong> Confirm your mounting layout before digging footings—
+    <strong>2,440 mm [96.1"]</strong> post centers for 75 mm Overlap, or <strong>2,540 mm [100.0"]</strong> post
+    centers for Flush-Finish (no overlap) per <a href="/358-security-fence/#downloads">YC-358-INSTALL-01</a>. Always
+    install carriage bolt heads on the attack (outer) side and tighten shear-off nuts on the secure (inner) side only
+    after plumb and line alignment are verified.
+  </div>
+
+  <h2>1. Pre-Installation Layout &amp; Post Center Verification</h2>
+  <p>
+    Before excavating footings or drilling anchor bolts, stake out corners, gate openings, and elevation changes along
+    the perimeter. Measure center-to-center post spacing strictly according to your ordered hardware method:
+  </p>
+
+  <div class="table-scroll">
+    <table class="guide-table">
+      <thead>
+        <tr>
+          <th>Mounting Method</th>
+          <th>Panel Overall Width</th>
+          <th>Line-Post Centers</th>
+          <th>Joint Detail</th>
+          <th>Typical Use</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>75 mm [2.95"] Overlap</strong></td>
+          <td>2,518 mm [99.1"]</td>
+          <td><strong>2,440 mm [96.1"]</strong></td>
+          <td>Adjacent panels overlap 75 mm behind one full-height clamp bar</td>
+          <td>Maximum joint rigidity, substations, prisons, high-wind lines</td>
+        </tr>
+        <tr>
+          <td><strong>Flush-Finish (No Overlap)</strong></td>
+          <td>2,518 mm [99.1"]</td>
+          <td><strong>2,540 mm [100.0"]</strong></td>
+          <td>Panels butt with 22 mm seam covered by 60 mm clamp bar or spider clip</td>
+          <td>Long industrial/airport perimeters (~4% fewer bays per km)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="inline-figure">
+    <img
+      src="/images/358/YC-358-INSTALL-01.png"
+      alt="YC-358-INSTALL-01 engineering installation drawing showing 2,540 mm flush post centers and footing details"
+      width="2200"
+      height="1424"
+      loading="lazy"
+    />
+    <figcaption>
+      Official CAD sheet YC-358-INSTALL-01 showing flush-finish line-post centers (2,540 mm [100.0"]), footing embedment,
+      and hardware callouts. <a href="/358-security-fence/#downloads">Download full PDF set here.</a>
+    </figcaption>
+  </figure>
+
+  <h2>2. Step-by-Step Field Installation Sequence</h2>
+  <ol>
+    <li>
+      <strong>Excavate Footings or Prepare Concrete Slab:</strong> For in-ground embedment on 2.4 m fencing, dig
+      minimum 300×300×700 mm [12"×12"×28"] holes (deeper below frost line where applicable). For concrete walls or
+      slabs, verify minimum 150 mm concrete thickness before bolting 200×200×10 mm flange baseplates with M12/M16 wedge
+      or chemical anchors.
+    </li>
+    <li>
+      <strong>Set End, Corner &amp; Gate Posts First:</strong> Plumb corner and gate posts in two axes, brace
+      temporarily, and pour C25/30 concrete crowned slightly above grade for water runoff. Allow 24–48 hours initial
+      cure before hanging heavy gate leaves.
+    </li>
+    <li>
+      <strong>Install Line Posts &amp; Hang Panels Progressively:</strong> Rather than concreting 50 line posts blind,
+      set line posts bay-by-bay using an actual 358 panel or rigid 2,440 mm / 2,540 mm spacer jig so bolt holes align
+      effortlessly.
+    </li>
+    <li>
+      <strong>Position Panels &amp; Loosely Fit Clamp Bars:</strong> Maintain a 50 mm [2.0"] nominal bottom clearance
+      (or embed 300 mm into an anti-dig concrete sill where specified). Place the flat clamp bar over the vertical seam
+      on the outer face and insert M8/M10 carriage bolts through the post.
+    </li>
+    <li>
+      <strong>Final Plumb Check &amp; Breakaway Shear-Nut Torque:</strong> Once a 10–15 bay section is aligned, tighten
+      shear-off nuts until the hex driving heads snap cleanly. Never snap shear nuts before checking alignment—once
+      sheared, removal requires grinding.
+    </li>
+    <li>
+      <strong>Mount Y-Arms, Razor Coils &amp; Touch-Up Coating:</strong> Bolt Y-arm or 45° barbed extensions into post
+      tops, tension straining wires, clip BTO-22 concertina coils, and seal any field-cut edges with zinc-rich primer
+      and matching RAL touch-up paint.
+    </li>
+  </ol>
+
+  <h2>3. Handling Corners, Slopes &amp; Anti-Dig Requirements</h2>
+  <ul>
+    <li>
+      <strong>90° &amp; Custom Corners:</strong> Use dedicated corner posts drilled on adjacent faces (see
+      <a href="/358-security-fence/#downloads">YC-358-CORNER-01</a>) or round tubular posts for non-90° boundary turns.
+    </li>
+    <li>
+      <strong>Stepped Terrain:</strong> Order line posts 200–300 mm longer than standard on sloped runs so each stepped
+      bay keeps full footing embedment and zero gaps under the lower corner.
+    </li>
+    <li>
+      <strong>Anti-Dig Protection:</strong> High-security boundaries pair 358 panels with either a 300×450 mm cast
+      concrete sill beam or a 300 mm buried galvanized mesh skirt bent outward at 45°.
+    </li>
+  </ul>
+</BlogGuideLayout>

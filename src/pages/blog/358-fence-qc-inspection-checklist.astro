@@ -1,0 +1,137 @@
+---
+import BlogGuideLayout from '../../components/blog/BlogGuideLayout.astro';
+import { BLOG_GUIDES } from '../../data/blogGuides';
+
+const guide = BLOG_GUIDES[3];
+
+const faqs = [
+  {
+    q: 'Why does a caliper on a 358 panel read ~72.7 mm instead of 76.2 mm?',
+    a: '76.2 mm [3.00 in] is the center-to-center wire pitch. When you place caliper jaws inside the aperture between two 4.0 mm vertical wires, you are measuring the clear opening (theoretical 72.2 mm ± tolerance). Adding one 4.0 mm wire diameter gives the center-to-center pitch.',
+  },
+  {
+    q: 'What weld shear strength should 358 panels pass during factory QC?',
+    a: 'In line with ASTM F2453 and BS 1722-14 practices, welded intersections should reach at least 75% of the minimum tensile breaking load of the smaller wire, with zero burn-through or cold-weld separation during destructive pull testing.',
+  },
+  {
+    q: 'Can we arrange SGS or Bureau Veritas (BV) inspection at the YueChu factory before shipment?',
+    a: 'Yes. We welcome buyer engineers and third-party inspectors (SGS, BV, Intertek, TUV) at our Anping facility to witness dimensional checks, coating DFT readings, weld testing, and container loading before balance payment.',
+  },
+];
+---
+
+<BlogGuideLayout
+  guide={guide}
+  faqs={faqs}
+  relatedCommercialHref="/358-security-fence/#quality-psi"
+  relatedCommercialLabel="View 8-Point Factory QC Records"
+>
+  <div class="quick-answer">
+    <strong>Buyer Inspection Summary:</strong> Before releasing balance payment on any 358 security fence order, verify
+    five measurable checkpoints: (1) <strong>wire diameter</strong> (`4.0 mm ±0.10 mm` bare steel before powder), (2)
+    <strong>clear opening &amp; center pitch</strong> (`72.2 × 8.7 mm` clear / `76.2 × 12.7 mm` C/C), (3)
+    <strong>weld shear strength</strong> (`≥ 75%`), (4) <strong>zinc &amp; polyester DFT microns</strong>, and (5)
+    <strong>export steel pallet packing</strong> with edge guards and desiccant protection.
+  </div>
+
+  <h2>1. 8-Point Pre-Shipment Inspection (PSI) Tolerance Table</h2>
+  <p>
+    Use this checklist during in-house factory sign-off or when issuing an inspection brief to SGS / Bureau Veritas:
+  </p>
+
+  <div class="table-scroll">
+    <table class="guide-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Inspection Item</th>
+          <th>Target Specification</th>
+          <th>Field Verification Tool</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>01</strong></td>
+          <td>Raw Wire Diameter</td>
+          <td>4.0 mm ±0.10 mm (3.0 mm for 3510 / 5.0 mm for 356)</td>
+          <td>Calibrated digital micrometer (before coating)</td>
+        </tr>
+        <tr>
+          <td><strong>02</strong></td>
+          <td>Horizontal Clear Opening</td>
+          <td>72.2 mm theoretical (76.2 mm C/C ±1.5 mm)</td>
+          <td>Digital vernier caliper across 5 random spots/panel</td>
+        </tr>
+        <tr>
+          <td><strong>03</strong></td>
+          <td>Vertical Clear Opening</td>
+          <td>8.7 mm theoretical (12.7 mm C/C ±1.0 mm)</td>
+          <td>Digital caliper / pin gauge</td>
+        </tr>
+        <tr>
+          <td><strong>04</strong></td>
+          <td>Panel Overall Dimensions &amp; Squareness</td>
+          <td>2,518 mm [99.1"] ±5 mm width; diagonal difference ≤ 8 mm</td>
+          <td>Calibrated steel tape measure</td>
+        </tr>
+        <tr>
+          <td><strong>05</strong></td>
+          <td>Weld Shear Strength</td>
+          <td>≥ 75% of wire breaking load; clean fusion, no cold welds</td>
+          <td>Tensile / weld shear pull tester (batch sample)</td>
+        </tr>
+        <tr>
+          <td><strong>06</strong></td>
+          <td>Zinc Coating Mass / Thickness</td>
+          <td>Tier 1 ≥60–80 g/m²; Tier 2 HDG ≥250–280 g/m² (~35–40 µm+)</td>
+          <td>Magnetic DFT gauge &amp; EN 10204 3.1 mill certificate</td>
+        </tr>
+        <tr>
+          <td><strong>07</strong></td>
+          <td>Polyester Powder Coating DFT &amp; Adhesion</td>
+          <td>≥ 80–100 µm dry film thickness; RAL color match &amp; cross-hatch pass</td>
+          <td>Coating thickness gauge + RAL classic fan deck</td>
+        </tr>
+        <tr>
+          <td><strong>08</strong></td>
+          <td>Export Palletizing &amp; Hardware Count</td>
+          <td>Steel pallets, cardboard/foam interlayers, plastic wrap, labeled bolt cartons</td>
+          <td>Visual tally + container loading check</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="inline-figure">
+    <img
+      src="/images/358/psi/psi-04-horizontal-pitch-76-2mm.jpg"
+      alt="Steel tape verification of 76.2 mm horizontal wire spacing on a 358 security fence panel"
+      width="960"
+      height="720"
+      loading="lazy"
+    />
+    <figcaption>
+      Pre-shipment dimensional check verifying horizontal wire spacing across multiple bays alongside caliper wire and
+      clear-opening records.
+    </figcaption>
+  </figure>
+
+  <h2>2. Common Quality Shortcuts to Catch Before Dispatch</h2>
+  <ul>
+    <li>
+      <strong>Undersized Bare Wire Hidden by Thick PVC:</strong> Always verify bare steel wire diameter (mm) before
+      coating or request a stripped-wire spot check—measuring 4.0 mm <em>after</em> heavy plastic coating can hide
+      3.4–3.6 mm steel wire underneath.
+    </li>
+    <li>
+      <strong>Mismatched Fastener Grades on Coastal Orders:</strong> Hot-dip galvanized panels paired with cheap
+      electro-galvanized carbon bolts rust at the clamp bar within months near the sea. Verify AISI 304 or 316 stainless
+      stamping on M8/M10 bolts and shear nuts.
+    </li>
+    <li>
+      <strong>Direct Metal-on-Metal Stacking:</strong> Panels stacked without cardboard or bubble-wrap dividers rub
+      through powder coating during 30-day ocean transit. Confirm steel pallet corners, strapping, and interlayers on
+      loading records.
+    </li>
+  </ul>
+</BlogGuideLayout>

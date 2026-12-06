@@ -1,0 +1,124 @@
+---
+import BlogGuideLayout from '../../components/blog/BlogGuideLayout.astro';
+import { BLOG_GUIDES } from '../../data/blogGuides';
+
+const guide = BLOG_GUIDES[1];
+
+const faqs = [
+  {
+    q: 'Is 3510 mesh strong enough for industrial sites, or do I need 4.0 mm 358?',
+    a: '3510 uses 3.0 mm wire (~5.10 kg/m²) and offers the same anti-climb 76.2 × 12.7 mm spacing at roughly 44% less steel weight. It works well for schools, warehouses, and business parks. For substations, data centers, airports, and sites requiring bolt-cutter resistance or rigid PIDS sensor mounting, 4.0 mm 358 (~9.06 kg/m²) is the standard engineering specification.',
+  },
+  {
+    q: 'Why do security consultants replace chain-link with 358 welded mesh?',
+    a: 'Chain-link wire can be snipped with basic pliers and unraveled to create a crawl-through opening in seconds, and its flexible diamond mesh makes footholds easy to climb and generates wind false alarms on perimeter sensors. Rigid 4.0 mm welded 358 panels prevent toe holds, block bolt-cutter jaws, and hold their geometry if a single wire is cut.',
+  },
+  {
+    q: 'What is the difference between flat 358 and Clear View (3D V-Beam) fencing?',
+    a: 'Clear View style fencing generally uses 3510 (3.0 mm) or 358 (4.0 mm) aperture panels with pressed horizontal V-bends and low-profile spider clips. It gives clean architectural aesthetics and wind stiffness, whereas flat 4.0 mm 358 with full-height clamp bars provides superior pry resistance and zero horizontal ledges for high-security perimeters.',
+  },
+];
+---
+
+<BlogGuideLayout
+  guide={guide}
+  faqs={faqs}
+  relatedCommercialHref="/358-fence-variants/"
+  relatedCommercialLabel="Explore All 6 YC-358 Variants"
+>
+  <div class="quick-answer">
+    <strong>Quick Selection Rule:</strong> Specify <strong>4.0 mm 358 flat mesh</strong> when anti-climb security,
+    bolt-cutter delay, and CCTV/PIDS rigidity are mandatory (substations, data centers, airports, prisons). Choose
+    <strong>3.0 mm 3510</strong> or <strong>3D V-Beam Clear View style</strong> for commercial parks and schools where
+    budget and architectural appearance lead. Use <strong>chain-link</strong> only for low-risk demarcation or temporary
+    boundaries.
+  </div>
+
+  <h2>1. Side-by-Side Technical Comparison</h2>
+  <p>
+    Procurement teams often compare four perimeter options during value engineering. The table below contrasts each
+    system across real physical properties—aperture geometry, wire diameter, weight per square meter, and sensor
+    compatibility.
+  </p>
+
+  <div class="table-scroll">
+    <table class="guide-table">
+      <thead>
+        <tr>
+          <th>Parameter</th>
+          <th>358 Standard (4.0 mm)</th>
+          <th>3510 Light (3.0 mm)</th>
+          <th>3D Clear View Style</th>
+          <th>Chain-Link (50×50 mm)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Mesh Pitch (C/C)</strong></td>
+          <td>76.2 × 12.7 mm [3.0" × 0.5"]</td>
+          <td>76.2 × 12.7 mm [3.0" × 0.5"]</td>
+          <td>76.2 × 12.7 mm [3.0" × 0.5"]</td>
+          <td>50 × 50 mm [2.0" × 2.0"] diamond</td>
+        </tr>
+        <tr>
+          <td><strong>Wire Diameter</strong></td>
+          <td><strong>4.0 mm</strong> [nominal 8 GA]</td>
+          <td>3.0 mm [nominal 10 GA]</td>
+          <td>3.0 mm or 4.0 mm</td>
+          <td>2.5 – 3.5 mm woven</td>
+        </tr>
+        <tr>
+          <td><strong>Theoretical Mesh Weight</strong></td>
+          <td>~9.06 kg/m² [1.86 lb/ft²]</td>
+          <td>~5.10 kg/m² [1.04 lb/ft²]</td>
+          <td>~5.10 – 9.06 kg/m²</td>
+          <td>~2.2 – 3.6 kg/m²</td>
+        </tr>
+        <tr>
+          <td><strong>Anti-Climb Resistance</strong></td>
+          <td>High (8.7 mm clear gap, flat face)</td>
+          <td>High (9.7 mm clear gap)</td>
+          <td>Medium-High (V-bends add minor ledge)</td>
+          <td>Low (easy toe &amp; finger holds)</td>
+        </tr>
+        <tr>
+          <td><strong>Bolt-Cutter Resistance</strong></td>
+          <td>High (tight gap blocks cutter jaws)</td>
+          <td>Medium (lighter 3.0 mm wire)</td>
+          <td>Medium to High (depends on wire)</td>
+          <td>Low (single cut unravels weave)</td>
+        </tr>
+        <tr>
+          <td><strong>CCTV &amp; Sightlines</strong></td>
+          <td>Clear (64.91% open area)</td>
+          <td>Clear (~69.8% open area)</td>
+          <td>Clear (architectural profile)</td>
+          <td>Moderate (glare on woven spirals)</td>
+        </tr>
+        <tr>
+          <td><strong>PIDS Sensor Fit</strong></td>
+          <td>Excellent (rigid welded panel)</td>
+          <td>Good (shorter spans)</td>
+          <td>Good (check V-bend cable routing)</td>
+          <td>Poor (high wind false alarms)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>2. When 3510 or 3D Clear View Makes Better Commercial Sense</h2>
+  <p>
+    Not every project justifies 55.9 kg [123 lb] per panel of 4.0 mm steel. On commercial warehouses, school grounds,
+    solar farms, and landscaped business estates, switching to <strong>YC-3510 (3.0 mm)</strong> or
+    <strong>3D V-Beam Clear View</strong> reduces steel tonnage by up to ~44%, increases panels per container, and
+    simplifies handling without sacrificing the anti-climb visual deterrence of 76.2 × 12.7 mm spacing.
+  </p>
+
+  <h2>3. When You Should Upgrade Beyond Standard 4.0 mm 358</h2>
+  <p>
+    Conversely, single-skin 4.0 mm 358 is not intended to defeat sustained power-tool attacks on its own. For detention
+    centers, defense depots, or tenders referencing system-level forced-entry delay tests (such as ASTM F2781 or LPS
+    1175), review our <a href="/358-fence-variants/">5.0 mm YC-356 Heavy and Double-Skin 358 options</a> paired with
+    <a href="/358-fence-posts-fixings-gates/">Tier C beveled anti-pry clamp bars and M10 shear nuts</a>.
+  </p>
+</BlogGuideLayout>

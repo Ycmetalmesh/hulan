@@ -1,0 +1,147 @@
+---
+import BlogGuideLayout from '../../components/blog/BlogGuideLayout.astro';
+import { BLOG_GUIDES } from '../../data/blogGuides';
+import { HEIGHT_SPECS } from '../../data/fence358';
+
+const guide = BLOG_GUIDES[0];
+
+const faqs = [
+  {
+    q: 'How much does a standard 2.4 m × 2,518 mm 358 fence panel weigh?',
+    a: 'A standard 2.4 m [7.9 ft] high by 2,518 mm [99.1 in] wide 358 panel made from 4.0 mm wire weighs approximately 55.9 kg [123 lb] for the mesh panel alone (~9.06 kg/m² [1.86 lb/ft²]). Including one 80×80×3.0 mm post, clamp bar, bolts, and pallet share, one complete bay weighs roughly 85–90 kg [187–198 lb].',
+  },
+  {
+    q: 'Why is a 40HQ container limited by weight instead of volume for 358 panels?',
+    a: 'Welded 4.0 mm 358 steel mesh is dense. Standard ocean freight payload limits (~21.5 metric tons for a 20GP and ~25.5 metric tons for a 40HQ) are reached well before the physical cubic space is filled. Always verify both bay count and gross tonnage before booking ocean freight.',
+  },
+  {
+    q: 'What is the difference between nominal 8 ft / 10 ft heights and actual 358 panel heights?',
+    a: 'Because 358 horizontal wires are welded on a fixed 12.7 mm [0.50 in] vertical pitch, actual panel height is an integer multiple of 12.7 mm plus wire diameter. For North American nominal 8 ft class perimeters, a 2,430 mm [95.7 in] panel mounted with a ~51 mm [2 in] ground clearance yields a ~2,481 mm installed height. For nominal 10 ft class, standard panel height is 3,001 mm [118.1 in].',
+  },
+];
+---
+
+<BlogGuideLayout
+  guide={guide}
+  faqs={faqs}
+  relatedCommercialHref="/358-fence-variants/"
+  relatedCommercialLabel="Compare 3510 / 358 / 356 Variants"
+>
+  <div class="quick-answer">
+    <strong>Quick Engineering Summary:</strong> Standard 358 security fence panels use <strong>4.0 mm wire</strong> at
+    <strong>76.2 × 12.7 mm [3.00" × 0.50"]</strong> center-to-center pitch, giving a theoretical mesh density of
+    <strong>~9.06 kg/m² [1.86 lb/ft²]</strong>. Standard overall panel width is <strong>2,518 mm [99.1"]</strong>
+    (33 horizontal pitches = 2,514.6 mm C/C). A 2.4 m [7.9'] panel weighs <strong>55.9 kg [123 lb]</strong>; a 40HQ
+    container holds roughly <strong>400 panels only</strong> or <strong>240 complete bays</strong> within its ~25.5 t
+    payload limit.
+  </div>
+
+  <h2>1. Standard 358 Panel Sizes, Weights &amp; Container Loading (1.8 m – 5.2 m)</h2>
+  <p>
+    Every figure in the table below is pulled directly from YueChu’s production data and matches our downloadable
+    <a href="/358-security-fence/#downloads">YC-358-PANEL-01 CAD sheet</a> and
+    <a href="/358-security-fence/#calculator">live BOM calculator</a>. Complete-bay container counts include the mesh
+    panel, matching steel post, full-height clamp bar, fasteners, and export steel pallet allowance.
+  </p>
+
+  <div class="table-scroll">
+    <table class="guide-table">
+      <thead>
+        <tr>
+          <th>Height (Metric [Imperial])</th>
+          <th>Standard Panel Size</th>
+          <th>NA Nominal Class</th>
+          <th>4.0 mm Panel Weight</th>
+          <th>Complete Bay Weight</th>
+          <th>20GP Load (~21.5 t max)</th>
+          <th>40HQ Load (~25.5 t max)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {HEIGHT_SPECS.map((h) => (
+          <tr>
+            <td><strong>{h.heightM.toFixed(1)} m [{h.heightFt}]</strong></td>
+            <td>{h.nominalSize}</td>
+            <td>{h.exactNaSize || 'Metric standard'}</td>
+            <td><strong>{h.weightKg.toFixed(1)} kg [{h.weightLb} lb]</strong></td>
+            <td>~{h.bayWeightKg} kg [{Math.round(h.bayWeightKg * 2.20462)} lb]</td>
+            <td>~{h.panelsOnly20GP} panels / ~{h.completeBays20GP} bays</td>
+            <td>~{h.panelsOnly40HQ} panels / ~{h.completeBays40HQ} bays</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>2. Wire Gauge Weight Multipliers (3510 vs. 358 vs. 356 vs. Double-Skin)</h2>
+  <p>
+    Because wire cross-sectional area scales with the square of wire diameter, switching from 3.0 mm (3510) to 4.0 mm
+    (358) or 5.0 mm (356) significantly changes panel weight and container count:
+  </p>
+
+  <div class="table-scroll">
+    <table class="guide-table">
+      <thead>
+        <tr>
+          <th>Variant</th>
+          <th>Wire Diameter (mm Governs)</th>
+          <th>Theoretical Mesh Density</th>
+          <th>2.4 m × 2,518 mm Panel Weight</th>
+          <th>Weight Factor vs. 358</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>YC-3510</strong></td>
+          <td>3.0 mm [nominal 10 GA]</td>
+          <td>~5.10 kg/m² [1.04 lb/ft²]</td>
+          <td>~31.5 kg [69 lb]</td>
+          <td>0.56× (lighter commercial)</td>
+        </tr>
+        <tr>
+          <td><strong>YC-358 Standard</strong></td>
+          <td>4.0 mm [nominal 8 GA]</td>
+          <td>~9.06 kg/m² [1.86 lb/ft²]</td>
+          <td><strong>55.9 kg [123 lb]</strong></td>
+          <td>1.00× (baseline)</td>
+        </tr>
+        <tr>
+          <td><strong>YC-356 Heavy</strong></td>
+          <td>5.0 mm [nominal 6 GA]</td>
+          <td>~14.16 kg/m² [2.90 lb/ft²]</td>
+          <td>~87.3 kg [192 lb]</td>
+          <td>1.56× (heavy detention/defense)</td>
+        </tr>
+        <tr>
+          <td><strong>YC-358 Double-Skin</strong></td>
+          <td>2 × 4.0 mm panels/bay</td>
+          <td>~18.12 kg/m² [3.71 lb/ft²]</td>
+          <td>2 × 55.9 kg [246 lb/bay]</td>
+          <td>2.00× (dual-layer anti-cut)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>3. How Post Spacing Affects Total Panel Count on 1,000 m Runs</h2>
+  <p>
+    A common procurement error is calculating panel count using panel width (2,518 mm) instead of actual line-post
+    center-to-center spacing:
+  </p>
+  <ul>
+    <li>
+      <strong>75 mm [2.95"] Overlap Mounting (2,440 mm [96.1"] centers):</strong> Adjacent panels overlap behind the
+      clamp bar. A 1,000 m [3,281 ft] run requires <strong>410 panels</strong> and <strong>411 posts</strong>.
+    </li>
+    <li>
+      <strong>Flush-Finish No Overlap (2,540 mm [100.0"] centers):</strong> Panels butt with a 22 mm seam covered by
+      the clamp bar or spider clip per <a href="/358-security-fence/#downloads">YC-358-INSTALL-01</a>. A 1,000 m
+      [3,281 ft] run requires <strong>394 panels</strong> and <strong>395 posts</strong> (~4% fewer bays).
+    </li>
+  </ul>
+  <p>
+    Need an exact count for your perimeter length in meters or feet? Enter your run in our
+    <a href="/358-security-fence/#calculator">358 BOM &amp; Container Calculator</a> to export both bay utilization and
+    weight utilization percentages.
+  </p>
+</BlogGuideLayout>
