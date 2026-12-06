@@ -26,10 +26,10 @@ import { CORE_FACT_ROWS } from '../../data/fence358';
       <span class="badge badge-dark">YC-358 SERIES · ANPING DIRECT MANUFACTURER</span>
       <h1>358 Security Fence – High Security Anti-Climb Mesh</h1>
       <p class="hero-sub">
-        Factory-direct <strong>76.2 × 12.7 mm [3.0" × 0.5"]</strong> anti-climb welded wire mesh panels with
-        <strong>4.0 mm</strong> standard wire for industrial sites, commercial yards, utilities, airports, and
-        high-security perimeters. Supplied with matching posts, fixings, CAD drawings, and 15–20 working-day container
-        dispatch.
+        YueChu manufactures <strong>358 anti-climb fence panels</strong> in Anping, China. Standard panels use
+        <strong>4.0 mm wire</strong> at <strong>76.2 × 12.7 mm [3.0" × 0.5"]</strong> center-to-center spacing. Minimum
+        order is <strong>50 panels</strong>; standard lead time is <strong>15–20 working days</strong> after deposit and
+        drawing sign-off. Send your fence height, total length, and destination port for a bulk quote.
       </p>
 
       <div class="hero-ctas">
@@ -79,8 +79,11 @@ import { CORE_FACT_ROWS } from '../../data/fence358';
         <div class="thumb-strip" role="tablist" aria-label="358 3D Model Gallery Views">
           <button
             type="button"
+            role="tab"
+            aria-selected="true"
             class="thumb-btn active"
             data-src="/images/358/hero-studio-01-y-arm-blue.jpg"
+            data-alt="Blue 358 security fence with Y-arm and concertina razor wire, 2-bay product rendering"
             data-badge="01 · Y-ARM + BTO-22 CONCERTINA RAZOR WIRE"
             data-link="/358-3d-configurator/"
             data-link-text="Customize in 3D ↗"
@@ -90,8 +93,11 @@ import { CORE_FACT_ROWS } from '../../data/fence358';
           </button>
           <button
             type="button"
+            role="tab"
+            aria-selected="false"
             class="thumb-btn"
             data-src="/images/358/hero-studio-04-flat-top-blue.jpg"
+            data-alt="Blue flat-top 358 security fence with flange base plates, 2-bay product rendering"
             data-badge="02 · FLAT-TOP STANDARD 358 SECURITY FENCE"
             data-link="/358-3d-configurator/"
             data-link-text="Customize in 3D ↗"
@@ -101,8 +107,11 @@ import { CORE_FACT_ROWS } from '../../data/fence358';
           </button>
           <button
             type="button"
+            role="tab"
+            aria-selected="false"
             class="thumb-btn"
             data-src="/images/358/hero-studio-02-cranked-barbed-blue.jpg"
+            data-alt="Blue 358 security fence with 45-degree barbed wire arm, 2-bay product rendering"
             data-badge="03 · 45° CRANKED ARM + 3-STRAND BARBED WIRE"
             data-link="/358-3d-configurator/"
             data-link-text="Customize in 3D ↗"
@@ -112,8 +121,11 @@ import { CORE_FACT_ROWS } from '../../data/fence358';
           </button>
           <button
             type="button"
+            role="tab"
+            aria-selected="false"
             class="thumb-btn"
             data-src="/images/358/hero-3d-03-front-elevation-blue.png"
+            data-alt="358 mesh geometry close-up showing 76.2 x 12.7 mm spacing and 4.0 mm wire"
             data-badge="04 · 358 MESH CLOSE-UP (3&quot; × 0.5&quot; × 8 GA)"
             data-link="/358-3d-configurator/"
             data-link-text="Customize in 3D ↗"
@@ -141,15 +153,23 @@ import { CORE_FACT_ROWS } from '../../data/fence358';
 
     document.querySelectorAll('.thumb-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.thumb-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.thumb-btn').forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
         btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
         const src = btn.getAttribute('data-src') || '';
+        const alt = btn.getAttribute('data-alt') || '';
         if (badge) badge.textContent = btn.getAttribute('data-badge') || '';
         if (linkEl) {
           linkEl.href = btn.getAttribute('data-link') || '/358-3d-configurator/';
           linkEl.textContent = btn.getAttribute('data-link-text') || 'Customize in 3D ↗';
         }
-        if (img) img.src = src;
+        if (img) {
+          img.src = src;
+          if (alt) img.alt = alt;
+        }
       });
     });
   })();

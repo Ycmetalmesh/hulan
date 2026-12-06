@@ -10,14 +10,24 @@ interface Props {
   canonicalPath: string;
   title: string;
   description: string;
+  ogImage?: string;
   schemaJson?: Record<string, unknown> | Record<string, unknown>[];
   hasMobileProductBar?: boolean;
 }
 
-const { locale, canonicalPath, title, description, schemaJson, hasMobileProductBar = false } = Astro.props;
+const {
+  locale,
+  canonicalPath,
+  title,
+  description,
+  ogImage = '/images/358/hero-studio-01-y-arm-blue.jpg',
+  schemaJson,
+  hasMobileProductBar = false,
+} = Astro.props;
 const meta = LOCALE_META[locale];
 const alternates = getAlternateLinks(canonicalPath, SITE.siteUrl);
 const canonicalUrl = `${SITE.siteUrl}${getLocalizedPath(canonicalPath, locale)}`;
+const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${SITE.siteUrl}${ogImage}`;
 const t = UI_COPY[locale];
 const hasTurnstileKey = Boolean(import.meta.env.PUBLIC_TURNSTILE_SITE_KEY);
 
@@ -63,6 +73,9 @@ const schemas = schemaJson
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content={SITE.brand} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImageUrl} />
 
     <!-- Typography: Non-blocking async load so page renders instantly even if Google Fonts is slow -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -264,10 +277,13 @@ const schemas = schemaJson
     transform: translateY(-2px);
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 820px) {
     body.has-mobile-bar .wa-float {
-      bottom: 76px;
+      display: none;
     }
+  }
+
+  @media (max-width: 900px) {
     .wa-float-label {
       display: none;
     }

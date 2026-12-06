@@ -110,7 +110,7 @@ const cadSheets = [
       {cadSheets.map((d) => (
         <article class="detail-slot-card cad-sheet-card">
           <a href={d.pdf} target="_blank" class="cad-preview-link" aria-label={`Open ${d.code} PDF`}>
-            <img src={d.img} alt={`${d.code} ${d.title}`} loading="lazy" />
+            <img src={d.img} alt={`${d.code} ${d.title}`} width="2200" height="1424" loading="lazy" />
           </a>
           <div class="cad-card-body">
             <div class="ds-top">
@@ -137,12 +137,12 @@ const cadSheets = [
         </ul>
       </div>
       <div class="compare-box">
-        <span class="badge">ARCHITECTURAL &amp; FUTURE-READY</span>
+        <span class="badge">FLUSH-FINISH (NO OVERLAP)</span>
         <h4>Flush-Finish (No-Overlap) Installation</h4>
         <ul>
-          <li><strong>Post Centers:</strong> 2,515 mm [99.0"] (panels butt neatly at post centerline behind a continuous cover bar or spider clips).</li>
-          <li><strong>Upgrade Path:</strong> Pre-specifying heavier <strong>80×80×3.0 mm</strong> or <strong>100×100×4.0 mm</strong> posts allows future retrofitting to a <strong>Double-Skin</strong> dual-layer fence or razor-wire topping <em>without excavating existing concrete foundations</em>.</li>
-          <li><strong>Recommended For:</strong> Hyperscale data centers, Clear View style commercial campuses, and fast-track EPC projects.</li>
+          <li><strong>Post Centers:</strong> 2,540 mm [100.0"] line-post centers for 2,518 mm [99.1"] panels (leaving a 22 mm [0.87"] expansion seam covered behind the clamp bar or spider clip, per <code>YC-358-INSTALL-01</code>).</li>
+          <li><strong>Upgrade Path:</strong> Specifying heavier <strong>80×80×3.0 mm</strong> or <strong>100×100×4.0 mm</strong> posts supports future retrofitting to a <strong>Double-Skin</strong> dual-layer fence or razor-wire topping without replacing existing concrete footings.</li>
+          <li><strong>Recommended For:</strong> Data centers, commercial campuses, and projects prioritizing streamlined visual alignment.</li>
         </ul>
       </div>
     </div>

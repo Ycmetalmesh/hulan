@@ -89,7 +89,7 @@ import { HEIGHT_SPECS, WIRE_VARIANTS, CORROSION_TIERS, RAL_COLORS } from '../../
             <label for="calc-install">Panel Mounting Method</label>
             <select id="calc-install">
               <option value="overlap" selected>75 mm [2.95"] Overlap (2,440 mm [96.1"] centers)</option>
-              <option value="flush">Flush-Finish No Overlap (2,515 mm [99.0"] centers)</option>
+              <option value="flush">Flush-Finish No Overlap (2,540 mm [100.0"] centers)</option>
             </select>
           </div>
         </div>
@@ -216,12 +216,14 @@ import { HEIGHT_SPECS, WIRE_VARIANTS, CORROSION_TIERS, RAL_COLORS } from '../../
       const c20 = Math.max(1, Math.ceil(bays / effBays20GP));
       const c40 = Math.max(1, Math.ceil(bays / effBays40HQ));
       let containerText = '';
+      const wtPct20 = Math.min(100, Math.round((totalKg / 21500) * 100));
+      const wtPct40 = Math.min(100, Math.round((totalKg / 25500) * 100));
       if (bays <= effBays20GP) {
-        const pct = Math.min(100, Math.round((bays / effBays20GP) * 100));
-        containerText = `1 × 20GP (~${pct}% payload · complete bays)`;
+        const bayPct = Math.min(100, Math.round((bays / effBays20GP) * 100));
+        containerText = `1 × 20GP (~${bayPct}% bay / ~${wtPct20}% weight)`;
       } else if (bays <= effBays40HQ) {
-        const pct = Math.min(100, Math.round((bays / effBays40HQ) * 100));
-        containerText = `1 × 40HQ (~${pct}% payload) or ${c20} × 20GP`;
+        const bayPct = Math.min(100, Math.round((bays / effBays40HQ) * 100));
+        containerText = `1 × 40HQ (~${bayPct}% bay / ~${wtPct40}% weight) or ${c20} × 20GP`;
       } else {
         containerText = `~${c40} × 40HQ (or ${c20} × 20GP)`;
       }

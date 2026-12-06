@@ -12,11 +12,11 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
 <section class="section" id="rfq-358">
   <div class="container">
     <div class="section-header">
-      <span class="section-eyebrow">Honest Engineering Fit &amp; Project Quotation</span>
+      <span class="section-eyebrow">System Selection &amp; Bulk Quote</span>
       <h2 class="section-title">When to Choose 358 Security Fence vs. Lighter Systems</h2>
       <p class="section-subtitle">
-        We manufacture all major metal fencing systems in-house. Before requesting a quote, confirm whether full
-        4.0 mm [8 GA] 358 prison mesh is required or whether a lighter specification saves 20–35% on project budget.
+        We manufacture multiple welded and picket fence systems in-house. Confirm whether full 4.0 mm 358 security mesh
+        is required for your site or if a lighter commercial mesh better fits your budget.
       </p>
     </div>
 
@@ -176,11 +176,11 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
         <div class="rfq-submit-bar">
           <button type="submit" class="btn btn-primary" id="f358-submit-btn">
             <Send size={16} />
-            <span>Submit Engineering RFQ (Reply Within 12h)</span>
+            <span>Request Factory Quote</span>
           </button>
           <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
             <MessageCircle size={16} />
-            <span>Urgent Tender? Chat on WhatsApp ({SITE.whatsappDisplay})</span>
+            <span>WhatsApp ({SITE.whatsappDisplay})</span>
           </a>
         </div>
 
@@ -530,6 +530,19 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
+  }
+
+  .rfq-submit-bar .btn {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+
+  @media (max-width: 640px) {
+    .rfq-submit-bar .btn {
+      width: 100%;
+      justify-content: center;
+    }
   }
 
   .form-error {
