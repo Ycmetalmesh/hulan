@@ -173,7 +173,7 @@ const faqSchema = {
         </table>
       </div>
 
-      <div class="visual-grid-3">
+      <div class="visual-grid-2">
         <article class="visual-card">
           <img
             src="/images/358/acc-spider-clip-shear-nut.jpg"
@@ -188,6 +188,24 @@ const faqSchema = {
             <p>
               Ideal for stepped terrain and 3D V-Beam panels. Breakaway M8 shear nuts snap off their hex head at torque,
               leaving a smooth cone that blocks wrench removal.
+            </p>
+          </div>
+        </article>
+
+        <article class="visual-card">
+          <img
+            src="/images/358/real/real-clamp-bar-bolts-detail.jpg"
+            alt="Close-up of dark green 358 security fence clamp bar and stainless steel domed carriage bolts"
+            width="960"
+            height="640"
+            loading="lazy"
+          />
+          <div class="visual-body">
+            <span class="v-tag">Tier B / C · Full-Height Clamp Bar</span>
+            <h3>Continuous Vertical Seam &amp; Domed Bolts</h3>
+            <p>
+              Full-height 40–120 mm steel clamp bars cover the entire panel seam against crowbar prying, with domed
+              stainless carriage bolt heads facing the outer attack side.
             </p>
           </div>
         </article>
@@ -441,9 +459,9 @@ const faqSchema = {
     background: #f8fafc;
   }
 
-  .visual-grid-3 {
+  .visual-grid-2 {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
   }
 
@@ -519,7 +537,7 @@ const faqSchema = {
 
   @media (max-width: 960px) {
     .sub-hero-grid,
-    .visual-grid-3,
+    .visual-grid-2,
     .faq-flat-grid {
       grid-template-columns: 1fr;
     }

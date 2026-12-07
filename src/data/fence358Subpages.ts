@@ -233,9 +233,9 @@ export const APPLICATION_SECTORS = [
   {
     id: 'prisons-defense',
     sector: 'Correctional Facilities & Defense Perimeters',
-    badge: 'Reference Application',
-    image: '/images/358/case-airport.jpg',
-    alt: 'Green 358 high-security perimeter fence with concertina razor wire along a restricted corridor',
+    badge: 'Field Installation',
+    image: '/images/358/real/real-prison-perimeter-full-bay.jpg',
+    alt: 'Installed dark green 358 anti-climb security fence with Y-arm concertina razor wire along a correctional perimeter',
     recommendedHeight: '3.6 m – 5.2 m [11.8\' – 17.1\'] (single or stacked panels)',
     recommendedMesh: '5.0 mm YC-356 Heavy or Double-Skin (2 × 4.0 mm) 358 Mesh',
     recommendedCoating: 'Tier 2 Heavy HDG + Polyester Powder (RAL 6005 / 7016 / 9005)',
