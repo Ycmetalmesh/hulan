@@ -41,7 +41,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
           <h3>Consider Lighter Alternatives to Save Budget When:</h3>
         </div>
         <ul>
-          <li><strong>Commercial warehouses &amp; schools:</strong> 3510 (3.0 mm [10 GA]) or <a href="/products/3d-curved-welded-mesh-fence/">3D Curved V-Bend Mesh</a> cuts steel weight by ~44%.</li>
+          <li><strong>Commercial warehouses &amp; schools:</strong> Switching to 3510 (3.0 mm [nominal 10 GA]) cuts mesh steel weight by ~44% vs. 4.0 mm 358 of the same panel size; <a href="/products/3d-curved-welded-mesh-fence/">3D Curved V-Bend Mesh</a> offers an even lighter commercial option.</li>
           <li><strong>Temporary job sites or low-risk demarcation:</strong> Standard welded mesh or chain-link reduces total installed cost.</li>
           <li><strong>Architectural villa fronts:</strong> <a href="/products/zinc-steel-fence/">Zinc Steel Spear-Top Picket (HS 7308.90)</a> delivers decorative appearance with favorable tariff routing.</li>
           <li><strong>Extreme forced-entry delay (ASTM F2781 Level IV):</strong> Single-skin 4.0 mm 358 is insufficient—specify Double-Skin dual panels or composite reinforcement.</li>
@@ -115,7 +115,8 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
               <select id="f358-mount" name="mounting">
                 <option value="In-Ground Embed (600–1000 mm) + 75 mm Overlap" selected>In-Ground Embed (600–1,000 mm) + 75 mm Overlap</option>
                 <option value="In-Ground Embed + Flush-Finish (No Overlap)">In-Ground Embed + Flush-Finish (No Overlap)</option>
-                <option value="Flanged Baseplate (200×200×10 mm)">Flanged Baseplate (200×200×10 mm)</option>
+                <option value="Flanged Baseplate (152×152×6 mm — 3D CAD Standard)">Flanged Baseplate (152×152×6 mm — Commercial CAD)</option>
+                <option value="Flanged Baseplate (200×200×10 mm — Heavy Industrial)">Flanged Baseplate (200×200×10 mm — Heavy Industrial)</option>
                 <option value="Anti-Dig Concrete Curb (300×450 mm) + Heavy Clamp">Anti-Dig Concrete Curb + Heavy Anti-Pry Bar</option>
               </select>
             </div>
@@ -272,7 +273,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
       };
       const mountMap = {
         embedded: 'In-Ground Embed (600–1000 mm) + 75 mm Overlap',
-        flange: 'Flanged Baseplate (200×200×10 mm)',
+        flange: 'Flanged Baseplate (152×152×6 mm — 3D CAD Standard)',
         curb: 'Anti-Dig Concrete Curb (300×450 mm) + Heavy Clamp',
       };
       const hwMap = {
@@ -287,6 +288,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
       };
 
       const hKey = params.get('height') || '2.4';
+      const baysCount = params.get('bays') || '2';
       const vKey = params.get('variant') || '358';
       const postSize = params.get('post') || '80';
       const fKey = params.get('foundation') || 'embedded';
@@ -313,7 +315,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
       if (hwEl && hwMap[hwKey]) hwEl.value = hwMap[hwKey];
       if (aEl && topMap[tKey]) aEl.value = topMap[tKey];
       if (nEl) {
-        nEl.value = `Synced from 3D Configurator: ${hLabel} | ${vLabel} | ${postSize}×${postSize}×${wall} mm HSS Post | ${mountMap[fKey] || fKey} | ${hwMap[hwKey] || hwKey} | Topping: ${topMap[tKey] || tKey} | Finish: ${ral}.`;
+        nEl.value = `Synced from 3D Configurator (${baysCount}-bay 3D preview): ${hLabel} | ${vLabel} | ${postSize}×${postSize}×${wall} mm HSS Post | ${mountMap[fKey] || fKey} | ${hwMap[hwKey] || hwKey} | Topping: ${topMap[tKey] || tKey} | Finish: ${ral}.`;
       }
       if (syncBanner) {
         syncBanner.textContent = '3D configuration loaded! Add your total length and destination port below to submit.';

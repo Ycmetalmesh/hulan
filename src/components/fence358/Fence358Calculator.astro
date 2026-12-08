@@ -83,6 +83,7 @@ import { HEIGHT_SPECS, WIRE_VARIANTS, CORROSION_TIERS, RAL_COLORS } from '../../
                 <option value="ft">Feet (ft)</option>
               </select>
             </div>
+            <small id="calc-len-warn" class="len-warn" hidden></small>
           </div>
 
           <div class="calc-group">
@@ -125,7 +126,7 @@ import { HEIGHT_SPECS, WIRE_VARIANTS, CORROSION_TIERS, RAL_COLORS } from '../../
             <span id="out-post-spec">3,100 × 60×60×2.5 or 80×80×3.0 mm</span>
           </div>
           <div class="bom-kpi">
-            <small>Tamper-Proof M8 Bolts</small>
+            <small>Security M8 Bolts</small>
             <strong id="out-bolts">1,854 sets</strong>
             <span id="out-clamp-spec">2,400 × 60 × 5.0 mm clamp bar</span>
           </div>
@@ -190,8 +191,27 @@ import { HEIGHT_SPECS, WIRE_VARIANTS, CORROSION_TIERS, RAL_COLORS } from '../../
       const vSpec = WIRE_VARIANTS.find((x) => x.id === variantEl.value) || WIRE_VARIANTS[1];
       const cSpec = CORROSION_TIERS.find((x) => x.id === coatingEl.value) || CORROSION_TIERS[1];
 
-      const rawLen = Math.max(10, parseFloat(lengthEl.value) || 500);
       const isFt = unitEl.value === 'ft';
+      const minVal = isFt ? 82 : 25;
+      lengthEl.min = String(minVal);
+      const parsedLen = parseFloat(lengthEl.value);
+      const warnEl = document.getElementById('calc-len-warn');
+      let rawLen = Number.isFinite(parsedLen) ? parsedLen : 500;
+      if (rawLen < minVal) {
+        if (warnEl) {
+          warnEl.textContent = `Minimum estimator input is ${minVal} ${isFt ? 'ft' : 'm'} (MOQ is 50 panels). Calculated using ${minVal} ${isFt ? 'ft' : 'm'}.`;
+          warnEl.hidden = false;
+        }
+        rawLen = minVal;
+      } else if (rawLen > 100000) {
+        if (warnEl) {
+          warnEl.textContent = `Maximum estimator input is 100,000 ${isFt ? 'ft' : 'm'}. Calculated using 100,000 ${isFt ? 'ft' : 'm'}.`;
+          warnEl.hidden = false;
+        }
+        rawLen = 100000;
+      } else if (warnEl) {
+        warnEl.hidden = true;
+      }
       const lenM = isFt ? rawLen * 0.3048 : rawLen;
       const lenFt = isFt ? rawLen : rawLen * 3.28084;
 
@@ -355,6 +375,14 @@ import { HEIGHT_SPECS, WIRE_VARIANTS, CORROSION_TIERS, RAL_COLORS } from '../../
     display: grid;
     grid-template-columns: minmax(0, 1fr) 118px;
     gap: 8px;
+  }
+
+  .len-warn {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.76rem;
+    color: #b45309;
+    font-weight: 600;
   }
 
   .ral-grid {

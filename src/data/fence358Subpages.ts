@@ -241,7 +241,7 @@ export const APPLICATION_SECTORS = [
     recommendedCoating: 'Tier 2 Heavy HDG + Polyester Powder (RAL 6005 / 7016 / 9005)',
     recommendedHardware: '100×100×4.0–5.0 mm SHS or IPE posts, Tier C 80–120×6–8 mm anti-pry clamp bar + M10 SS304 shear nuts',
     engineeringNotes: [
-      'Stacked panel joints are bolted behind continuous heavy anti-pry bars with zero exposed climbing ledges.',
+      'Stacked panel joints are bolted behind continuous heavy clamp bars to minimize climbing footholds.',
       'Compatible with double-coil 730–980 mm BTO-22/CBT-65 concertina toppings, anti-scale rotary toppers, and concrete anti-dig footings.',
       'Project-specific third-party witnessing (SGS / BV) and batch mill test certificates (EN 10204 3.1) supplied prior to dispatch.',
     ],
