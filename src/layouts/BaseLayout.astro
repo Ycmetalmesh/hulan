@@ -39,6 +39,15 @@ const orgSchema = {
   name: SITE.brand,
   legalName: SITE.companyLegal,
   url: SITE.siteUrl,
+  logo: `${SITE.siteUrl}/brand/yuechu-yc-icon.png`,
+  foundingDate: '2005',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '50 meters south of Xizhaizi Village',
+    addressLocality: 'Anping County, Hengshui City',
+    addressRegion: 'Hebei Province',
+    addressCountry: 'CN',
+  },
   parentOrganization: {
     '@type': 'Organization',
     name: SITE.parentBrand,
@@ -47,6 +56,7 @@ const orgSchema = {
   contactPoint: {
     '@type': 'ContactPoint',
     telephone: '+86-152-9765-1660',
+    email: SITE.email,
     contactType: 'sales',
     availableLanguage: ['English', 'Chinese'],
   },
@@ -64,6 +74,8 @@ const schemas = schemaJson
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/brand/yuechu-yc-icon.png" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <!-- Canonical -->

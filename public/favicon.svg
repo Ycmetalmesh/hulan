@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420">
+	<defs>
+		<mask id="diamond-cut" maskUnits="userSpaceOnUse">
+			<rect width="520" height="420" fill="#fff"/>
+			<path fill="#000" d="m272 176 58 58-58 58-58-58 58-58Z"/>
+		</mask>
+	</defs>
+	<g mask="url(#diamond-cut)">
+		<path fill="#1464F4" d="M20 30h92l88 104 88-104h92L246 190v200h-92V190L20 30Z"/>
+		<path fill="#071F3D" d="M311 30h189l-68 80H340l-66 76 42 48-42 48 66 78h92l68 80H311L203 314l69-80-69-80L311 30Z"/>
+	</g>
+</svg>

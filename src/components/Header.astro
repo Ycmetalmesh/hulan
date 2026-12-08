@@ -1,5 +1,4 @@
 ---
-import Shield from '@lucide/astro/icons/shield';
 import ChevronDown from '@lucide/astro/icons/chevron-down';
 import Menu from '@lucide/astro/icons/menu';
 import { LOCALES, LOCALE_META, UI_COPY, getLocalizedPath, type Locale } from '../i18n/ui';
@@ -25,7 +24,7 @@ function pickLabel(item: { labelEn: string; labelAr: string; labelEs: string }) 
   <div class="container header-inner">
     <a href={homeUrl} class="brand">
       <span class="brand-mark" aria-hidden="true">
-        <Shield size={20} />
+        <img src="/brand/yuechu-yc-white.svg" alt="" width="36" height="29" class="brand-logo-svg" />
       </span>
       <span class="brand-text">
         <strong>{SITE.brand}</strong>
@@ -84,6 +83,7 @@ function pickLabel(item: { labelEn: string; labelAr: string; labelEs: string }) 
       <a href={getLocalizedPath('/products/3d-curved-welded-mesh-fence/', locale)}>3D Curved Mesh Fence</a>
       <a href={getLocalizedPath('/products/stadium-sports-fence/', locale)}>Stadium & Sports Fence</a>
       <a href={getLocalizedPath('/products/zinc-steel-fence/', locale)}>Zinc Steel Fence</a>
+      <a href="/about-us/">About Us</a>
       <a href={`${homeUrl}#factory`}>{t.nav.factory}</a>
       <a href={`${homeUrl}#certificates`}>{t.nav.certificates}</a>
       <a href={`${homeUrl}#rfq`} class="btn btn-primary btn-block">{t.nav.getQuote}</a>
@@ -127,13 +127,20 @@ function pickLabel(item: { labelEn: string; labelAr: string; labelEs: string }) 
   }
 
   .brand-mark {
-    width: 38px;
-    height: 38px;
+    width: 42px;
+    height: 36px;
     border-radius: var(--radius-sm);
-    background: var(--accent);
-    color: var(--btn-primary-text);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     display: grid;
     place-items: center;
+    padding: 3px;
+  }
+
+  .brand-logo-svg {
+    width: 34px;
+    height: auto;
+    display: block;
   }
 
   .brand-text {

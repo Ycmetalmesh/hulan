@@ -1,5 +1,4 @@
 ---
-import Shield from '@lucide/astro/icons/shield';
 import ExternalLink from '@lucide/astro/icons/external-link';
 import MapPin from '@lucide/astro/icons/map-pin';
 import Phone from '@lucide/astro/icons/phone';
@@ -21,7 +20,9 @@ const homeUrl = getLocalizedPath('/', locale);
   <div class="container footer-grid">
     <div class="footer-brand">
       <div class="footer-logo">
-        <span class="brand-mark"><Shield size={18} /></span>
+        <span class="brand-mark" aria-hidden="true">
+          <img src="/brand/yuechu-yc-white.svg" alt="" width="34" height="27" class="footer-logo-svg" />
+        </span>
         <strong>{SITE.brand}</strong>
       </div>
       <p class="footer-desc">{t.footer.parentDesc}</p>
@@ -52,10 +53,10 @@ const homeUrl = getLocalizedPath('/', locale);
     <div>
       <h4>{t.footer.company}</h4>
       <ul class="footer-list">
+        <li><a href="/about-us/">About YueChu &amp; Certificates</a></li>
         <li><a href={`${homeUrl}#factory`}>{t.nav.factory}</a></li>
-        <li><a href={`${homeUrl}#process`}>6-Stage Production</a></li>
+        <li><a href="/blog/">358 Technical Guides</a></li>
         <li><a href={`${homeUrl}#certificates`}>{t.nav.certificates}</a></li>
-        <li><a href={`${homeUrl}#projects`}>{t.nav.projects}</a></li>
         <li>
           <a href={SITE.parentUrl} target="_blank" rel="noopener noreferrer">
             YueChu Metal Wire Mesh (ycmetalmesh.com)
@@ -69,7 +70,7 @@ const homeUrl = getLocalizedPath('/', locale);
       <ul class="footer-contact">
         <li>
           <MapPin size={16} />
-          <span>{t.footer.address}</span>
+          <span>50m South of Xizhaizi Village, Anping County, Hengshui, Hebei, China</span>
         </li>
         <li>
           <Phone size={16} />
@@ -121,13 +122,20 @@ const homeUrl = getLocalizedPath('/', locale);
   }
 
   .brand-mark {
-    width: 32px;
+    width: 38px;
     height: 32px;
     border-radius: var(--radius-sm);
-    background: var(--accent);
-    color: var(--btn-primary-text);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     display: grid;
     place-items: center;
+    padding: 3px;
+  }
+
+  .footer-logo-svg {
+    width: 30px;
+    height: auto;
+    display: block;
   }
 
   .footer-desc {
