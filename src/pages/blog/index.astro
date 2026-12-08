@@ -26,6 +26,7 @@ const breadcrumbSchema = {
   description={pageDesc}
   ogImage="/images/358/subpages/sub-variant-flat-green.jpg"
   schemaJson={breadcrumbSchema}
+  loadTurnstile={false}
 >
   <div class="blog-bc">
     <div class="container">
@@ -70,7 +71,7 @@ const breadcrumbSchema = {
               <h2>{g.title}</h2>
               <p>{g.description}</p>
               <span class="guide-read-link">
-                <span>Read Technical Guide</span>
+                <span>{g.ctaLabel}</span>
                 <ArrowRight size={15} />
               </span>
             </div>

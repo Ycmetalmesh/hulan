@@ -16,6 +16,7 @@ export interface HeightSpecRow {
   clampBarSpec: string;
   boltsPerPost: string;
   boltsAvg: number;
+  panelsOnly20GP: number;
   panelsOnly40HQ: number;
   completeBays20GP: number;
   completeBays40HQ: number;
@@ -50,6 +51,7 @@ export const HEIGHT_SPECS: HeightSpecRow[] = [
     clampBarSpec: '1,800 × 40 × 5.0 mm [70.9" × 1.57" × 0.20"]',
     boltsPerPost: '6–7',
     boltsAvg: 7,
+    panelsOnly20GP: 440,
     panelsOnly40HQ: 540,
     completeBays20GP: 300,
     completeBays40HQ: 380,
@@ -68,6 +70,7 @@ export const HEIGHT_SPECS: HeightSpecRow[] = [
     clampBarSpec: '2,000 × 40/60 × 5.0 mm [78.7" × 1.57"/2.36" × 0.20"]',
     boltsPerPost: '7–8',
     boltsAvg: 8,
+    panelsOnly20GP: 400,
     panelsOnly40HQ: 490,
     completeBays20GP: 270,
     completeBays40HQ: 340,
@@ -87,6 +90,7 @@ export const HEIGHT_SPECS: HeightSpecRow[] = [
     clampBarSpec: '2,400 × 60 × 5.0 mm [94.5" × 2.36" × 0.20"]',
     boltsPerPost: '8–9',
     boltsAvg: 9,
+    panelsOnly20GP: 340,
     panelsOnly40HQ: 400,
     completeBays20GP: 200,
     completeBays40HQ: 240,
@@ -106,6 +110,7 @@ export const HEIGHT_SPECS: HeightSpecRow[] = [
     clampBarSpec: '3,000 × 80 × 6.0 mm [118.1" × 3.15" × 0.24"]',
     boltsPerPost: '10–11',
     boltsAvg: 10,
+    panelsOnly20GP: 270,
     panelsOnly40HQ: 320,
     completeBays20GP: 165,
     completeBays40HQ: 200,
@@ -125,6 +130,7 @@ export const HEIGHT_SPECS: HeightSpecRow[] = [
     clampBarSpec: '3,600 × 80 × 6.0 mm [141.7" × 3.15" × 0.24"]',
     boltsPerPost: '12–13',
     boltsAvg: 12,
+    panelsOnly20GP: 220,
     panelsOnly40HQ: 260,
     completeBays20GP: 135,
     completeBays40HQ: 165,
@@ -144,6 +150,7 @@ export const HEIGHT_SPECS: HeightSpecRow[] = [
     clampBarSpec: '4,000 × 80/100 × 6.0–8.0 mm [157.5" × 3.15"/3.94"]',
     boltsPerPost: '14–16',
     boltsAvg: 15,
+    panelsOnly20GP: 195,
     panelsOnly40HQ: 230,
     completeBays20GP: 115,
     completeBays40HQ: 145,
@@ -163,6 +170,7 @@ export const HEIGHT_SPECS: HeightSpecRow[] = [
     clampBarSpec: '5,200 × 100 × 8.0 mm [204.7" × 3.94" × 0.31"]',
     boltsPerPost: '18–20',
     boltsAvg: 18,
+    panelsOnly20GP: 150,
     panelsOnly40HQ: 175,
     completeBays20GP: 85,
     completeBays40HQ: 105,
@@ -223,7 +231,7 @@ export const WIRE_VARIANTS: WireVariant[] = [
     label: 'Double-Skin Dual 358 System',
     wireSpec: 'Dual 4.0 mm [nominal 8 GA]',
     areaDensity: '~18.1 kg/m² [3.71 lb/ft²]',
-    weightFactor: 2.0,
+    weightFactor: 1.0,
     priceFactor: 1.85,
     panelMultiplier: 2,
     delayNote: 'Two-layer panel build used where project specifications call for extended forced-entry delay.',

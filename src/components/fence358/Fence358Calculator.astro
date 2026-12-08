@@ -204,25 +204,34 @@ import { HEIGHT_SPECS, WIRE_VARIANTS, CORROSION_TIERS, RAL_COLORS } from '../../
 
       const singlePanelKg = hSpec.weightKg * vSpec.weightFactor;
       const singlePanelLb = Math.round(singlePanelKg * 2.20462);
-      // Complete bay gross weight (panel + post + clamp bar + fasteners + pallet allowance)
+      // Complete bay gross weight (1 or 2 panels per bay + post + clamp bar + fasteners + pallet allowance)
       const postAndPackKg = Math.max(16, hSpec.bayWeightKg - hSpec.weightKg);
+      const bayMeshKg = singlePanelKg * vSpec.panelMultiplier;
+      const bayGrossKg = bayMeshKg + postAndPackKg;
       const totalKg = panels * singlePanelKg + posts * postAndPackKg;
       const totalTons = totalKg / 1000;
       const totalLb = Math.round(totalKg * 2.20462);
 
-      // Container estimate bounded by real payload limits (~21.5 t 20GP / ~25.5 t 40HQ) & complete bay envelope
-      const effBays20GP = Math.max(35, Math.min(Math.floor(hSpec.completeBays20GP / vSpec.weightFactor), Math.floor(21500 / (singlePanelKg * vSpec.panelMultiplier + postAndPackKg))));
-      const effBays40HQ = Math.max(50, Math.min(Math.floor(hSpec.completeBays40HQ / vSpec.weightFactor), Math.floor(25500 / (singlePanelKg * vSpec.panelMultiplier + postAndPackKg))));
-      const c20 = Math.max(1, Math.ceil(bays / effBays20GP));
-      const c40 = Math.max(1, Math.ceil(bays / effBays40HQ));
+      // Container estimate bounded strictly by both real ocean payload (~21.5 t 20GP / ~25.5 t 40HQ) & complete bay envelope
+      const effectiveBayScale = vSpec.weightFactor * vSpec.panelMultiplier;
+      const effBays20GP = Math.max(
+        1,
+        Math.min(Math.floor(hSpec.completeBays20GP / effectiveBayScale), Math.floor(21500 / bayGrossKg))
+      );
+      const effBays40HQ = Math.max(
+        1,
+        Math.min(Math.floor(hSpec.completeBays40HQ / effectiveBayScale), Math.floor(25500 / bayGrossKg))
+      );
+      const c20 = Math.max(1, Math.ceil(bays / effBays20GP), Math.ceil(totalKg / 21500));
+      const c40 = Math.max(1, Math.ceil(bays / effBays40HQ), Math.ceil(totalKg / 25500));
       let containerText = '';
-      const wtPct20 = Math.min(100, Math.round((totalKg / 21500) * 100));
-      const wtPct40 = Math.min(100, Math.round((totalKg / 25500) * 100));
-      if (bays <= effBays20GP) {
-        const bayPct = Math.min(100, Math.round((bays / effBays20GP) * 100));
+      const wtPct20 = Math.round((totalKg / 21500) * 100);
+      const wtPct40 = Math.round((totalKg / 25500) * 100);
+      if (bays <= effBays20GP && totalKg <= 21500) {
+        const bayPct = Math.round((bays / effBays20GP) * 100);
         containerText = `1 × 20GP (~${bayPct}% bay / ~${wtPct20}% weight)`;
-      } else if (bays <= effBays40HQ) {
-        const bayPct = Math.min(100, Math.round((bays / effBays40HQ) * 100));
+      } else if (bays <= effBays40HQ && totalKg <= 25500) {
+        const bayPct = Math.round((bays / effBays40HQ) * 100);
         containerText = `1 × 40HQ (~${bayPct}% bay / ~${wtPct40}% weight) or ${c20} × 20GP`;
       } else {
         containerText = `~${c40} × 40HQ (or ${c20} × 20GP)`;

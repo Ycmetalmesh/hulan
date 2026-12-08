@@ -1,10 +1,21 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
 import { HEIGHT_SPECS, RAL_COLORS } from '../data/fence358';
 
 const pageTitle = 'Interactive 3D 358 High Security Fence Configurator | YueChu Fence';
 const pageDesc =
   'Customize and inspect our YC-358 anti-climb high security fence in real-time 3D: height (1.8 m–5.2 m), 76.2×12.7 mm welded mesh, SHS posts, foundations, clamp bars, razor wire & RAL colors.';
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.siteUrl}/` },
+    { '@type': 'ListItem', position: 2, name: '358 High Security Fence', item: `${SITE.siteUrl}/358-security-fence/` },
+    { '@type': 'ListItem', position: 3, name: '3D Interactive Model', item: `${SITE.siteUrl}/358-3d-configurator/` },
+  ],
+};
 ---
 
 <BaseLayout
@@ -12,13 +23,15 @@ const pageDesc =
   canonicalPath="/358-3d-configurator/"
   title={pageTitle}
   description={pageDesc}
+  schemaJson={breadcrumbSchema}
+  loadTurnstile={false}
 >
   <div class="bc-bar-3d">
     <div class="container bc-inner">
       <nav aria-label="Breadcrumb">
         <a href="/">Home</a> / <a href="/358-security-fence/">358 High Security Fence</a> / <strong>3D Interactive Model</strong>
       </nav>
-      <a href="/358-security-fence/#rfq-358" class="btn btn-primary btn-sm">Request Quote for This 3D Design</a>
+      <a id="c3d-quote-top" href="/358-security-fence/#rfq-358" class="btn btn-primary btn-sm">Request Quote for This 3D Design</a>
     </div>
   </div>
 
@@ -70,9 +83,9 @@ const pageDesc =
           </div>
 
           <div class="readout-strip">
-            <div><small>Aperture (H × V)</small><strong>76.2 × 12.7 mm [3.0" × 0.5"]</strong></div>
+            <div><small>Mesh Pitch (H × V)</small><strong>76.2 × 12.7 mm [3.0" × 0.5"]</strong></div>
             <div><small>Panel Size</small><strong id="ro-size">2,400 × 2,518 mm [94.5" × 99.1"]</strong></div>
-            <div><small>Single Panel Wt</small><strong id="ro-wt">~54.9 kg [121 lb]</strong></div>
+            <div><small>Single Panel Wt</small><strong id="ro-wt">55.9 kg [123 lb]</strong></div>
             <div><small>Post Section</small><strong id="ro-post">80 × 80 × 3.0 mm HSS</strong></div>
           </div>
         </div>
@@ -180,7 +193,7 @@ const pageDesc =
             </div>
           </div>
 
-          <a href="/358-security-fence/#rfq-358" class="btn btn-primary btn-block" style="margin-top:8px;">
+          <a id="c3d-quote-bottom" href="/358-security-fence/#rfq-358" class="btn btn-primary btn-block" style="margin-top:8px;">
             Get Factory Quote for This Configuration
           </a>
         </aside>
@@ -191,30 +204,34 @@ const pageDesc =
 
 <script>
   import { initFence3DViewer } from '../scripts/fence358-3d';
+  import { HEIGHT_SPECS } from '../data/fence358';
 
-  const WEIGHT_MAP: Record<number, number> = {
-    1.8: 41.3,
-    2.0: 45.9,
-    2.4: 54.9,
-    3.0: 68.9,
-    3.6: 82.5,
-    4.0: 91.6,
-    5.2: 119.2,
-  };
+  const WEIGHT_MAP: Record<number, number> = Object.fromEntries(
+    HEIGHT_SPECS.map((h) => [h.heightM, h.weightKg])
+  );
 
   const wrap = document.getElementById('fence-3d-canvas');
   if (wrap) {
-    const viewer = initFence3DViewer(wrap, {
-      heightM: 2.4,
-      bays: 2,
-      variant: '358',
-      postSizeMm: 80,
-      foundation: 'embedded',
-      hardware: 'clamp',
-      topping: 'y-concertina',
-      colorHex: '#003870',
-      isGalv: false,
-    });
+    let viewer: ReturnType<typeof initFence3DViewer> | null = null;
+    try {
+      viewer = initFence3DViewer(wrap, {
+        heightM: 2.4,
+        bays: 2,
+        variant: '358',
+        postSizeMm: 80,
+        foundation: 'embedded',
+        hardware: 'clamp',
+        topping: 'y-concertina',
+        colorHex: '#003870',
+        isGalv: false,
+      });
+    } catch {
+      wrap.innerHTML =
+        '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:20px;text-align:center;background:#f8fafc;">' +
+        '<img src="/images/358/hero-studio-01-y-arm-blue.jpg" alt="YC-358 Security Fence static preview" width="1000" height="563" style="max-height:78%;width:auto;border-radius:8px;margin-bottom:10px;" />' +
+        '<p style="margin:0;font-size:0.84rem;color:#475569;">Interactive WebGL is unavailable in this browser. Configure your parameters on the right and click Get Factory Quote below.</p>' +
+        '</div>';
+    }
 
     const hEl = document.getElementById('c3d-height') as HTMLSelectElement;
     const bEl = document.getElementById('c3d-bays') as HTMLSelectElement;
@@ -223,6 +240,25 @@ const pageDesc =
     const fEl = document.getElementById('c3d-foundation') as HTMLInputElement;
     const hwEl = document.getElementById('c3d-hardware') as HTMLSelectElement;
     const tEl = document.getElementById('c3d-topping') as HTMLSelectElement;
+    const quoteTop = document.getElementById('c3d-quote-top') as HTMLAnchorElement | null;
+    const quoteBottom = document.getElementById('c3d-quote-bottom') as HTMLAnchorElement | null;
+    let selectedFinish = 'RAL 5005 Signal Blue';
+
+    function syncQuoteLinks() {
+      const params = new URLSearchParams({
+        from: '3d',
+        height: hEl.value,
+        variant: vEl.value,
+        post: pEl.value,
+        foundation: fEl.value,
+        hardware: hwEl.value,
+        topping: tEl.value,
+        ral: selectedFinish,
+      });
+      const href = `/358-security-fence/?${params.toString()}#rfq-358`;
+      if (quoteTop) quoteTop.href = href;
+      if (quoteBottom) quoteBottom.href = href;
+    }
 
     document.querySelectorAll('.base-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -240,19 +276,25 @@ const pageDesc =
     function syncReadout() {
       const h = parseFloat(hEl.value) || 2.4;
       const v = vEl.value;
-      const mult = v === '3510' ? 0.56 : v === '356' ? 1.56 : v === 'double-skin' ? 2.0 : 1.0;
-      const wtKg = (WEIGHT_MAP[h] || 54.9) * mult;
-      const wtLb = Math.round(wtKg * 2.20462);
+      const mult = v === '3510' ? 0.56 : v === '356' ? 1.56 : 1.0;
+      const singleWtKg = (WEIGHT_MAP[h] || 55.9) * mult;
+      const singleWtLb = Math.round(singleWtKg * 2.20462);
       const hIn = (h * 39.3701).toFixed(1);
       if (roSize) roSize.textContent = `${Math.round(h * 1000).toLocaleString()} × 2,518 mm [${hIn}" × 99.1"]`;
-      if (roWt) roWt.textContent = `~${wtKg.toFixed(1)} kg [${wtLb} lb]`;
+      if (roWt) {
+        roWt.textContent =
+          v === 'double-skin'
+            ? `2 × ${singleWtKg.toFixed(1)} kg [${singleWtLb * 2} lb/bay]`
+            : `${singleWtKg.toFixed(1)} kg [${singleWtLb} lb]`;
+      }
       const ps = pEl.value;
       const wall = ps === '60' ? '2.5' : ps === '80' ? '3.0' : '4.0';
       if (roPost) roPost.textContent = `${ps} × ${ps} × ${wall} mm HSS`;
+      syncQuoteLinks();
     }
 
     function applyControls() {
-      viewer.updateConfig({
+      viewer?.updateConfig({
         heightM: parseFloat(hEl.value) || 2.4,
         bays: parseInt(bEl.value, 10) || 2,
         postSizeMm: (parseInt(pEl.value, 10) as 60 | 80 | 100) || 80,
@@ -270,10 +312,12 @@ const pageDesc =
       btn.addEventListener('click', () => {
         document.querySelectorAll('.sw-btn').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
-        viewer.updateConfig({
+        selectedFinish = btn.getAttribute('title') || 'RAL 5005 Signal Blue';
+        viewer?.updateConfig({
           colorHex: btn.getAttribute('data-hex') || '#14171a',
           isGalv: btn.getAttribute('data-galv') === 'true',
         });
+        syncQuoteLinks();
       });
     });
 
@@ -281,7 +325,7 @@ const pageDesc =
       btn.addEventListener('click', () => {
         document.querySelectorAll('.cam-btn[data-cam]').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
-        viewer.setCameraPreset((btn.getAttribute('data-cam') as 'iso' | 'front' | 'closeup' | 'base' | 'exploded' | 'top') || 'iso');
+        viewer?.setCameraPreset((btn.getAttribute('data-cam') as 'iso' | 'front' | 'closeup' | 'base' | 'exploded' | 'top') || 'iso');
       });
     });
 
@@ -294,9 +338,9 @@ const pageDesc =
       if (explodeSlider) explodeSlider.value = String(clamped);
       if (explodePct) explodePct.textContent = `${clamped}%`;
       if (explodeBtn) explodeBtn.classList.toggle('active', clamped > 0);
-      viewer.setExplode(clamped / 100);
+      viewer?.setExplode(clamped / 100);
       if (moveCamera && clamped > 0) {
-        viewer.setCameraPreset('exploded');
+        viewer?.setCameraPreset('exploded');
       }
     }
 
@@ -311,7 +355,7 @@ const pageDesc =
         const cur = parseInt(explodeSlider?.value || '0', 10);
         if (cur > 10) {
           setExplodeUI(0, false);
-          viewer.setCameraPreset('iso');
+          viewer?.setCameraPreset('iso');
         } else {
           setExplodeUI(100, true);
         }
@@ -321,6 +365,7 @@ const pageDesc =
     const snapBtn = document.getElementById('btn-3d-snap');
     if (snapBtn) {
       snapBtn.addEventListener('click', () => {
+        if (!viewer) return;
         const dataUrl = viewer.exportSnapshot();
         const a = document.createElement('a');
         a.href = dataUrl;

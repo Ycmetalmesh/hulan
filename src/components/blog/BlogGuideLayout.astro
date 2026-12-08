@@ -38,7 +38,7 @@ const breadcrumbSchema = {
 
 const articleSchema = {
   '@context': 'https://schema.org',
-  '@type': 'TechArticle',
+  '@type': 'Article',
   headline: guide.title,
   description: guide.description,
   image: `${SITE.siteUrl}${guide.image}`,
@@ -75,6 +75,7 @@ const faqSchema = {
   description={guide.description}
   ogImage={guide.image}
   schemaJson={[breadcrumbSchema, articleSchema, faqSchema]}
+  loadTurnstile={false}
 >
   <div class="blog-bc">
     <div class="container">

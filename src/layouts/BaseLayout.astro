@@ -13,6 +13,7 @@ interface Props {
   ogImage?: string;
   schemaJson?: Record<string, unknown> | Record<string, unknown>[];
   hasMobileProductBar?: boolean;
+  loadTurnstile?: boolean;
 }
 
 const {
@@ -23,6 +24,7 @@ const {
   ogImage = '/images/358/hero-studio-01-y-arm-blue.jpg',
   schemaJson,
   hasMobileProductBar = false,
+  loadTurnstile = true,
 } = Astro.props;
 const meta = LOCALE_META[locale];
 const alternates = getAlternateLinks(canonicalPath, SITE.siteUrl);
@@ -97,7 +99,7 @@ const schemas = schemaJson
       <script type="application/ld+json" set:html={JSON.stringify(item)} />
     ))}
 
-    {hasTurnstileKey && (
+    {hasTurnstileKey && loadTurnstile && (
       <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     )}
   </head>

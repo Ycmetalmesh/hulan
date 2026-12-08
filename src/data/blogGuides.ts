@@ -13,6 +13,7 @@ export interface BlogGuideMeta {
   imageWidth: number;
   imageHeight: number;
   readTime: string;
+  ctaLabel: string;
   updated: string;
   updatedIso: string;
 }
@@ -31,6 +32,7 @@ export const BLOG_GUIDES: BlogGuideMeta[] = [
     imageWidth: 960,
     imageHeight: 640,
     readTime: '6 min read',
+    ctaLabel: 'Open Weight & Container Chart',
     updated: 'December 2026',
     updatedIso: '2026-12-06',
   },
@@ -47,6 +49,7 @@ export const BLOG_GUIDES: BlogGuideMeta[] = [
     imageWidth: 960,
     imageHeight: 640,
     readTime: '7 min read',
+    ctaLabel: 'Compare 358 vs. 3510 & Chain-Link',
     updated: 'December 2026',
     updatedIso: '2026-12-06',
   },
@@ -63,6 +66,7 @@ export const BLOG_GUIDES: BlogGuideMeta[] = [
     imageWidth: 960,
     imageHeight: 640,
     readTime: '8 min read',
+    ctaLabel: 'View Post Centers & Install Steps',
     updated: 'December 2026',
     updatedIso: '2026-12-06',
   },
@@ -79,6 +83,7 @@ export const BLOG_GUIDES: BlogGuideMeta[] = [
     imageWidth: 960,
     imageHeight: 720,
     readTime: '6 min read',
+    ctaLabel: 'Open 8-Point PSI Checklist',
     updated: 'December 2026',
     updatedIso: '2026-12-06',
   },

@@ -241,8 +241,85 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
             : 'In-Ground Embed (600–1000 mm) + 75 mm Overlap';
       }
       if (nEl && d.bomSummary) nEl.value = d.bomSummary;
-      if (syncBanner) syncBanner.hidden = false;
+      if (syncBanner) {
+        syncBanner.textContent = 'BOM synced from calculator! Review or adjust below and submit.';
+        syncBanner.hidden = false;
+      }
     });
+
+    // Receive 3D Configurator parameters via URL query string (?from=3d&...)
+    (function hydrateFrom3DQuery() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('from') !== '3d') return;
+
+      const heightMap = {
+        '1.8': "1.8 m [5.9']",
+        '2': "2.0 m [6.6']",
+        '2.0': "2.0 m [6.6']",
+        '2.4': "2.4 m [7.9']",
+        '3': "3.0 m [9.8']",
+        '3.0': "3.0 m [9.8']",
+        '3.6': "3.6 m [11.8']",
+        '4': "4.0 m [13.1']",
+        '4.0': "4.0 m [13.1']",
+        '5.2': "5.2 m [17.1']",
+      };
+      const variantMap = {
+        '3510': '3510 Commercial (3.0 mm [nominal 10 GA])',
+        '358': 'YC-358 Standard (4.0 mm [nominal 8 GA])',
+        '356': 'YC-356 Heavy (5.0 mm [nominal 6 GA])',
+        'double-skin': 'YC-358 Double-Skin (Dual 4.0 mm [nominal 8 GA])',
+      };
+      const mountMap = {
+        embedded: 'In-Ground Embed (600–1000 mm) + 75 mm Overlap',
+        flange: 'Flanged Baseplate (200×200×10 mm)',
+        curb: 'Anti-Dig Concrete Curb (300×450 mm) + Heavy Clamp',
+      };
+      const hwMap = {
+        spider: 'Tier A — Spider Bracket',
+        clamp: 'Tier B — Standard Clamp Bar (40–60×5 mm)',
+        heavy: 'Tier C — Heavy Full-Height Anti-Pry Bar (80–120×6–8 mm + SS304 Shear Nut)',
+      };
+      const topMap = {
+        none: 'Flat Top (No topping)',
+        cranked: '45° Cranked Arm + 3-Strand Barbed Wire',
+        'y-concertina': 'Y-Arm + BTO-22 Concertina Razor Coil',
+      };
+
+      const hKey = params.get('height') || '2.4';
+      const vKey = params.get('variant') || '358';
+      const postSize = params.get('post') || '80';
+      const fKey = params.get('foundation') || 'embedded';
+      const hwKey = params.get('hardware') || 'clamp';
+      const tKey = params.get('topping') || 'y-concertina';
+      const ral = params.get('ral') || 'RAL 5005 Signal Blue';
+
+      const hEl = document.getElementById('f358-height');
+      const wEl = document.getElementById('f358-wire');
+      const rEl = document.getElementById('f358-ral');
+      const mEl = document.getElementById('f358-mount');
+      const hwEl = document.getElementById('f358-hardware');
+      const aEl = document.getElementById('f358-addons');
+      const nEl = document.getElementById('f358-notes');
+
+      const hLabel = heightMap[hKey] || "2.4 m [7.9']";
+      const vLabel = variantMap[vKey] || variantMap['358'];
+      const wall = postSize === '60' ? '2.5' : postSize === '80' ? '3.0' : '4.0';
+
+      if (hEl) hEl.value = hLabel;
+      if (wEl) wEl.value = `${vLabel} · ${ral === 'Hot-Dip Galvanized' ? 'Hot-Dip Galvanized (HDG)' : 'Option 2: Heavy HDG + Powder'}`;
+      if (rEl) rEl.value = ral;
+      if (mEl && mountMap[fKey]) mEl.value = mountMap[fKey];
+      if (hwEl && hwMap[hwKey]) hwEl.value = hwMap[hwKey];
+      if (aEl && topMap[tKey]) aEl.value = topMap[tKey];
+      if (nEl) {
+        nEl.value = `Synced from 3D Configurator: ${hLabel} | ${vLabel} | ${postSize}×${postSize}×${wall} mm HSS Post | ${mountMap[fKey] || fKey} | ${hwMap[hwKey] || hwKey} | Topping: ${topMap[tKey] || tKey} | Finish: ${ral}.`;
+      }
+      if (syncBanner) {
+        syncBanner.textContent = '3D configuration loaded! Add your total length and destination port below to submit.';
+        syncBanner.hidden = false;
+      }
+    })();
 
     function readFileAsBase64(file) {
       return new Promise((resolve, reject) => {
