@@ -12,11 +12,10 @@ interface Props {
 const { locale, canonicalPath } = Astro.props;
 const t = UI_COPY[locale];
 const homeUrl = getLocalizedPath('/', locale);
-const is358Active =
-  canonicalPath.startsWith('/358-') || canonicalPath.includes('/358-security-fence');
 const isBlogActive = canonicalPath.startsWith('/blog');
 const isAboutActive = canonicalPath.startsWith('/about-us');
-const isProductsActive = canonicalPath.startsWith('/products');
+const isProductsActive =
+  canonicalPath.startsWith('/products') || canonicalPath.startsWith('/358-');
 
 function pickLabel(item: { labelEn: string; labelAr: string; labelEs: string }) {
   if (locale === 'ar') return item.labelAr;
@@ -41,35 +40,6 @@ function pickLabel(item: { labelEn: string; labelAr: string; labelEs: string }) 
       <a href={homeUrl} class={`nav-link${canonicalPath === '/' ? ' is-active' : ''}`} aria-current={canonicalPath === '/' ? 'page' : undefined}>
         {t.nav.home}
       </a>
-
-      <div class="nav-dropdown">
-        <a href="/358-security-fence/" class={`nav-link nav-drop-trigger${is358Active ? ' is-active' : ''}`} aria-current={canonicalPath === '/358-security-fence/' ? 'page' : undefined}>
-          <span>358 Fence</span>
-          <ChevronDown size={15} />
-        </a>
-        <div class="dropdown-menu">
-          <a href="/358-security-fence/" class={canonicalPath === '/358-security-fence/' ? 'is-active' : ''}>
-            <strong>358 Security Fence Overview</strong>
-            <span>Specs, CAD drawings &amp; BOM calculator</span>
-          </a>
-          <a href="/358-fence-variants/" class={canonicalPath === '/358-fence-variants/' ? 'is-active' : ''}>
-            <strong>Mesh Variants (3510 / 358 / 356 / 3D)</strong>
-            <span>Wire gauges, apertures &amp; double-skin</span>
-          </a>
-          <a href="/358-fence-posts-fixings-gates/" class={canonicalPath === '/358-fence-posts-fixings-gates/' ? 'is-active' : ''}>
-            <strong>Posts, Fixings &amp; Security Gates</strong>
-            <span>SHS/RHS posts, clamp bars &amp; swing/sliding gates</span>
-          </a>
-          <a href="/358-fence-applications/" class={canonicalPath === '/358-fence-applications/' ? 'is-active' : ''}>
-            <strong>Applications &amp; Specifications</strong>
-            <span>Data centers, airports, prisons &amp; coastal sites</span>
-          </a>
-          <a href="/358-3d-configurator/" class={canonicalPath === '/358-3d-configurator/' ? 'is-active' : ''}>
-            <strong>3D Fence Configurator</strong>
-            <span>Interactive height, RAL color &amp; topping preview</span>
-          </a>
-        </div>
-      </div>
 
       <div class="nav-dropdown">
         <button type="button" class={`nav-link nav-drop-trigger${isProductsActive ? ' is-active' : ''}`}>
