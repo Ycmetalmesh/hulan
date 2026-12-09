@@ -1,0 +1,611 @@
+---
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import Download from '@lucide/astro/icons/download';
+import CheckCircle2 from '@lucide/astro/icons/circle-check';
+import MessageCircle from '@lucide/astro/icons/message-circle';
+import ShieldCheck from '@lucide/astro/icons/shield-check';
+import { SITE } from '../../data/site';
+import {
+  ANCHOR_NAV_3D,
+  COMPLIANCE_BADGES_3D,
+  FENCE3D_SEO,
+  HERO_GALLERY_3D,
+  HERO_QUICK_METRICS,
+  TRUST_KPIS_3D,
+} from '../../data/fence3d';
+
+const wa3dUrl = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
+  'Hello YueChu Fence, I have a BOQ / inquiry for 3D Welded Wire Mesh Fence panels. Please advise factory bulk pricing.'
+)}`;
+const firstSlide = HERO_GALLERY_3D[0];
+---
+
+<!-- Breadcrumb Bar -->
+<div class="bc-bar-3d">
+  <div class="container">
+    <nav class="bc-nav-3d" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/#products">Products</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">3D Welded Wire Mesh Fence</span>
+    </nav>
+  </div>
+</div>
+
+<!-- SECTION 1: Hero Banner (Above the Fold) -->
+<section class="hero hero-3d">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="container hero-3d-grid">
+    <div class="hero-3d-copy">
+      <span class="badge badge-dark">{FENCE3D_SEO.eyebrow}</span>
+      <h1>{FENCE3D_SEO.h1}</h1>
+      <p class="hero-sub">
+        A <strong>3D welded wire mesh fence</strong>—also known globally as a <strong>3D curved fence</strong> or
+        <strong>V-mesh security fencing</strong>—is a rigid welded steel panel reinforced with 2 to 4 cold-formed
+        horizontal V-bends for high stiffness without heavy framing. Supplied factory-direct in metric (0.63–2.43 m)
+        and US imperial (4–8 ft, 6 GA) specs for wholesalers, EPC contractors, and OEM brands.
+      </p>
+
+      <ul class="hero-bullets-3d">
+        <li>
+          <CheckCircle2 size={17} />
+          <span>Verified raw/coated wire options (3.0/4.0 mm, 4.0/5.0 mm, 6/6 GA) at ±0.05 mm tolerance &amp; ≥100 µm UV-stabilized powder or PVC coating</span>
+        </li>
+        <li>
+          <CheckCircle2 size={17} />
+          <span>Compliant with ASTM F2453/F2453M, ISO 1461 &amp; EN 10223-7 (Nylofor 3D &amp; Prism 3D compatible dimensions)</span>
+        </li>
+        <li>
+          <CheckCircle2 size={17} />
+          <span>Complete modular system: 3D Panels, Peach/Square/Rectangular/Round Posts, Anti-Theft Clips &amp; Matching Gates</span>
+        </li>
+        <li>
+          <CheckCircle2 size={17} />
+          <span>Export-ready steel pallets optimized for 20GP &amp; 40HQ container loading — MOQ 100 Panels / 1×20GP OEM</span>
+        </li>
+      </ul>
+
+      <div class="hero-ctas">
+        <a href="#rfq-3d" class="btn btn-primary">
+          <span>Request a Factory Bulk Quote</span>
+          <ArrowRight size={16} />
+        </a>
+        <button type="button" class="btn btn-outline-light" data-open-catalog>
+          <Download size={16} />
+          <span>Download Technical Spec &amp; CAD (PDF)</span>
+        </button>
+      </div>
+
+      <a href={wa3dUrl} target="_blank" rel="noopener noreferrer" class="wa-micro-link">
+        <MessageCircle size={16} />
+        <span>Have a BOQ or project drawing? Send directly on WhatsApp →</span>
+      </a>
+    </div>
+
+    <!-- Right Column: 5-Image Interactive Gallery + 4-Metric Quick Spec Card -->
+    <div class="hero-3d-visual">
+      <div class="gallery-card-3d">
+        <div class="gallery-head-3d">
+          <span class="badge" id="g3d-badge">{firstSlide.badge}</span>
+          <a href="#specs-table" class="gallery-spec-link">Full Spec Table ↓</a>
+        </div>
+
+        <div class="gallery-stage-3d">
+          <img
+            id="g3d-main-img"
+            src={firstSlide.src}
+            alt={firstSlide.alt}
+            width={firstSlide.width}
+            height={firstSlide.height}
+            fetchpriority="high"
+            class="gallery-img-3d"
+          />
+        </div>
+        <p class="gallery-caption-3d" id="g3d-caption">{firstSlide.caption}</p>
+
+        <div class="thumb-strip-3d" role="tablist" aria-label="3D Welded Wire Mesh Fence Gallery">
+          {HERO_GALLERY_3D.map((slide, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              tabindex={idx === 0 ? '0' : '-1'}
+              class={`thumb-btn-3d${idx === 0 ? ' active' : ''}`}
+              data-src={slide.src}
+              data-alt={slide.alt}
+              data-badge={slide.badge}
+              data-caption={slide.caption}
+              data-w={slide.width}
+              data-h={slide.height}
+            >
+              <strong>{slide.num}</strong>
+              <span>{slide.label}</span>
+            </button>
+          ))}
+        </div>
+
+        <!-- Compact 4-Metric Quick Spec Card -->
+        <div class="quick-metrics-3d" aria-label="Key 3D Fence Specifications">
+          {HERO_QUICK_METRICS.map((m) => (
+            <div class="qm-item">
+              <small>{m.label}</small>
+              <strong>{m.value}</strong>
+              <span>{m.sub}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- In-Page Quick Anchor Navigation -->
+<nav class="anchor-nav-3d" aria-label="3D Fence Page Sections">
+  <div class="container anchor-nav-inner">
+    {ANCHOR_NAV_3D.map((item) => (
+      <a href={item.href} class={`anchor-pill${item.isCta ? ' anchor-pill-cta' : ''}`}>
+        {item.label}
+      </a>
+    ))}
+  </div>
+</nav>
+
+<!-- SECTION 2: Trust Bar, Standards & Factory KPIs -->
+<section class="trust-bar-3d" aria-label="Factory Capacity and Certifications">
+  <div class="container">
+    <div class="kpi-grid-3d">
+      {TRUST_KPIS_3D.map((kpi) => (
+        <div class="kpi-box-3d">
+          <strong>{kpi.value}</strong>
+          <span>{kpi.label}</span>
+        </div>
+      ))}
+    </div>
+    <div class="compliance-strip-3d">
+      <span class="compliance-label">
+        <ShieldCheck size={16} />
+        <span>Verified Standards &amp; Inspection:</span>
+      </span>
+      <div class="compliance-badges-wrap">
+        {COMPLIANCE_BADGES_3D.map((b) => (
+          <span class="compliance-chip">{b}</span>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    const img = document.getElementById('g3d-main-img');
+    const badge = document.getElementById('g3d-badge');
+    const caption = document.getElementById('g3d-caption');
+    const tabs = Array.from(document.querySelectorAll('.thumb-btn-3d'));
+
+    function activate(btn, shouldFocus) {
+      tabs.forEach((b) => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+        b.setAttribute('tabindex', '-1');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      btn.setAttribute('tabindex', '0');
+      if (shouldFocus) btn.focus();
+
+      if (img) {
+        img.src = btn.getAttribute('data-src') || '';
+        img.alt = btn.getAttribute('data-alt') || '';
+        const w = btn.getAttribute('data-w');
+        const h = btn.getAttribute('data-h');
+        if (w) img.setAttribute('width', w);
+        if (h) img.setAttribute('height', h);
+      }
+      if (badge) badge.textContent = btn.getAttribute('data-badge') || '';
+      if (caption) caption.textContent = btn.getAttribute('data-caption') || '';
+    }
+
+    tabs.forEach((btn, idx) => {
+      btn.addEventListener('click', () => activate(btn, false));
+      btn.addEventListener('keydown', (e) => {
+        let next = -1;
+        if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = tabs.length - 1;
+        if (next >= 0) {
+          e.preventDefault();
+          activate(tabs[next], true);
+        }
+      });
+    });
+  })();
+</script>
+
+<style>
+  .bc-bar-3d {
+    background: var(--bg-light);
+    border-bottom: 1px solid var(--border-light);
+    padding-block: 10px;
+  }
+
+  .bc-nav-3d {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .bc-nav-3d a:hover {
+    color: var(--brand-blue-500);
+  }
+
+  .bc-nav-3d [aria-current='page'] {
+    color: var(--brand-navy-900);
+    font-weight: 600;
+  }
+
+  .hero-3d {
+    position: relative;
+    padding-block: 44px 52px;
+    overflow: hidden;
+  }
+
+  .hero-3d-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 36px;
+    align-items: start;
+  }
+
+  .hero-3d-copy {
+    min-width: 0;
+  }
+
+  .hero-3d h1 {
+    font-size: clamp(1.8rem, 3.1vw, 2.65rem);
+    font-weight: 800;
+    margin: 14px 0 16px;
+    color: var(--brand-navy-900);
+    letter-spacing: -0.02em;
+  }
+
+  .hero-3d .hero-sub {
+    font-size: 0.98rem;
+    line-height: 1.65;
+    margin: 0 0 18px;
+  }
+
+  .hero-bullets-3d {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+  }
+
+  .hero-bullets-3d li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    line-height: 1.5;
+  }
+
+  .hero-bullets-3d svg {
+    color: var(--brand-blue-500);
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .wa-micro-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #15803d;
+    transition: color 0.15s ease;
+  }
+
+  .wa-micro-link:hover {
+    color: #166534;
+    text-decoration: underline;
+  }
+
+  /* Right Gallery Card */
+  .hero-3d-visual {
+    min-width: 0;
+  }
+
+  .gallery-card-3d {
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .gallery-head-3d {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .gallery-spec-link {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--brand-blue-500);
+  }
+
+  .gallery-spec-link:hover {
+    text-decoration: underline;
+  }
+
+  .gallery-stage-3d {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--bg-light);
+    border: 1px solid var(--border-light);
+  }
+
+  .gallery-img-3d {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .gallery-caption-3d {
+    margin: 8px 0 12px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  .thumb-strip-3d {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .thumb-btn-3d {
+    background: var(--bg-light);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    padding: 7px 6px;
+    text-align: center;
+    cursor: pointer;
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .thumb-btn-3d strong {
+    font-size: 0.72rem;
+    color: var(--brand-blue-500);
+  }
+
+  .thumb-btn-3d span {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--brand-navy-900);
+    line-height: 1.2;
+  }
+
+  .thumb-btn-3d:hover,
+  .thumb-btn-3d.active {
+    background: var(--brand-blue-50);
+    border-color: var(--brand-blue-500);
+  }
+
+  .quick-metrics-3d {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-light);
+  }
+
+  .qm-item {
+    background: var(--bg-light);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    padding: 9px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .qm-item small {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+  }
+
+  .qm-item strong {
+    font-size: 0.88rem;
+    color: var(--brand-navy-900);
+    font-family: var(--font-display);
+  }
+
+  .qm-item span {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    line-height: 1.3;
+  }
+
+  /* Anchor Nav */
+  .anchor-nav-3d {
+    position: sticky;
+    top: var(--header-height);
+    z-index: 60;
+    background: #ffffff;
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+    box-shadow: 0 4px 14px rgba(7, 31, 61, 0.05);
+  }
+
+  .anchor-nav-inner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-block: 10px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .anchor-pill {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--brand-navy-900);
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border-light);
+    background: var(--bg-light);
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+
+  .anchor-pill:hover {
+    border-color: var(--brand-blue-500);
+    color: var(--brand-blue-500);
+    background: var(--brand-blue-50);
+  }
+
+  .anchor-pill-cta {
+    margin-inline-start: auto;
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+
+  .anchor-pill-cta:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: #ffffff;
+  }
+
+  /* Trust Bar */
+  .trust-bar-3d {
+    background: var(--brand-navy-900);
+    color: #ffffff;
+    padding-block: 26px;
+  }
+
+  .kpi-grid-3d {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .kpi-box-3d {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-top: 3px solid var(--accent);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+  }
+
+  .kpi-box-3d strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    color: #ffffff;
+    margin-bottom: 4px;
+    line-height: 1.2;
+  }
+
+  .kpi-box-3d span {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--text-on-dark-muted);
+    line-height: 1.35;
+  }
+
+  .compliance-strip-3d {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .compliance-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .compliance-badges-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .compliance-chip {
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #f1f5f9;
+  }
+
+  @media (max-width: 1024px) {
+    .hero-3d-grid {
+      grid-template-columns: 1fr;
+    }
+    .kpi-grid-3d {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hero-3d {
+      padding-block: 28px 36px;
+    }
+    .thumb-strip-3d {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .quick-metrics-3d,
+    .kpi-grid-3d {
+      grid-template-columns: 1fr;
+    }
+    .hero-ctas .btn {
+      width: 100%;
+      white-space: normal;
+      text-align: center;
+    }
+  }
+</style>

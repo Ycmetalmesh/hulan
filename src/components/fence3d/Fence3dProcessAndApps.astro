@@ -1,0 +1,563 @@
+---
+import ShieldCheck from '@lucide/astro/icons/shield-check';
+import CheckCircle2 from '@lucide/astro/icons/circle-check';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import {
+  APPLICATIONS_3D,
+  MANUFACTURING_STAGES_3D,
+  OEM_OPTIONS_3D,
+  OEM_WORKFLOW_3D,
+  QC_CHECKPOINTS_3D,
+  QC_PROOF_MEDIA_3D,
+  TABLE_C_COMPARISON,
+  WHY_PARTNER_3D,
+} from '../../data/fence3d';
+---
+
+<!-- SECTION 5: OEM / ODM Customization & Engineering Capabilities -->
+<section class="section" id="oem-customization">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">OEM 3D Wire Mesh Fence &amp; Custom Engineering</span>
+      <h2 class="section-title">OEM &amp; Custom 3D Fence Manufacturing for Global Projects</h2>
+      <p class="section-subtitle">
+        From standard distributor stock to tender-specific highway and municipal specifications, our engineering team
+        customizes every detail of your <strong>custom 3D fence</strong> order.
+      </p>
+    </div>
+
+    <div class="oem-split-3d">
+      <div class="oem-tiles-grid">
+        {OEM_OPTIONS_3D.map((item) => (
+          <div class="oem-tile">
+            <span class="oem-num">{item.num}</span>
+            <h3>{item.title}</h3>
+            <p>{item.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <aside class="oem-workflow-box">
+        <span class="badge">4-STEP OEM ORDER WORKFLOW</span>
+        <h3>From BOQ Drawing to Container Dispatch</h3>
+        <ol class="workflow-list-3d">
+          {OEM_WORKFLOW_3D.map((w) => (
+            <li>
+              <span class="wf-step">{w.step}</span>
+              <div>
+                <strong>{w.title}</strong>
+                <p>{w.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <a href="#rfq-3d" class="btn btn-primary btn-block">
+          <span>Start Custom OEM Inquiry</span>
+          <ArrowRight size={15} />
+        </a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: Factory Strength, 6-Stage Manufacturing & Quality Control -->
+<section class="section section-dark" id="factory-qc">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Direct 3D Welded Wire Mesh Fence Manufacturer &amp; 3D Fence Supplier · Anping, China</span>
+      <h2 class="section-title">6-Stage Automated Production &amp; Strict Pre-Shipment Quality Control</h2>
+      <p class="section-subtitle">
+        Every production batch undergoes wire gauge micrometer verification, weld shear checking across V-bend stress
+        zones, coating thickness measurement, and export steel pallet loading inspection.
+      </p>
+    </div>
+
+    <!-- 6-Stage Timeline -->
+    <div class="stages-grid-3d">
+      {MANUFACTURING_STAGES_3D.map((st) => (
+        <div class="stage-card-3d">
+          <span class="stage-num">{st.num}</span>
+          <h3>{st.title}</h3>
+          <p>{st.desc}</p>
+        </div>
+      ))}
+    </div>
+
+    <!-- 4 Quantified QC Checkpoints -->
+    <div class="qc-points-grid">
+      {QC_CHECKPOINTS_3D.map((cp) => (
+        <div class="qc-point-card">
+          <div class="qc-point-head">
+            <ShieldCheck size={18} />
+            <h3>{cp.title}</h3>
+          </div>
+          <p>{cp.desc}</p>
+        </div>
+      ))}
+    </div>
+
+    <!-- 4-Photo Real QC & Packing Proof Strip -->
+    <div class="qc-gallery-3d">
+      {QC_PROOF_MEDIA_3D.map((item) => (
+        <figure class="qc-figure-3d">
+          <div class="qc-img-wrap">
+            <img
+              src={item.src}
+              alt={item.alt}
+              width={item.width}
+              height={item.height}
+              loading="lazy"
+            />
+          </div>
+          <figcaption>
+            <strong>{item.label}</strong>
+            <span>{item.caption}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 7: Applications & Industries Served -->
+<section class="section" id="applications-3d">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Commercial, Industrial &amp; Municipal Projects</span>
+      <h2 class="section-title">Where Our 3D Welded Wire Mesh Fencing Performs Best</h2>
+      <p class="section-subtitle">
+        Match panel height, wire gauge, and post mounting style to your project risk level—from residential boundaries
+        and schools to heavy-duty <strong>3D security fence</strong> installations for industrial parks and highway
+        corridors.
+      </p>
+    </div>
+
+    <div class="apps-grid-3d">
+      {APPLICATIONS_3D.map((app) => (
+        <article class="card app-card-3d">
+          <div class="app-img-wrap">
+            <img
+              src={app.img}
+              alt={app.alt}
+              width={app.width}
+              height={app.height}
+              loading="lazy"
+            />
+          </div>
+          <div class="app-body-3d">
+            <h3>{app.title}</h3>
+            <p class="app-spec-tag">
+              <CheckCircle2 size={14} />
+              <span>{app.spec}</span>
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 8: 3D Curved vs. 2D Twin Wire vs. Flat Welded Mesh & Why Partner With Us -->
+<section class="section section-muted" id="comparison-3d-2d">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Engineering &amp; Budget Comparison</span>
+      <h2 class="section-title">3D Curved vs. 2D Twin Wire vs. Flat Welded Mesh: Which Fits Your Project?</h2>
+      <p class="section-subtitle">
+        Flat single-wire panels sag and oil-can under wind loads, while 2D twin-wire panels add significant steel
+        weight and freight cost. <strong>3D weld mesh fencing</strong> delivers the ideal rigidity-to-cost ratio for
+        medium-to-high security perimeters.
+      </p>
+    </div>
+
+    <div class="table-wrap" style="margin-bottom: 30px;">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>3D Curved Welded Mesh Fence</th>
+            <th>2D Twin Wire Fence (656 / 868)</th>
+            <th>Flat Single-Wire Welded Mesh</th>
+          </tr>
+        </thead>
+        <tbody>
+          {TABLE_C_COMPARISON.map((row) => (
+            <tr>
+              <td><strong>{row.feature}</strong></td>
+              <td><strong>{row.d3}</strong></td>
+              <td>{row.d2}</td>
+              <td>{row.flat}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="why-partner-grid">
+      {WHY_PARTNER_3D.map((item) => (
+        <div class="why-partner-card">
+          <span class="wp-num">{item.num}</span>
+          <h3>{item.title}</h3>
+          <p>{item.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Section 5: OEM */
+  .oem-split-3d {
+    display: grid;
+    grid-template-columns: 1.45fr 0.85fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .oem-tiles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .oem-tile {
+    background: var(--bg-light);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 18px;
+  }
+
+  .oem-num {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--brand-blue-500);
+    background: var(--brand-blue-100);
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+
+  .oem-tile h3 {
+    font-size: 0.98rem;
+    color: var(--brand-navy-900);
+    margin: 0 0 6px;
+  }
+
+  .oem-tile p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  .oem-workflow-box {
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-top: 4px solid var(--brand-blue-500);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .oem-workflow-box h3 {
+    font-size: 1.1rem;
+    color: var(--brand-navy-900);
+    margin: 10px 0 16px;
+  }
+
+  .workflow-list-3d {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .workflow-list-3d li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .wf-step {
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    background: var(--brand-navy-900);
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .workflow-list-3d strong {
+    display: block;
+    font-size: 0.92rem;
+    color: var(--brand-navy-900);
+    margin-bottom: 2px;
+  }
+
+  .workflow-list-3d p {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  /* Section 6: Factory & QC */
+  .stages-grid-3d {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 26px;
+  }
+
+  .stage-card-3d {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-top: 3px solid var(--accent);
+    border-radius: var(--radius-sm);
+    padding: 15px 13px;
+  }
+
+  .stage-num {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .stage-card-3d h3 {
+    font-size: 0.88rem;
+    color: #ffffff;
+    margin: 0 0 6px;
+    line-height: 1.3;
+  }
+
+  .stage-card-3d p {
+    margin: 0;
+    font-size: 0.78rem;
+    color: var(--text-on-dark-muted);
+    line-height: 1.45;
+  }
+
+  .qc-points-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 26px;
+  }
+
+  .qc-point-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--radius-md);
+    padding: 16px;
+  }
+
+  .qc-point-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .qc-point-head h3 {
+    margin: 0;
+    font-size: 0.92rem;
+    color: #ffffff;
+  }
+
+  .qc-point-card p {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--text-on-dark-muted);
+    line-height: 1.5;
+  }
+
+  .qc-gallery-3d {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .qc-figure-3d {
+    margin: 0;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .qc-img-wrap {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--brand-navy-950);
+  }
+
+  .qc-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .qc-figure-3d figcaption {
+    padding: 12px 14px;
+  }
+
+  .qc-figure-3d figcaption strong {
+    display: block;
+    font-size: 0.84rem;
+    color: #ffffff;
+    margin-bottom: 4px;
+  }
+
+  .qc-figure-3d figcaption span {
+    display: block;
+    font-size: 0.76rem;
+    color: var(--text-on-dark-muted);
+    line-height: 1.4;
+  }
+
+  /* Section 7: Applications */
+  .apps-grid-3d {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .app-card-3d {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .app-img-wrap {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--bg-light);
+  }
+
+  .app-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .app-body-3d {
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .app-body-3d h3 {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--brand-navy-900);
+  }
+
+  .app-spec-tag {
+    margin: 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    font-size: 0.82rem;
+    color: var(--brand-navy-700);
+    background: var(--brand-blue-50);
+    border: 1px solid var(--brand-blue-100);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    line-height: 1.4;
+  }
+
+  .app-spec-tag svg {
+    color: var(--brand-blue-500);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* Section 8: Why Partner */
+  #comparison-3d-2d {
+    scroll-margin-top: 136px;
+  }
+
+  .why-partner-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .why-partner-card {
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-top: 3px solid var(--accent);
+    border-radius: var(--radius-md);
+    padding: 18px;
+  }
+
+  .wp-num {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .why-partner-card h3 {
+    font-size: 0.96rem;
+    color: var(--brand-navy-900);
+    margin: 0 0 6px;
+  }
+
+  .why-partner-card p {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  @media (max-width: 1120px) {
+    .oem-split-3d {
+      grid-template-columns: 1fr;
+    }
+    .stages-grid-3d {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .qc-points-grid,
+    .qc-gallery-3d,
+    .why-partner-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 820px) {
+    .apps-grid-3d {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .oem-tiles-grid,
+    .stages-grid-3d,
+    .qc-points-grid,
+    .qc-gallery-3d,
+    .apps-grid-3d,
+    .why-partner-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

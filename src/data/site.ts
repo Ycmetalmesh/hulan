@@ -27,7 +27,7 @@ export const NAV_CATEGORIES = [
   {
     key: 'welded',
     items: [
-      { slug: '3d-curved-welded-mesh-fence', labelEn: '3D Curved Welded Mesh Fence', labelAr: 'سياج شبكي منحني ثلاثي الأبعاد 3D', labelEs: 'Malla Plegada 3D' },
+      { slug: '3d-welded-wire-mesh-fence', labelEn: '3D Welded Wire Mesh Fence', labelAr: 'سياج شبكي منحني ثلاثي الأبعاد 3D', labelEs: 'Malla Plegada 3D' },
     ],
   },
   {

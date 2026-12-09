@@ -275,18 +275,18 @@ export const PRODUCTS: ProductItem[] = [
     },
   },
   {
-    slug: '3d-curved-welded-mesh-fence',
+    slug: '3d-welded-wire-mesh-fence',
     categoryKey: 'welded',
     priority: 2,
     hsCode: '7314.20 / 7314.39',
     moq: '100 Panels',
     leadTime: '12–18 Days',
-    standardRef: 'EN 10223-7',
+    standardRef: 'ASTM F2453 / ISO 1461 / EN 10223-7',
     diagramType: '3d',
     locales: {
       en: {
-        name: '3D Curved Welded Wire Mesh Fence (V-Bend)',
-        shortName: '3D Curved Mesh Fence',
+        name: '3D Welded Wire Mesh Fence (3D Curved V-Mesh Panels)',
+        shortName: '3D Welded Wire Mesh Fence',
         categoryLabel: 'Welded Mesh Fence',
         tagline: 'Rigid V-bend reinforced welded mesh panels with Peach, Square, or Round posts for industrial parks, schools, and highways.',
         seoTitle: '3D Curved Welded Wire Mesh Fence Factory Supplier | YueChu Fence',

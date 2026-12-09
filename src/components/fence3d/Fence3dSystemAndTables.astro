@@ -1,0 +1,503 @@
+---
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import FileSpreadsheet from '@lucide/astro/icons/file-spreadsheet';
+import CheckCircle2 from '@lucide/astro/icons/circle-check';
+import {
+  SYSTEM_LINEUP_CARDS,
+  TABLE_A1_PANELS,
+  TABLE_A2_IMPERIAL,
+  TABLE_B_POSTS,
+  TABLE_D_FINISHES,
+  TABLE_E_COMMERCIAL,
+} from '../../data/fence3d';
+---
+
+<!-- SECTION 3: Core Product Lineup & Complete Fence System -->
+<section class="section" id="system-lineup">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Complete Modular Perimeter Supply</span>
+      <h2 class="section-title">Complete 3D Curved Wire Mesh Fence Systems</h2>
+      <p class="section-subtitle">
+        Source every matched component from one production line to eliminate on-site fitting mismatches and simplify
+        20GP / 40HQ container consolidation.
+      </p>
+    </div>
+
+    <div class="lineup-grid-3d">
+      {SYSTEM_LINEUP_CARDS.map((card) => (
+        <article class="card lineup-card-3d">
+          <div class="lineup-thumb">
+            <img
+              src={card.img}
+              alt={card.alt}
+              width={card.width}
+              height={card.height}
+              loading="lazy"
+              style={card.imgPos ? `object-position:${card.imgPos}` : undefined}
+            />
+            <span class="lineup-tag">{card.tag}</span>
+          </div>
+          <div class="lineup-body">
+            <h3>{card.title}</h3>
+            <ul>
+              {card.bullets.map((b) => (
+                <li>
+                  <CheckCircle2 size={15} />
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+            <div class="lineup-actions">
+              <a href={card.primaryHref} class="btn btn-primary btn-sm">
+                <span>{card.primaryLabel}</span>
+                <ArrowRight size={14} />
+              </a>
+              <a href={card.secondaryHref} class="btn btn-outline-dark btn-sm">{card.secondaryLabel}</a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: Technical Specifications, Post Matrix, Surface Finishes & Commercial Terms -->
+<section class="section section-muted" id="specs-table">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Metric &amp; US Imperial Dual-Unit Engineering Data</span>
+      <h2 class="section-title">3D Welded Wire Mesh Fence Specifications (Metric &amp; Imperial)</h2>
+      <p class="section-subtitle">
+        All <strong>3D welded wire fence panels</strong> are manufactured with automated resistance welding and
+        cold-formed V-curves. Specify metric (mm/m) or imperial (GA/in/ft) dimensions below—compatible with European
+        Nylofor 3D and US Prism 3D project requirements.
+      </p>
+    </div>
+
+    <!-- Table A-1 -->
+    <div class="spec-block-3d">
+      <div class="spec-block-head">
+        <h3>Table A-1: 3D Welded Wire Mesh Panel Specifications (Global Metric &amp; Imperial)</h3>
+        <span class="badge">12 STANDARD HEIGHT MODELS · 630 MM – 2,430 MM</span>
+      </div>
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Model / Code</th>
+              <th>Panel Height (Metric / Imperial)</th>
+              <th>Standard Width (Metric / Imperial)</th>
+              <th>Mesh Aperture (Metric / Imperial)</th>
+              <th>Common Wire Diameter (Raw / Coated)</th>
+              <th>V-Bends Qty</th>
+              <th>Recommended Clips / Post</th>
+            </tr>
+          </thead>
+          <tbody>
+            {TABLE_A1_PANELS.map((row) => (
+              <tr>
+                <td><strong><code>{row.code}</code></strong></td>
+                <td>{row.height}</td>
+                <td>{row.width}</td>
+                <td>{row.aperture}</td>
+                <td>{row.wire}</td>
+                <td>{row.bends}</td>
+                <td>{row.clips}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note-3d">
+        <strong>Engineering &amp; Tolerance Note:</strong> Wire diameter range <code>2.0–6.5 mm</code> available on custom
+        orders (standard tolerance <code>±0.05 mm</code>; raw steel wire diameter and finished coated diameter specified
+        separately per <strong>ASTM F2453/F2453M</strong>). Additional mesh options include <code>75×150 mm (3"×6")</code>
+        and vertical wire spacing <code>50 / 55 / 60 / 75 / 80 mm</code>. Custom panel heights up to <code>3,000 mm</code>.
+      </p>
+
+      <!-- Inline Lead Capture Bar beneath Table A-1 -->
+      <div class="inline-capture-bar">
+        <div class="icb-copy">
+          <FileSpreadsheet size={22} class="icb-icon" />
+          <div>
+            <strong>Email Me the Complete 3D Fence Spec Sheet &amp; Bulk Pricelist</strong>
+            <small>Receive dual-unit CAD drawings, 20GP/40HQ loading breakdowns, and wholesale factory 3D fence price tiers.</small>
+          </div>
+        </div>
+        <form class="icb-form" id="inline-spec-bar-form">
+          <label for="icb-email" class="sr-only">Work Email</label>
+          <input
+            id="icb-email"
+            type="email"
+            required
+            placeholder="Enter your work email..."
+          />
+          <button type="submit" class="btn btn-primary btn-sm">
+            <span>Get Spec &amp; Pricelist</span>
+            <ArrowRight size={14} />
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Table A-2: North American Prism 3-D Quick-Order Matrix -->
+    <div class="spec-block-3d">
+      <div class="spec-block-head">
+        <h3>Table A-2: North American Imperial Quick-Order Matrix (Prism 3-D Compatible)</h3>
+        <span class="badge">US IMPERIAL · 6 GA / 8 FT WIDTH</span>
+      </div>
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Panel Height (ft.)</th>
+              <th>Panel Width (ft.)</th>
+              <th>Mesh Openings (in.)</th>
+              <th>Wire Gauge</th>
+              <th>Number of V-Bends</th>
+              <th>Recommended Brackets / Post</th>
+            </tr>
+          </thead>
+          <tbody>
+            {TABLE_A2_IMPERIAL.map((row) => (
+              <tr>
+                <td><strong>{row.height}</strong></td>
+                <td>{row.width}</td>
+                <td>{row.opening}</td>
+                <td>{row.gauge}</td>
+                <td>{row.bends}</td>
+                <td>{row.brackets}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Table B: Compatible Post Systems & Fixing Hardware Matrix -->
+    <div class="spec-block-3d" id="post-systems">
+      <div class="spec-block-head">
+        <h3>Table B: Compatible Post Systems &amp; Fixing Hardware Matrix</h3>
+        <span class="badge">PEACH · SQUARE · RECTANGULAR · ROUND</span>
+      </div>
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Post Profile</th>
+              <th>Cross-Section Sizes (mm)</th>
+              <th>Wall Thickness</th>
+              <th>Post Cap &amp; Mounting</th>
+              <th>Fixing System</th>
+              <th>Best-Fit Application</th>
+            </tr>
+          </thead>
+          <tbody>
+            {TABLE_B_POSTS.map((row) => (
+              <tr>
+                <td><strong>{row.profile}</strong></td>
+                <td>{row.sizes}</td>
+                <td>{row.wall}</td>
+                <td>{row.mounting}</td>
+                <td>{row.fixing}</td>
+                <td>{row.bestFor}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Table D: Anti-Corrosion Surface Treatment & Environment Selection Matrix -->
+    <div class="spec-block-3d" id="surface-finishes">
+      <div class="spec-block-head">
+        <h3>Table D: Anti-Corrosion Surface Treatment &amp; Environment Selection Matrix</h3>
+        <span class="badge">ISO 1461 · EN 13438 · EN 10245-2</span>
+      </div>
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Finish System</th>
+              <th>Zinc Coating Weight</th>
+              <th>Top Coating Thickness</th>
+              <th>Compliance Standard</th>
+              <th>Recommended Environment</th>
+              <th>Expected Service Life</th>
+            </tr>
+          </thead>
+          <tbody>
+            {TABLE_D_FINISHES.map((row) => (
+              <tr>
+                <td><strong>{row.system}</strong></td>
+                <td>{row.zinc}</td>
+                <td>{row.topcoat}</td>
+                <td>{row.standard}</td>
+                <td>{row.env}</td>
+                <td>{row.life}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Table E: B2B Commercial Terms, Packaging & Container Loading Reference -->
+    <div class="spec-block-3d" id="packing-loading">
+      <div class="spec-block-head">
+        <h3>Table E: B2B Commercial Terms, Packaging &amp; Container Loading Reference</h3>
+        <span class="badge">WHOLESALE 20GP / 40HQ BULK SUPPLY</span>
+      </div>
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Commercial Term</th>
+              <th>Standard Stock Spec Order</th>
+              <th>Custom OEM / Project Order</th>
+              <th>Notes for Importers &amp; Contractors</th>
+            </tr>
+          </thead>
+          <tbody>
+            {TABLE_E_COMMERCIAL.map((row) => (
+              <tr>
+                <td><strong>{row.term}</strong></td>
+                <td>{row.standard}</td>
+                <td>{row.custom}</td>
+                <td>{row.notes}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    const barForm = document.getElementById('inline-spec-bar-form');
+    if (!barForm) return;
+    barForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const emailInput = document.getElementById('icb-email');
+      const emailVal = emailInput ? emailInput.value.trim() : '';
+      const rfqEmail = document.getElementById('f3d-email');
+      const rfqNotes = document.getElementById('f3d-notes');
+      const rfqSection = document.getElementById('rfq-3d');
+      const rfqBanner = document.getElementById('rfq-3d-prefill-banner');
+      if (rfqEmail && emailVal) rfqEmail.value = emailVal;
+      if (rfqNotes && !rfqNotes.value.trim()) {
+        rfqNotes.value =
+          'Please send the complete 3D Welded Wire Mesh Fence technical spec sheet (metric & imperial), CAD drawings, and 20GP/40HQ bulk factory pricelist.';
+      }
+      if (rfqBanner) rfqBanner.hidden = false;
+      if (rfqSection) rfqSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  })();
+</script>
+
+<style>
+  .lineup-grid-3d {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .lineup-card-3d {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .lineup-thumb {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    background: var(--bg-light);
+    overflow: hidden;
+  }
+
+  .lineup-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .lineup-tag {
+    position: absolute;
+    top: 10px;
+    inset-inline-start: 10px;
+    background: rgba(11, 42, 80, 0.9);
+    color: #ffffff;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 4px 8px;
+    border-radius: 4px;
+  }
+
+  .lineup-body {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .lineup-body h3 {
+    font-size: 1.02rem;
+    color: var(--brand-navy-900);
+    margin: 0 0 12px;
+  }
+
+  .lineup-body ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    flex: 1;
+  }
+
+  .lineup-body li {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    line-height: 1.45;
+  }
+
+  .lineup-body li svg {
+    color: var(--brand-blue-500);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .lineup-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .spec-block-3d {
+    margin-bottom: 36px;
+    scroll-margin-top: 136px;
+  }
+
+  .spec-block-3d:last-child {
+    margin-bottom: 0;
+  }
+
+  .spec-block-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .spec-block-head h3 {
+    margin: 0;
+    font-size: 1.12rem;
+    color: var(--brand-navy-900);
+  }
+
+  .table-note-3d {
+    margin: 12px 0 0;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .inline-capture-bar {
+    margin-top: 18px;
+    background: var(--brand-navy-900);
+    color: #ffffff;
+    border-radius: var(--radius-md);
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .icb-copy {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 600px;
+  }
+
+  .icb-icon {
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .icb-copy strong {
+    display: block;
+    font-size: 0.98rem;
+    color: #ffffff;
+  }
+
+  .icb-copy small {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-on-dark-muted);
+    margin-top: 2px;
+  }
+
+  .icb-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 260px;
+    max-width: 440px;
+  }
+
+  .icb-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: #ffffff;
+    color: var(--text-dark);
+    font-size: 0.88rem;
+    font-family: inherit;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+
+  @media (max-width: 1120px) {
+    .lineup-grid-3d {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .lineup-grid-3d {
+      grid-template-columns: 1fr;
+    }
+    .icb-form {
+      flex-direction: column;
+      align-items: stretch;
+      min-width: 0;
+      width: 100%;
+    }
+  }
+</style>

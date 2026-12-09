@@ -3,8 +3,10 @@ import ProductPage from '../../components/ProductPage.astro';
 import { PRODUCTS } from '../../data/products';
 
 export function getStaticPaths() {
-  // 358-anti-climb-fence is served at the dedicated flagship pillar route /358-security-fence/ (with 301 redirect)
-  return PRODUCTS.filter((p) => p.slug !== '358-anti-climb-fence').map((product) => ({
+  // Dedicated flagship pillar pages live at /358-security-fence/ and /products/3d-welded-wire-mesh-fence/
+  return PRODUCTS.filter(
+    (p) => p.slug !== '358-anti-climb-fence' && p.slug !== '3d-welded-wire-mesh-fence'
+  ).map((product) => ({
     params: { slug: product.slug },
     props: { product },
   }));

@@ -1,0 +1,685 @@
+---
+import ChevronDown from '@lucide/astro/icons/chevron-down';
+import CheckCircle2 from '@lucide/astro/icons/circle-check';
+import Send from '@lucide/astro/icons/send';
+import MessageCircle from '@lucide/astro/icons/message-circle';
+import Paperclip from '@lucide/astro/icons/paperclip';
+import Mail from '@lucide/astro/icons/mail';
+import Phone from '@lucide/astro/icons/phone';
+import MapPin from '@lucide/astro/icons/map-pin';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import { SITE } from '../../data/site';
+import { FAQ_3D, QUOTATION_CHECKLIST_3D, RELATED_PRODUCTS_3D } from '../../data/fence3d';
+
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
+const wa3dUrl = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
+  'Hello YueChu Fence, I would like a factory bulk quote for 3D Welded Wire Mesh Fence panels.'
+)}`;
+---
+
+<!-- SECTION 9: B2B Buyer FAQ Accordion -->
+<section class="section" id="faq-3d">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Technical &amp; Procurement Questions</span>
+      <h2 class="section-title">Frequently Asked Questions — 3D Welded Wire Mesh Fence</h2>
+      <p class="section-subtitle">
+        Answers covering V-bend mechanics, clip counts, powder vs. PVC coating, MOQ, steel pallet packing, installation,
+        Nylofor 3D / Prism 3D compatibility, and third-party inspection.
+      </p>
+    </div>
+
+    <div class="faq-list-3d">
+      {FAQ_3D.map((item, idx) => (
+        <details class="faq-item-3d" open={idx === 0}>
+          <summary>
+            <span>{item.q}</span>
+            <ChevronDown size={18} class="faq-chevron" />
+          </summary>
+          <div class="faq-answer">
+            <p>{item.a}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 10: Final Conversion Block (6-Item Checklist + Embedded B2B RFQ Form) -->
+<section class="section section-dark" id="rfq-3d">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Direct Manufacturer Pricing · Free CAD Takeoff · Container Loading Plan Included</span>
+      <h2 class="section-title">Get a Factory-Direct 3D Fence Quote Within 24 Hours</h2>
+      <p class="section-subtitle">
+        Submit your project parameters or attach a BOQ / CAD drawing below for <strong>wholesale 3D wire mesh fence</strong>
+        container orders. Our Anping export engineering team replies within 24 hours with exact FOB/CIF pricing and a
+        20GP / 40HQ loading schedule.
+      </p>
+    </div>
+
+    <div class="rfq-split-3d">
+      <!-- Left: 6 Details Checklist + Direct Contact Info -->
+      <div class="rfq-left-3d">
+        <div class="checklist-card-3d">
+          <h3>6 Details for a Fast, Exact Factory Quote</h3>
+          <ul class="quote-checklist-3d">
+            {QUOTATION_CHECKLIST_3D.map((item) => (
+              <li>
+                <CheckCircle2 size={16} />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="direct-contact-card-3d">
+          <h3>Direct Anping Export Sales Desk</h3>
+          <ul>
+            <li>
+              <Mail size={16} />
+              <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+            </li>
+            <li>
+              <Phone size={16} />
+              <a href={wa3dUrl} target="_blank" rel="noopener noreferrer">
+                WhatsApp / Tel: {SITE.whatsappDisplay}
+              </a>
+            </li>
+            <li>
+              <MapPin size={16} />
+              <span>50m South of Xizhaizi Village, Anping County, Hengshui, Hebei, China</span>
+            </li>
+          </ul>
+          <a href={wa3dUrl} target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-block">
+            <MessageCircle size={16} />
+            <span>Send BOQ / Photo on WhatsApp</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Embedded B2B RFQ Form (Connected to /api/rfq) -->
+      <div class="rfq-form-card-3d">
+        <h3>Request Bulk 3D Welded Wire Mesh Fence Quotation</h3>
+        <div class="prefill-banner" id="rfq-3d-prefill-banner" hidden>
+          Email pre-filled from the Spec Sheet bar — complete your name &amp; company below to receive the file.
+        </div>
+
+        <form id="form-3d-rfq" class="form-3d">
+          <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true" />
+
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="f3d-name">Full Name *</label>
+              <input id="f3d-name" name="name" type="text" required maxlength="120" placeholder="e.g. David Miller" />
+            </div>
+            <div class="form-field">
+              <label for="f3d-email">Work Email *</label>
+              <input id="f3d-email" name="email" type="email" required maxlength="160" placeholder="name@company.com" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="f3d-company">Company Name / Country *</label>
+              <input id="f3d-company" name="company" type="text" required maxlength="160" placeholder="e.g. Apex Fencing Supply (USA)" />
+            </div>
+            <div class="form-field">
+              <label for="f3d-phone">WhatsApp / Phone (Optional)</label>
+              <input id="f3d-phone" name="phone" type="text" maxlength="60" placeholder="+1 / +44 / +971 ..." />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="f3d-spec">Target Height &amp; Wire Gauge</label>
+              <select id="f3d-spec" name="targetSpec">
+                <option value="1.83 m (6 ft) · 4.0/5.0 mm (6 GA)" selected>1.83 m (6 ft) · 4.0/5.0 mm (6 GA)</option>
+                <option value="1.23 m – 1.53 m (4–5 ft) · 4.0 mm">1.23 m – 1.53 m (4–5 ft) · 4.0 mm</option>
+                <option value="2.03 m (6.7 ft) · 4.5–5.0 mm">2.03 m (6.7 ft) · 4.5–5.0 mm</option>
+                <option value="2.43 m (8 ft) · 5.0–6.0 mm Heavy-Duty">2.43 m (8 ft) · 5.0–6.0 mm Heavy-Duty</option>
+                <option value="Custom Metric / Prism 3-D Imperial Spec">Custom Metric / Prism 3-D Imperial Spec</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="f3d-qty">Estimated Quantity</label>
+              <select id="f3d-qty" name="quantity">
+                <option value="100–500 Panels">100–500 Panels</option>
+                <option value="1×20GP Container" selected>1×20GP Container</option>
+                <option value="1×40HQ+ Container">1×40HQ+ Container</option>
+                <option value="Project Tender / BOQ">Project Tender / BOQ</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <span class="file-label-3d">
+              <Paperclip size={14} />
+              <span>Upload BOQ / Drawing / Spec Sheet (.pdf, .dwg, .xlsx, .jpg — max 4 MB)</span>
+            </span>
+            <div class="custom-file-wrap">
+              <label for="f3d-file" class="custom-file-btn">Choose File</label>
+              <span id="f3d-file-name" class="custom-file-name">No file selected</span>
+              <input
+                id="f3d-file"
+                name="attachment"
+                type="file"
+                class="sr-only-file"
+                accept=".pdf,.dwg,.dxf,.xlsx,.xls,.csv,.doc,.docx,.png,.jpg,.jpeg"
+              />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="f3d-notes">Project Requirements / Destination Port</label>
+            <textarea
+              id="f3d-notes"
+              name="notes"
+              rows="3"
+              maxlength="3000"
+              placeholder="Panel finish (HDG / Powder RAL / PVC), post profile (Peach / Square / Round), matching gates, destination port..."
+            ></textarea>
+          </div>
+
+          {turnstileSiteKey ? (
+            <div class="turnstile-widget-wrap">
+              <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-action="inquiry" data-theme="light"></div>
+            </div>
+          ) : (
+            <div class="turnstile-box">
+              <span>Cloudflare Turnstile anti-spam verification activates automatically on Cloudflare Pages.</span>
+            </div>
+          )}
+
+          <div class="rfq-submit-bar-3d">
+            <button type="submit" class="btn btn-primary" id="f3d-submit-btn">
+              <Send size={16} />
+              <span>Request Bulk Factory Quote</span>
+            </button>
+          </div>
+
+          <p class="form-feedback" id="f3d-ok" hidden>
+            Thank you! Your 3D Welded Wire Mesh Fence inquiry has been sent to sales@yuechufence.com. Our export team
+            will reply within 24 hours.
+          </p>
+          <p class="form-error" id="f3d-err" hidden></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 11: Related Products Cross-Link Block -->
+<section class="section section-muted" id="related-products">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Explore More YueChu Perimeter Systems</span>
+      <h2 class="section-title">Related Perimeter Security Fencing Products</h2>
+      <p class="section-subtitle">
+        Consolidate multiple fence types, security posts, and matching gates into one factory container shipment.
+      </p>
+    </div>
+
+    <div class="related-grid-3d">
+      {RELATED_PRODUCTS_3D.map((prod) => (
+        <article class="card related-card-3d">
+          <span class="rel-tag">{prod.tag}</span>
+          <h3><a href={prod.href}>{prod.title}</a></h3>
+          <p>{prod.desc}</p>
+          <a href={prod.href} class="rel-link">
+            <span>View Specifications</span>
+            <ArrowRight size={14} />
+          </a>
+        </article>
+      ))}
+    </div>
+
+    <div class="tech-review-bar-3d">
+      <span><strong>Technical Review:</strong> YueChu Fence Engineering Team (Anping Yuechu Metal Products Co., Ltd.)</span>
+      <span><strong>Last Updated:</strong> December 2026</span>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    const form = document.getElementById('form-3d-rfq');
+    const okBox = document.getElementById('f3d-ok');
+    const errBox = document.getElementById('f3d-err');
+    const submitBtn = document.getElementById('f3d-submit-btn');
+    const fileInput = document.getElementById('f3d-file');
+    const fileNameEl = document.getElementById('f3d-file-name');
+
+    if (fileInput && fileNameEl) {
+      fileInput.addEventListener('change', () => {
+        const f = fileInput.files && fileInput.files[0];
+        fileNameEl.textContent = f ? `${f.name} (${(f.size / 1024).toFixed(0)} KB)` : 'No file selected';
+      });
+    }
+
+    function readBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const res = String(reader.result || '');
+          resolve(res.includes(',') ? res.split(',')[1] : res);
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    if (!form) return;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (okBox) okBox.hidden = true;
+      if (errBox) errBox.hidden = true;
+
+      const fd = new FormData(form);
+      const turnstileToken = String(fd.get('cf-turnstile-response') || '');
+      if (form.querySelector('.cf-turnstile') && !turnstileToken) {
+        if (errBox) {
+          errBox.textContent = 'Please complete the security verification check before submitting.';
+          errBox.hidden = false;
+        }
+        return;
+      }
+
+      let attachment = null;
+      if (fileInput && fileInput.files && fileInput.files[0]) {
+        const file = fileInput.files[0];
+        if (file.size > 4 * 1024 * 1024) {
+          if (errBox) {
+            errBox.textContent = 'Attachment exceeds 4 MB limit. Please compress or email directly to sales@yuechufence.com.';
+            errBox.hidden = false;
+          }
+          return;
+        }
+        attachment = { filename: file.name, contentBase64: await readBase64(file) };
+      }
+
+      const nameVal = `${String(fd.get('name') || '').trim()} — ${String(fd.get('company') || '').trim()}`;
+      const emailVal = String(fd.get('email') || '').trim();
+      const phoneVal = String(fd.get('phone') || '').trim();
+      const specs = [
+        `Target Height & Wire: ${fd.get('targetSpec')}`,
+        `Estimated Quantity: ${fd.get('quantity')}`,
+        ...(phoneVal ? [`WhatsApp/Phone: ${phoneVal}`] : []),
+      ].join(' | ');
+
+      if (submitBtn) submitBtn.setAttribute('disabled', 'true');
+      try {
+        const res = await fetch('/api/rfq', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            website: String(fd.get('website') || ''),
+            name: nameVal,
+            contact: emailVal,
+            product: '3D Welded Wire Mesh Fence (3D Curved Panels)',
+            specs,
+            message: String(fd.get('notes') || '').trim(),
+            pageUrl: window.location.href,
+            turnstileToken,
+            ...(attachment ? { attachment } : {}),
+          }),
+        });
+        const json = await res.json().catch(() => ({ ok: false, error: 'Unexpected server response.' }));
+        if (res.ok && json.ok) {
+          if (okBox) okBox.hidden = false;
+          form.reset();
+          if (fileNameEl) fileNameEl.textContent = 'No file selected';
+          if (window.turnstile && typeof window.turnstile.reset === 'function') window.turnstile.reset();
+        } else if (errBox) {
+          errBox.textContent = json.error || 'Submission failed. Please message us on WhatsApp.';
+          errBox.hidden = false;
+        }
+      } catch {
+        if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+          if (okBox) okBox.hidden = false;
+          form.reset();
+        } else if (errBox) {
+          errBox.textContent = 'Network error. Please retry or contact us via WhatsApp.';
+          errBox.hidden = false;
+        }
+      } finally {
+        if (submitBtn) submitBtn.removeAttribute('disabled');
+      }
+    });
+  })();
+</script>
+
+<style>
+  #faq-3d,
+  #rfq-3d {
+    scroll-margin-top: 136px;
+  }
+
+  /* FAQ Accordion */
+  .faq-list-3d {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 960px;
+  }
+
+  .faq-item-3d {
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .faq-item-3d[open] {
+    border-color: var(--brand-blue-500);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .faq-item-3d summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    font-weight: 700;
+    font-size: 0.96rem;
+    color: var(--brand-navy-900);
+  }
+
+  .faq-item-3d summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-chevron {
+    color: var(--brand-blue-500);
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+  }
+
+  .faq-item-3d[open] .faq-chevron {
+    transform: rotate(180deg);
+  }
+
+  .faq-answer {
+    padding: 0 20px 18px;
+    border-top: 1px solid var(--border-light);
+  }
+
+  .faq-answer p {
+    margin: 12px 0 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  /* RFQ Split */
+  .rfq-split-3d {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .rfq-left-3d {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .checklist-card-3d,
+  .direct-contact-card-3d {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--radius-md);
+    padding: 22px;
+  }
+
+  .checklist-card-3d h3,
+  .direct-contact-card-3d h3 {
+    font-size: 1.05rem;
+    color: #ffffff;
+    margin: 0 0 14px;
+  }
+
+  .quote-checklist-3d,
+  .direct-contact-card-3d ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 0.88rem;
+    color: var(--text-on-dark-muted);
+  }
+
+  .quote-checklist-3d li,
+  .direct-contact-card-3d li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    line-height: 1.45;
+  }
+
+  .quote-checklist-3d svg,
+  .direct-contact-card-3d svg {
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .direct-contact-card-3d ul {
+    margin-bottom: 16px;
+  }
+
+  .direct-contact-card-3d a:not(.btn):hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .rfq-form-card-3d {
+    background: #ffffff;
+    color: var(--text-dark);
+    border-radius: var(--radius-lg);
+    padding: 26px;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .rfq-form-card-3d h3 {
+    font-size: 1.15rem;
+    color: var(--brand-navy-900);
+    margin: 0 0 14px;
+  }
+
+  .prefill-banner {
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--brand-blue-50);
+    border: 1px solid #bfdbfe;
+    color: var(--brand-blue-600);
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+
+  .hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .form-row-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .file-label-3d {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--brand-navy-900);
+    margin-bottom: 4px;
+  }
+
+  .custom-file-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: var(--radius-sm);
+    background: var(--bg-light);
+  }
+
+  .custom-file-btn {
+    display: inline-flex !important;
+    align-items: center;
+    padding: 6px 12px;
+    margin: 0 !important;
+    border-radius: 5px;
+    background: var(--brand-navy-900);
+    color: #ffffff !important;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .custom-file-name {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .sr-only-file {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+
+  .turnstile-widget-wrap {
+    margin-bottom: 14px;
+    min-height: 65px;
+  }
+
+  .rfq-submit-bar-3d .btn {
+    width: 100%;
+    white-space: normal;
+  }
+
+  .form-error {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+    font-size: 0.86rem;
+  }
+
+  /* Related Products */
+  .related-grid-3d {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .related-card-3d {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .rel-tag {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--brand-blue-500);
+  }
+
+  .related-card-3d h3 {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--brand-navy-900);
+  }
+
+  .related-card-3d h3 a:hover {
+    color: var(--brand-blue-500);
+  }
+
+  .related-card-3d p {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    flex: 1;
+  }
+
+  .rel-link {
+    margin-top: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--accent-hover);
+  }
+
+  .rel-link:hover {
+    text-decoration: underline;
+  }
+
+  .tech-review-bar-3d {
+    margin-top: 28px;
+    padding: 12px 18px;
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .tech-review-bar-3d strong {
+    color: var(--brand-navy-900);
+  }
+
+  @media (max-width: 1024px) {
+    .rfq-split-3d {
+      grid-template-columns: 1fr;
+    }
+    .related-grid-3d {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .form-row-2,
+    .related-grid-3d {
+      grid-template-columns: 1fr;
+    }
+    .rfq-form-card-3d {
+      padding: 18px;
+    }
+  }
+</style>

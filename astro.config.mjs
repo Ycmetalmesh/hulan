@@ -8,6 +8,7 @@ export default defineConfig({
   trailingSlash: 'always',
   redirects: {
     '/products/358-anti-climb-fence/': '/358-security-fence/',
+    '/products/3d-curved-welded-mesh-fence/': '/products/3d-welded-wire-mesh-fence/',
   },
   integrations: [sitemap()],
 });
