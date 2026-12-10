@@ -3,6 +3,7 @@ import ArrowRight from '@lucide/astro/icons/arrow-right';
 import FileSpreadsheet from '@lucide/astro/icons/file-spreadsheet';
 import CheckCircle2 from '@lucide/astro/icons/circle-check';
 import {
+  CAD_SHEETS_3D,
   SYSTEM_LINEUP_CARDS,
   TABLE_A1_PANELS,
   TABLE_A2_IMPERIAL,
@@ -172,6 +173,31 @@ import {
             ))}
           </tbody>
         </table>
+      </div>
+    </div>
+
+    <!-- Official 3D CAD Engineering Drawings (Zero-Gate PDF Download + PNG Preview) -->
+    <div class="spec-block-3d" id="cad-drawings">
+      <div class="spec-block-head">
+        <h3>Official 3D Fence CAD Drawings (Dual-Unit mm [in] · Free PDF Download)</h3>
+        <span class="badge">3 VECTOR ENGINEERING SHEETS · REV. A</span>
+      </div>
+      <div class="cad-grid-3d">
+        {CAD_SHEETS_3D.map((d) => (
+          <article class="card cad-card-3d">
+            <a href={d.pdf} target="_blank" class="cad-preview-3d" aria-label={`Open ${d.code} PDF`}>
+              <img src={d.img} alt={`${d.code} ${d.title}`} width={d.width} height={d.height} loading="lazy" />
+            </a>
+            <div class="cad-card-body-3d">
+              <div class="cad-top-row">
+                <span class="cad-code-3d">{d.code}</span>
+                <a href={d.pdf} download class="cad-dl-btn-3d">Download PDF ↓</a>
+              </div>
+              <h4>{d.title}</h4>
+              <p>{d.dims}</p>
+            </div>
+          </article>
+        ))}
       </div>
     </div>
 
@@ -406,6 +432,85 @@ import {
     color: var(--brand-navy-900);
   }
 
+  /* Official CAD Drawings Grid */
+  .cad-grid-3d {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .cad-card-3d {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cad-preview-3d {
+    display: block;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border-light);
+    aspect-ratio: 1600 / 1040;
+    overflow: hidden;
+  }
+
+  .cad-preview-3d img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    padding: 6px;
+  }
+
+  .cad-card-body-3d {
+    padding: 15px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+
+  .cad-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .cad-code-3d {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--brand-blue-600);
+    background: var(--brand-blue-50);
+    border: 1px solid var(--brand-blue-100);
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+
+  .cad-dl-btn-3d {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent-hover);
+  }
+
+  .cad-dl-btn-3d:hover {
+    text-decoration: underline;
+  }
+
+  .cad-card-body-3d h4 {
+    margin: 2px 0 0;
+    font-size: 0.94rem;
+    color: var(--brand-navy-900);
+    line-height: 1.35;
+  }
+
+  .cad-card-body-3d p {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
   .table-note-3d {
     margin: 12px 0 0;
     font-size: 0.84rem;
@@ -487,10 +592,14 @@ import {
     .lineup-grid-3d {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+    .cad-grid-3d {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   @media (max-width: 640px) {
-    .lineup-grid-3d {
+    .lineup-grid-3d,
+    .cad-grid-3d {
       grid-template-columns: 1fr;
     }
     .icb-form {

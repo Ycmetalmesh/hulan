@@ -90,12 +90,43 @@ export const HERO_QUICK_METRICS = [
 
 export const ANCHOR_NAV_3D = [
   { href: '#specs-table', label: 'Specs Table' },
+  { href: '#cad-drawings', label: 'CAD Drawings' },
   { href: '#post-systems', label: 'Post Systems' },
   { href: '#surface-finishes', label: 'Surface Finishes' },
   { href: '#comparison-3d-2d', label: '3D vs 2D' },
   { href: '#packing-loading', label: 'Packing & Loading' },
   { href: '#faq-3d', label: 'FAQ' },
   { href: '#rfq-3d', label: 'Get Quote', isCta: true },
+];
+
+export const CAD_SHEETS_3D = [
+  {
+    code: 'YC-3D-PANEL-01',
+    title: '3D Curved V-Bend Panel Detail (50×200 & 50×150 mm)',
+    dims: 'Front elevation, side V-bend profile (100×40 mm rib), enlarged weld & mesh geometry, and 8-height clip schedule.',
+    img: '/images/3d-fence/YC-3D-PANEL-01.png',
+    pdf: '/downloads/3d-fence/YC-3D-PANEL-01.pdf',
+    width: 2400,
+    height: 1560,
+  },
+  {
+    code: 'YC-3D-POST-01',
+    title: 'Post Profiles, Anti-Theft Clips & Foundation Details',
+    dims: 'Peach, Square, Rectangular & Round sections, boltless vs. U-clamp fixing, +500 mm embedment & 120×120×5 mm flange plate.',
+    img: '/images/3d-fence/YC-3D-POST-01.png',
+    pdf: '/downloads/3d-fence/YC-3D-POST-01.pdf',
+    width: 2400,
+    height: 1560,
+  },
+  {
+    code: 'YC-3D-INSTALL-01',
+    title: '2-Bay Elevation, 90° Corner & Matching 3D Gate Layout',
+    dims: '2,520 mm nominal post C/C elevation, optional 45° barbed arm, 90° dual-clip corner plan, and double-leaf swing gate.',
+    img: '/images/3d-fence/YC-3D-INSTALL-01.png',
+    pdf: '/downloads/3d-fence/YC-3D-INSTALL-01.pdf',
+    width: 2400,
+    height: 1560,
+  },
 ];
 
 export const TRUST_KPIS_3D = [
