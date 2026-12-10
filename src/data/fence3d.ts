@@ -595,12 +595,6 @@ export const RELATED_PRODUCTS_3D = [
     href: '/358-security-fence/',
   },
   {
-    title: 'Airport Perimeter Security Fence',
-    tag: 'AVIATION · Y-POST + RAZOR COIL',
-    desc: 'Multi-layered perimeter fencing with Y-posts, BTO-22 concertina razor wire, and anti-burrow protection.',
-    href: '/products/airport-perimeter-fence/',
-  },
-  {
     title: 'Stadium & Sports Court Fence',
     tag: 'SPORTS ENCLOSURE · 3M–6M',
     desc: 'High-impact PE/PVC coated chain link and welded rebound enclosures for football, tennis, and padel courts.',
@@ -611,5 +605,11 @@ export const RELATED_PRODUCTS_3D = [
     tag: 'ARCHITECTURAL · HS 7308.90',
     desc: 'Weld-free knock-down galvanized tubular picket fencing for villas, schools, and commercial developments.',
     href: '/products/zinc-steel-fence/',
+  },
+  {
+    title: 'Custom Wrought Iron Fence & Gates',
+    tag: 'ORNAMENTAL · CAD FABRICATED',
+    desc: 'Bespoke hot-dip galvanized ornamental steel panels and automated driveway gates for estates and hotels.',
+    href: '/products/wrought-iron-fence/',
   },
 ];

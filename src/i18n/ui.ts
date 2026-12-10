@@ -56,7 +56,7 @@ export const UI_COPY = {
       eyebrow: 'Anping Direct Factory · 21+ Years Manufacturing',
       title: 'High-Security Perimeter Fencing Engineered for Critical Infrastructure',
       subtitle:
-        'Factory-direct 358 Anti-Climb Security Fence, 3D Curved Welded Mesh, Stadium & Airport Perimeter Systems. ISO 9001 certified with SGS/BV test reports and SASO/SABER export readiness for the Middle East & South America.',
+        'Factory-direct 358 Anti-Climb Security Fence, 3D Welded Wire Mesh, Stadium, Zinc Steel & Wrought Iron Fencing Systems. ISO 9001 certified with SGS/BV test reports and export readiness for global projects.',
       ctaPrimary: 'Get a Quote',
       ctaSecondary: 'Download Catalog (PDF)',
       trustPoints: [

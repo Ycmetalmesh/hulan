@@ -21,7 +21,6 @@ export const NAV_CATEGORIES = [
     key: 'perimeter',
     items: [
       { slug: '358-anti-climb-fence', labelEn: '358 Anti-Climb Security Fence', labelAr: 'سياج 358 المضاد للتسلق', labelEs: 'Malla Antiescalada 358' },
-      { slug: 'airport-perimeter-fence', labelEn: 'Airport Perimeter Fence', labelAr: 'سياج محيط المطارات', labelEs: 'Cerco Perimetral Aeroportuario' },
     ],
   },
   {

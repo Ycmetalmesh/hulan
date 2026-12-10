@@ -31,7 +31,7 @@ export interface ProductItem {
   moq: string;
   leadTime: string;
   standardRef: string;
-  diagramType: '358' | '3d' | 'stadium' | 'zinc' | 'iron' | 'airport';
+  diagramType: '358' | '3d' | 'stadium' | 'zinc' | 'iron';
   locales: Record<Locale, ProductLocalized>;
 }
 
@@ -605,86 +605,6 @@ export const PRODUCTS: ProductItem[] = [
         projects: [{ title: 'Portón Residencial', location: 'Quito, Ecuador', scope: '260 m + Portón Corredizo' }],
         packaging: [{ item: 'Embalaje', detail: 'Cajas de exportación reforzadas con espuma protectora' }],
         faqs: [{ q: '¿Trabajan con planos DWG?', a: 'Sí, cotizamos directamente desde sus planos.' }],
-      },
-    },
-  },
-  {
-    slug: 'airport-perimeter-fence',
-    categoryKey: 'perimeter',
-    priority: 6,
-    hsCode: '7314.20 / 7308.90',
-    moq: '500 Meters (Project Basis)',
-    leadTime: '20–30 Days',
-    standardRef: 'ICAO Annex 17 / BS 1722-14',
-    diagramType: 'airport',
-    locales: {
-      en: {
-        name: 'Airport Perimeter Security Fencing System',
-        shortName: 'Airport Perimeter Fence',
-        categoryLabel: 'Perimeter Security Fencing',
-        tagline: 'Multi-layered aviation perimeter fencing combining 358 anti-climb or heavy 3D mesh, Y-posts, concertina razor wire, and buried anti-dig skirt.',
-        seoTitle: 'Airport Perimeter Security Fence Manufacturer | YueChu Fence',
-        seoDescription: 'Aviation-grade airport perimeter fencing with Y-shaped security posts, BTO-22 concertina razor coils, and anti-burrow apron. Built for Middle East & global tenders.',
-        summaryBullets: [
-          'System Height: 2.4 m – 3.5 m + 500 mm Y-Arm with Concertina Razor Wire',
-          'Anti-Burrow Protection: 300–500 mm buried concrete sill or underground mesh apron',
-          'PIDS Ready: Compatible with fiber-optic & vibration intrusion detection sensors',
-          'Documentation: Full Mill Test Certificates, SGS/BV inspection & tender CAD pack',
-        ],
-        specs: [
-          { param: 'Infill Panel', standard: '358 Anti-Climb (76.2×12.7×4.0 mm)', options: 'Heavy Welded Mesh 50×100×5.0 mm' },
-          { param: 'Post System', standard: '80×80×3.0 mm Y-Post', options: '100×100 mm / IPE Steel Post' },
-          { param: 'Topping', standard: 'BTO-22 / CBT-65 Concertina Coil (Ø450–730 mm)', options: '3–6 Strands Barbed Wire' },
-          { param: 'HS Code', standard: '7314.20 / 7308.90', options: 'Project complete kit' },
-        ],
-        features: [
-          { title: 'Layered Physical Deterrence', desc: 'Combines anti-dig base, anti-climb 358 panel, and stainless steel razor coil topping.' },
-          { title: 'Tender & Engineering Support', desc: 'Complete BOQ pricing, wind-load calculations, and third-party SGS/BV pre-shipment verification.' },
-        ],
-        applications: ['International & Regional Airports', 'Air Force & Defense Bases', 'Border Control Zones', 'Critical Energy Corridors'],
-        accessories: [{ name: 'Complete Perimeter Kit', spec: 'Y-Posts, BTO-22/CBT-65 SS304 razor coils, tension wires, crash-rated gate integration' }],
-        projects: [{ title: 'Regional Aviation Perimeter Upgrade', location: 'GCC Region', scope: '8.5 km · Y-Post 358 System + SS304 Concertina' }],
-        packaging: [{ item: 'Project Logistics', detail: 'Sequenced container loading by zone/kilometer for direct on-site deployment' }],
-        faqs: [{ q: 'Can the fence integrate with PIDS intrusion detection cables?', a: 'Yes, 358 mesh panels provide ideal tension and rigidity for fence-mounted fiber-optic PIDS systems.' }],
-      },
-      ar: {
-        name: 'نظام سياج محيط المطارات والمنشآت السيادية',
-        shortName: 'سياج محيط المطارات',
-        categoryLabel: 'السياج الأمني المحيطي',
-        tagline: 'منظومة حماية محيطية متعددة الطبقات للمطارات تجمع بين شبك 358 وأعمدة حرف Y والأسلاك الشائكة اللولبية والحماية الأرضية ضد الحفر.',
-        seoTitle: 'مصنع سياج محيط المطارات | YueChu Fence',
-        seoDescription: 'أنظمة سياج محيط المطارات بأعمدة Y وشبك 358 وأسلاك شائكة لولبية BTO-22 مع تقارير SGS وBV.',
-        summaryBullets: ['ارتفاع 2.4 – 3.5 م + ذراع Y علوي بأسلاك شائكة لولبية', 'حماية أرضية ضد الحفر والتسلل', 'متوافق مع أنظمة الاستشعار PIDS', 'دعم كامل لملفات المناقصات وفحص SGS/BV'],
-        specs: [
-          { param: 'لوح الشبك', standard: '358 مضاد للتسلق (76.2×12.7×4.0 مم)', options: 'شبك ثقيل 50×100×5.0 مم' },
-          { param: 'نظام الأعمدة', standard: 'عمود Y مقاس 80×80×3.0 مم', options: '100×100 مم / IPE' },
-          { param: 'الرمز الجمركي HS', standard: '7314.20 / 7308.90', options: 'نظام مشروع متكامل' },
-        ],
-        features: [{ title: 'حماية متعددة المستويات', desc: 'تجمع بين الحماية السفلية وشبك 358 والأسلاك الشائكة العلوية.' }],
-        applications: ['المطارات الدولية والإقليمية', 'القواعد الجوية والعسكرية', 'المناطق الحدودية ومحطات الطاقة'],
-        accessories: [{ name: 'منظومة محيطية كاملة', spec: 'أعمدة Y وأسلاك شائكة ستانلس ستيل SS304 وبوابات ثقيلة' }],
-        projects: [{ title: 'مشروع تطوير سياج مطار إقليمي', location: 'دول الخليج العربي', scope: '8.5 كم · سياج 358 مع أعمدة Y' }],
-        packaging: [{ item: 'شحن المشاريع', detail: 'تحميل حاويات مرتب حسب مراحل ومناطق التنفيذ' }],
-        faqs: [{ q: 'هل يدعم النظام تركيب حساسات الاختراق PIDS؟', a: 'نعم، صلابة ألواح 358 مثالية لتركيب كابلات الألياف البصرية الاستشعارية.' }],
-      },
-      es: {
-        name: 'Sistema de Cercado Perimetral Aeroportuario',
-        shortName: 'Cerco Aeroportuario',
-        categoryLabel: 'Seguridad Perimetral',
-        tagline: 'Protección perimetral multicapa con malla 358, postes en Y, concertina de acero inoxidable y zócalo antiexcavación.',
-        seoTitle: 'Fabricante de Cerco Perimetral Aeroportuario | YueChu Fence',
-        seoDescription: 'Sistemas de cercado perimetral para aeropuertos con postes en Y, malla 358 y concertina BTO-22.',
-        summaryBullets: ['Altura 2.4 – 3.5 m + brazo en Y con concertina', 'Protección subterránea antiexcavación', 'Compatible con sensores PIDS', 'Informes SGS/BV'],
-        specs: [
-          { param: 'Panel', standard: 'Malla 358 (76.2×12.7×4.0 mm)', options: 'Malla pesada 50×100 mm' },
-          { param: 'Código HS', standard: '7314.20 / 7308.90', options: 'Kit completo de proyecto' },
-        ],
-        features: [{ title: 'Seguridad Multicapa', desc: 'Disuasión física completa certificada para licitaciones.' }],
-        applications: ['Aeropuertos', 'Bases Militares', 'Fronteras e Infraestructura Crítica'],
-        accessories: [{ name: 'Kit Completo', spec: 'Postes en Y, concertina SS304 y portones de alta seguridad' }],
-        projects: [{ title: 'Perímetro Aeronáutico', location: 'Región GCC', scope: '8.5 km · Sistema 358 + Postes Y' }],
-        packaging: [{ item: 'Logística de Proyecto', detail: 'Carga secuenciada por tramos en contenedores 40HQ' }],
-        faqs: [{ q: '¿Es compatible con detección perimetral PIDS?', a: 'Sí, los paneles 358 ofrecen la rigidez adecuada para sensores de fibra óptica.' }],
       },
     },
   },
