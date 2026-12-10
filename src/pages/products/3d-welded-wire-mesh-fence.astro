@@ -24,36 +24,32 @@ const breadcrumbSchema = {
   ],
 };
 
-const productSchema = {
+const serviceSchema = {
   '@context': 'https://schema.org',
-  '@type': 'Product',
-  '@id': `${pageUrl}#product`,
-  name: '3D Welded Wire Mesh Fence Panels',
+  '@type': 'Service',
+  '@id': `${pageUrl}#service`,
+  name: '3D Welded Wire Mesh Fence Panels Manufacturing & Bulk Supply',
   alternateName: [
     '3D Curved Welded Wire Mesh Fence',
     '3D Curved Fence',
     'V-Mesh Security Fencing',
     '3D V-Bend Welded Mesh Panels',
   ],
-  sku: 'YC-3D-V-MESH',
-  mpn: 'YC-3D-SERIES',
+  identifier: 'YC-3D-SERIES',
+  serviceType: 'OEM & Bulk 3D Curved Welded Wire Mesh Fence Manufacturing',
   url: pageUrl,
   image: `${SITE.siteUrl}${FENCE3D_SEO.ogImage}`,
   category: 'Welded Mesh Fence > 3D Curved Welded Wire Mesh Fence',
   description: FENCE3D_SEO.description,
   brand: { '@type': 'Brand', name: SITE.brand },
-  manufacturer: { '@type': 'Organization', name: SITE.companyLegal },
-  material: 'Low-Carbon Galvanized Steel Wire / Galfan / Stainless Steel',
-  additionalProperty: [
-    { '@type': 'PropertyValue', name: 'Wire Diameter', value: '3.0–5.0 mm (6 GA) standard; custom 2.0–6.5 mm (±0.05 mm tolerance)' },
-    { '@type': 'PropertyValue', name: 'Mesh Aperture', value: '50 × 200 mm (2" × 8"), 50 × 150 mm (2" × 6"), 50 × 100 mm (2" × 4"), 75 × 150 mm (3" × 6")' },
-    { '@type': 'PropertyValue', name: 'Panel Height Range', value: '630 mm – 2,430 mm (2.1 ft – 8.0 ft); custom up to 3,000 mm' },
-    { '@type': 'PropertyValue', name: 'Horizontal V-Bends', value: '2, 3, or 4 cold-formed V-folds depending on panel height' },
-    { '@type': 'PropertyValue', name: 'Zinc Coating Weight', value: '40–60 g/m² (Pre-Galv) or up to 275 g/m² Hot-Dip Galvanized (ISO 1461)' },
-    { '@type': 'PropertyValue', name: 'Top Coating Thickness', value: '≥100 µm UV-stabilized polyester powder or 0.8–1.2 mm fluidized-bed PVC' },
-    { '@type': 'PropertyValue', name: 'Applicable Standards', value: 'ASTM F2453/F2453M, ISO 1461, EN 10223-7, ISO 9001:2015' },
-    { '@type': 'PropertyValue', name: 'HS Code', value: '7314.20 / 7314.39' },
-  ],
+  provider: { '@type': 'Organization', name: SITE.companyLegal, url: SITE.siteUrl },
+  areaServed: 'Worldwide',
+  serviceOutput: {
+    '@type': 'Thing',
+    name: '3D Welded Wire Mesh Fence Panels, Posts & Matching Gates',
+    description:
+      'Low-carbon galvanized steel wire / Galfan / stainless steel, 3.0-5.0 mm (6 GA) standard wire (custom 2.0-6.5 mm at +/-0.05 mm tolerance), 50x200 mm (2"x8") / 50x150 mm (2"x6") / 50x100 mm aperture, 630-2,430 mm heights with 2-4 V-bends, up to 275 g/m2 HDG + >=100 um powder or 0.8-1.2 mm PVC coating, ASTM F2453 / ISO 1461 / EN 10223-7, HS 7314.20 / 7314.39.',
+  },
 };
 
 const faqSchema = {
@@ -73,7 +69,7 @@ const faqSchema = {
   title={FENCE3D_SEO.title}
   description={FENCE3D_SEO.description}
   ogImage={FENCE3D_SEO.ogImage}
-  schemaJson={[breadcrumbSchema, productSchema, faqSchema]}
+  schemaJson={[breadcrumbSchema, serviceSchema, faqSchema]}
   hasMobileProductBar={true}
   whatsappUrlOverride={wa3dUrl}
 >

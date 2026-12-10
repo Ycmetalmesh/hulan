@@ -26,20 +26,37 @@ const canonicalPath = `/products/${product.slug}/`;
 const homeUrl = getLocalizedPath('/', locale);
 const related = PRODUCTS.filter((item) => item.slug !== product.slug).slice(0, 3);
 
-const productSchema = {
+const pageUrl = `${SITE.siteUrl}${canonicalPath}`;
+
+const breadcrumbSchema = {
   '@context': 'https://schema.org',
-  '@type': 'Product',
-  name: p.name,
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: t.nav.home, item: `${SITE.siteUrl}/` },
+    { '@type': 'ListItem', position: 2, name: p.categoryLabel, item: `${SITE.siteUrl}/#products` },
+    { '@type': 'ListItem', position: 3, name: p.shortName, item: pageUrl },
+  ],
+};
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${pageUrl}#service`,
+  name: `${p.name} Manufacturing & Bulk Supply`,
+  identifier: product.slug.toUpperCase(),
+  serviceType: `OEM & Bulk ${p.shortName} Manufacturing`,
+  url: pageUrl,
   description: p.seoDescription,
   brand: {
     '@type': 'Brand',
     name: SITE.brand,
   },
-  manufacturer: {
+  provider: {
     '@type': 'Organization',
     name: SITE.companyLegal,
+    url: SITE.siteUrl,
   },
-  sku: product.slug.toUpperCase(),
+  areaServed: 'Worldwide',
   category: p.categoryLabel,
 };
 
@@ -62,7 +79,7 @@ const faqSchema = {
   canonicalPath={canonicalPath}
   title={p.seoTitle}
   description={p.seoDescription}
-  schemaJson={[productSchema, faqSchema]}
+  schemaJson={[breadcrumbSchema, serviceSchema, faqSchema]}
   hasMobileProductBar={true}
 >
   <!-- Breadcrumb Header -->
