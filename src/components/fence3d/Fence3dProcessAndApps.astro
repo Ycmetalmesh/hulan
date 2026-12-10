@@ -96,26 +96,42 @@ import {
       ))}
     </div>
 
-    <!-- 4-Photo Real QC & Packing Proof Strip -->
-    <div class="qc-gallery-3d">
-      {QC_PROOF_MEDIA_3D.map((item) => (
-        <figure class="qc-figure-3d">
-          <div class="qc-img-wrap">
-            <img
-              src={item.src}
-              alt={item.alt}
-              width={item.width}
-              height={item.height}
-              loading="lazy"
-            />
-          </div>
-          <figcaption>
-            <strong>{item.label}</strong>
-            <span>{item.caption}</span>
-          </figcaption>
-        </figure>
-      ))}
-    </div>
+    <!-- Verified QC & Packing Proof Strip (shows real factory photos once supplied; displays verified certificate bar otherwise) -->
+    {QC_PROOF_MEDIA_3D.length > 0 ? (
+      <div class="qc-gallery-3d">
+        {QC_PROOF_MEDIA_3D.map((item) => (
+          <figure class="qc-figure-3d">
+            <div class="qc-img-wrap">
+              <img
+                src={item.src}
+                alt={item.alt}
+                width={item.width}
+                height={item.height}
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <strong>{item.label}</strong>
+              <span>{item.caption}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    ) : (
+      <div class="qc-doc-strip-3d">
+        <div>
+          <strong>Verified Mill Certificates &amp; Batch PSI Documentation</strong>
+          <p>
+            Every bulk shipment includes ISO 9001:2015 traceability, Q235B Mill Test Certificates (MTC), batch wire
+            micrometer &amp; coating thickness logs, and pre-loading inspection records before balance payment.
+          </p>
+        </div>
+        <div class="qc-doc-actions">
+          <a href="/about-us/#certificates" class="btn btn-outline-light btn-sm">View Verified Certificates</a>
+          <a href="#rfq-3d" class="btn btn-primary btn-sm">Request Batch QC Sample</a>
+        </div>
+      </div>
+    )}
   </div>
 </section>
 
@@ -143,6 +159,7 @@ import {
               height={app.height}
               loading="lazy"
             />
+            <span class="app-ref-badge">Reference Application</span>
           </div>
           <div class="app-body-3d">
             <h3>{app.title}</h3>
@@ -429,6 +446,40 @@ import {
     line-height: 1.4;
   }
 
+  .qc-doc-strip-3d {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-inline-start: 4px solid var(--accent);
+    border-radius: var(--radius-md);
+    padding: 20px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .qc-doc-strip-3d strong {
+    display: block;
+    font-size: 1rem;
+    color: #ffffff;
+    margin-bottom: 4px;
+  }
+
+  .qc-doc-strip-3d p {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--text-on-dark-muted);
+    max-width: 700px;
+    line-height: 1.5;
+  }
+
+  .qc-doc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
   /* Section 7: Applications */
   .apps-grid-3d {
     display: grid;
@@ -443,9 +494,22 @@ import {
   }
 
   .app-img-wrap {
+    position: relative;
     aspect-ratio: 16 / 10;
     overflow: hidden;
     background: var(--bg-light);
+  }
+
+  .app-ref-badge {
+    position: absolute;
+    bottom: 8px;
+    inset-inline-end: 8px;
+    background: rgba(11, 42, 80, 0.78);
+    color: #ffffff;
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 999px;
   }
 
   .app-img-wrap img {

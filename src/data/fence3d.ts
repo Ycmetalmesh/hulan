@@ -8,7 +8,7 @@ export const FENCE3D_SEO = {
   canonicalPath: '/products/3d-welded-wire-mesh-fence/',
   h1: '3D Welded Wire Mesh Fence Panels — Factory-Direct Curved V-Mesh Systems',
   eyebrow: 'ISO 9001:2015 Certified Manufacturer · Direct Container Supply',
-  ogImage: '/images/3d-fence/hero-01-installed-green.webp',
+  ogImage: '/images/3d-fence/hero-01-installed-green.jpg',
 };
 
 export interface GallerySlide3D {
@@ -29,10 +29,10 @@ export const HERO_GALLERY_3D: GallerySlide3D[] = [
     num: '01',
     label: 'Installed 3D Panel',
     badge: '01 · RAL 6005 3D CURVED WELDED MESH SYSTEM',
-    src: '/images/3d-fence/hero-01-installed-green.webp',
+    src: '/images/3d-fence/hero-01-installed-green.jpg',
     alt: '3d curved welded wire mesh fence panel ral 6005 moss green installed with posts and gate',
-    width: 1200,
-    height: 900,
+    width: 1152,
+    height: 864,
     caption: 'Installed 3D curved welded wire mesh fence panels with longitudinal V-bends and matched posts.',
   },
   {
@@ -42,8 +42,8 @@ export const HERO_GALLERY_3D: GallerySlide3D[] = [
     badge: '02 · COLD-FORMED V-BEND & WELD JOINT DETAIL',
     src: '/images/3d-fence/hero-02-v-bend-closeup.jpg',
     alt: '3d welded wire mesh fence horizontal v-bend fold and smooth resistance weld joints close-up',
-    width: 1600,
-    height: 1200,
+    width: 1152,
+    height: 864,
     caption: 'Cold-formed horizontal V-bends add structural rigidity without heavy perimeter framing.',
   },
   {
@@ -52,32 +52,32 @@ export const HERO_GALLERY_3D: GallerySlide3D[] = [
     label: 'Post & Clamp',
     badge: '03 · SQUARE POST & ANTI-THEFT CLAMP FIXING',
     src: '/images/3d-fence/hero-03-post-clamp-detail.jpg',
-    alt: 'black 3d welded wire fence panel fixed to square steel post with anti-theft metal bracket',
-    width: 1200,
-    height: 900,
-    caption: 'Anti-theft U-brackets and M8 security bolts lock 3D panels tightly onto powder-coated steel posts.',
+    alt: 'charcoal grey 3d welded wire fence panel fixed to square steel post with anti-theft metal bracket',
+    width: 1152,
+    height: 864,
+    caption: 'Anti-theft U-brackets and stainless M8 security bolts lock 3D panels tightly onto powder-coated steel posts.',
   },
   {
     id: 'peach',
     num: '04',
     label: 'Peach Post Kit',
     badge: '04 · BOLTLESS PEACH POST 3D FENCE SYSTEM',
-    src: '/images/3d-fence/hero-04-peach-post-system.webp',
+    src: '/images/3d-fence/hero-04-peach-post-system.jpg',
     alt: '3d welded wire mesh fence with slotted peach posts waterproof caps and flanged base plates',
-    width: 1536,
-    height: 1024,
-    caption: 'Complete modular 3D curved fence kit with boltless Peach Posts, caps, and base plates.',
+    width: 1152,
+    height: 864,
+    caption: 'Complete modular 3D curved fence kit with boltless Peach Posts, waterproof caps, and base plates.',
   },
   {
-    id: 'container',
+    id: 'hardware',
     num: '05',
-    label: 'Container Load',
-    badge: '05 · EXPORT STEEL PALLET & 40HQ CONTAINER LOADING',
-    src: '/images/3d-fence/hero-05-container-loading.webp',
-    alt: 'export packaged 3d welded wire mesh fence panel pallets loaded inside shipping container',
-    width: 1268,
-    height: 951,
-    caption: 'Labelled export pallets arranged for high-density 20GP and 40HQ container dispatch.',
+    label: 'Posts & Clips',
+    badge: '05 · MODULAR POST PROFILES & ANTI-THEFT HARDWARE',
+    src: '/images/3d-fence/system-03-posts-clips.jpg',
+    alt: 'peach square and round steel fence post profiles with anti-theft clamps and stainless m8 bolts',
+    width: 1120,
+    height: 630,
+    caption: 'Matched Peach, Square, and Round steel post profiles supplied with anti-theft clamps and SS304 fasteners.',
   },
 ];
 
@@ -137,8 +137,8 @@ export const SYSTEM_LINEUP_CARDS: SystemLineupCard[] = [
     tag: 'CORE PANEL SERIES',
     title: 'Standard 3D Curved Mesh Panels (V-Mesh)',
     img: '/images/3d-fence/system-01-standard-3d-panel.jpg',
-    width: 1600,
-    height: 1163,
+    width: 1120,
+    height: 630,
     alt: 'standard black 3d curved welded wire mesh fence panel with horizontal v-bends',
     bullets: [
       'Wire: 3.0–5.0 mm (Raw/Coated: 3.0/4.0, 4.0/5.0 mm; US 6/6 GA)',
@@ -155,8 +155,8 @@ export const SYSTEM_LINEUP_CARDS: SystemLineupCard[] = [
     tag: 'HIGH-RIGIDITY / FINE MESH',
     title: 'Heavy-Duty & Fine-Mesh 3D Security Panels',
     img: '/images/3d-fence/system-02-heavy-fine-mesh.jpg',
-    width: 430,
-    height: 240,
+    width: 1120,
+    height: 630,
     alt: 'heavy duty 3d welded wire security fence panels with fine mesh aperture',
     bullets: [
       'Wire: 5.0–6.5 mm custom heavy gauge in Galvanized, Galfan, or Stainless Steel',
@@ -172,10 +172,10 @@ export const SYSTEM_LINEUP_CARDS: SystemLineupCard[] = [
     id: 'posts-clips',
     tag: 'MODULAR HARDWARE',
     title: 'Matched Fence Posts & Anti-Theft Clips',
-    img: '/images/3d-fence/system-03-posts-clips.webp',
-    width: 784,
-    height: 464,
-    alt: 'matched square and round steel fence posts with anti-theft v-mesh clips',
+    img: '/images/3d-fence/system-03-posts-clips.jpg',
+    width: 1120,
+    height: 630,
+    alt: 'matched peach square and round steel fence posts with anti-theft v-mesh clips',
     bullets: [
       'Profiles: Peach (50×70 / 70×100 mm), Square (40×40–80×80 mm), Rectangular & Round',
       'Wall thickness: 1.0–3.0 mm with waterproof metal/plastic post caps',
@@ -190,10 +190,10 @@ export const SYSTEM_LINEUP_CARDS: SystemLineupCard[] = [
     id: 'gates-3d',
     tag: 'ACCESS CONTROL',
     title: 'Matching Swing & Sliding 3D Fence Gates',
-    img: '/images/3d-fence/hero-01-installed-green.webp',
+    img: '/images/3d-fence/hero-01-installed-green.jpg',
     imgPos: '82% center',
-    width: 1200,
-    height: 900,
+    width: 1152,
+    height: 864,
     alt: '3d welded wire mesh fence matching double leaf swing vehicle access gate in ral 6005 green',
     bullets: [
       'Single-leaf pedestrian gates (1.0–1.5 m) & double-leaf vehicle gates (3.0–6.0 m)',
@@ -457,88 +457,65 @@ export const QC_CHECKPOINTS_3D = [
   },
 ];
 
-export const QC_PROOF_MEDIA_3D = [
-  {
-    src: '/images/3d-fence/qc-01-width-check.webp',
-    width: 1600,
-    height: 1000,
-    alt: 'dimensional width inspection on 3d welded wire mesh fence panels using tape measure',
-    label: '01 · Panel Dimension & Aperture Check',
-    caption: 'Batch verification of panel width, height, and 50×200 mm aperture tolerances before packing.',
-  },
-  {
-    src: '/images/3d-fence/qc-02-weld-inspection.jpg',
-    width: 600,
-    height: 450,
-    alt: 'close-up inspection of smooth weld joints on galvanized 3d curved wire mesh fence panel',
-    label: '02 · Weld Integrity & Coating Surface Audit',
-    caption: 'Visual and shear inspection across horizontal V-bend stress zones for smooth, burr-free welds.',
-  },
-  {
-    src: '/images/3d-fence/qc-03-pallet-packing.webp',
-    width: 1600,
-    height: 1000,
-    alt: '3d welded wire fence panels stacked on export pallet with timber frame film and strapping',
-    label: '03 · Export Steel Pallet & Film Protection',
-    caption: 'Cushioned base, protective wrapping, and steel belts prevent coating abrasion during ocean transit.',
-  },
-  {
-    src: '/images/3d-fence/qc-04-post-packing.jpg',
-    width: 480,
-    height: 360,
-    alt: 'powder coated 3d fence steel posts wrapped in plastic film on export metal pallet',
-    label: '04 · Matched Post Bundling & Container Ready',
-    caption: 'Individually sleeved posts bundled on steel racks with waterproof accessory cartons.',
-  },
-];
+export interface QcProofMediaItem {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  label: string;
+  caption: string;
+}
+
+// Reserved for verified in-house YueChu factory QC, steel pallet packing & container loading photos
+export const QC_PROOF_MEDIA_3D: QcProofMediaItem[] = [];
 
 export const APPLICATIONS_3D = [
   {
     title: 'Industrial Parks & Logistics Warehouses',
     img: '/images/3d-fence/app-01-industrial.jpg',
-    width: 800,
-    height: 463,
+    width: 1120,
+    height: 630,
     alt: '3d welded wire mesh security fence installed around industrial warehouse concrete perimeter',
     spec: 'Recommended: 2.03–2.43 m High, 5.0 mm Wire, 4 V-Bends, Square Post + Barbed Wire Top',
   },
   {
-    title: 'Schools, Universities & Playgrounds',
-    img: '/images/3d-fence/app-02-school-playground.jpg',
-    width: 480,
-    height: 360,
-    alt: 'v mesh security fencing panels installed around school playground perimeter',
-    spec: 'Recommended: 1.53–1.83 m High, 4.0–4.5 mm Wire, Flush Top Safety Edge, RAL 6005 / 7016',
+    title: 'Schools, Universities & Campus Grounds',
+    img: '/images/3d-fence/system-01-standard-3d-panel.jpg',
+    width: 1120,
+    height: 630,
+    alt: 'v mesh security fencing panels installed around modern school and university campus lawn',
+    spec: 'Recommended: 1.53–1.83 m High, 4.0–4.5 mm Wire, Flush Top Safety Edge, RAL 6005 / 7016 / 9005',
   },
   {
     title: 'Residential Communities, Villas & Gardens',
     img: '/images/3d-fence/app-03-residential-garden.jpg',
-    width: 480,
-    height: 360,
+    width: 1120,
+    height: 630,
     alt: '3d garden fence welded wire mesh panels around residential community boundary',
     spec: 'Recommended: 1.23–1.73 m High, 4.0 mm Wire, Peach Post (Boltless Clean Look)',
   },
   {
     title: 'Highways, Railways & Airport Perimeters',
     img: '/images/3d-fence/app-04-highway-toll.jpg',
-    width: 480,
-    height: 360,
-    alt: '3d curved welded wire mesh fence along highway toll station corridor',
+    width: 1120,
+    height: 630,
+    alt: '3d curved welded wire mesh fence along highway corridor right of way',
     spec: 'Recommended: 1.83–2.43 m High, HDG + Powder Coated (ISO 1461), 50×200 mm Mesh',
   },
   {
     title: 'Commercial Parking Lots & Retail Centers',
     img: '/images/3d-fence/app-05-commercial-parking.jpg',
-    width: 480,
-    height: 360,
+    width: 1120,
+    height: 630,
     alt: '3d security fence panels with flanged posts bordering commercial car parking lot',
     spec: 'Recommended: 1.53–2.03 m High, Flanged Base Plate Posts for Concrete Slabs',
   },
   {
     title: 'Sports Fields, Parks & Public Infrastructure',
     img: '/images/3d-fence/app-06-sports-park.jpg',
-    width: 480,
-    height: 360,
-    alt: '3d weld mesh fencing panels enclosing sports court and municipal park',
+    width: 1120,
+    height: 630,
+    alt: '3d weld mesh fencing panels enclosing athletic track and municipal sports park',
     spec: 'Recommended: 2.03–3.00 m High, Heavy-Duty 5.0 mm Wire, High-Visibility Open Grid',
   },
 ];
